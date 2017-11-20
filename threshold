@@ -32,6 +32,7 @@ class Base(Protocol):
         self.transport.write(data)
 
     def dataReceived(self, data):
+        data = data.rstrip()
         log("Data received from %s:%s -- %s" % (self.addr.host, self.addr.port, data))
 
     def connectionMade(self):
