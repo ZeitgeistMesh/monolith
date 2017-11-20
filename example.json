@@ -3,5 +3,7 @@
     "bind":"127.0.0.1",
     "usessl":true,
     "key":"key.pem",
-    "cert":"cert.pem"
+    "cert":"cert.pem",
+    "usepassword":true,
+    "password":"example"
 }
