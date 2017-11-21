@@ -2,4 +2,5 @@
 *.db
 *.pem
 config.json
+pool.json
 env/
