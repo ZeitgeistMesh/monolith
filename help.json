@@ -1,0 +1,6 @@
+{
+    "pass": "pass [password]",
+    "logout": "logout",
+    "connect": "connect [name] [address] [port] [ssl|plain] [nickname]",
+    "list": "list"
+}
