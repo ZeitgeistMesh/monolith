@@ -4,6 +4,8 @@
     "add": "add <name> <address> <port> <ssl|plain> <nickname>",
     "del": "del <name>",
     "mod": "mod <name> [<key>] [<value>]",
+    "enable": "enable <name",
+    "disable": "disable <name>",
     "list": "list",
     "rehash": "rehash"
 }
