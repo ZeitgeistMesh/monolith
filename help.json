@@ -1,7 +1,8 @@
 {
     "pass": "pass [password]",
     "logout": "logout",
-    "connect": "connect [name] [address] [port] [ssl|plain] [nickname]",
+    "add": "add [name] [address] [port] [ssl|plain] [nickname]",
+    "del": "del [name",
     "list": "list",
     "rehash": "rehash"
 }
