@@ -150,6 +150,11 @@ class Helper(object):
                 info("\n".join(helpMap))
                 return
 
+            elif cmd == "rehash":
+                global config
+                config = helper.getConfig()
+                success("Configuration rehashed successfully")
+
             elif cmd == "pass":
                 info("You are already authenticated")
                 return
