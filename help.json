@@ -1,8 +1,9 @@
 {
-    "pass": "pass [password]",
+    "pass": "pass <password>",
     "logout": "logout",
-    "add": "add [name] [address] [port] [ssl|plain] [nickname]",
-    "del": "del [name",
+    "add": "add <name> <address> <port> <ssl|plain> <nickname>",
+    "del": "del <name>",
+    "mod": "mod <name> [<key>] [<value>]",
     "list": "list",
     "rehash": "rehash"
 }
