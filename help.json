@@ -5,6 +5,7 @@
     "del": "del <name>",
     "mod": "mod <name> [<key>] [<value>]",
     "get": "get <name> <variable>",
+    "key": "key <master|show|add|del> {[<name>] [<target>]} [<key>]",
     "join": "join <name> <channel> [<key>]",
     "enable": "enable <name",
     "disable": "disable <name>",
