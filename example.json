@@ -10,7 +10,7 @@
     "Default": {
         "password": null,
         "username": null,
-        "authtype": null,
+        "authtype": null
     },
     "Keywords": [],
     "Master": []
