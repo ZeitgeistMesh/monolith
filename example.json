@@ -5,5 +5,8 @@
     "ListenerKey": "key.pem",
     "ListenerCertificate": "cert.pem",
     "UsePassword": true,
-    "Password": "s"
+    "ConnectOnCreate": false,
+    "Password": "s",
+    "Keywords": [],
+    "Master": []
 }
