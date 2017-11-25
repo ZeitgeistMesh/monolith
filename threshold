@@ -313,7 +313,7 @@ class Helper(object):
                 totalNum += message.count(i)
                 message = message.replace(i, "{"+i+"}")
                 uniqueNum += 1
-        if message == msg:
+        if totalNum == 0:
             return False
         else:
             return [message, uniqueNum, totalNum]
