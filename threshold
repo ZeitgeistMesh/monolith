@@ -67,21 +67,6 @@ class IRCBot(IRCClient):
         else:
             self.password = instance["password"]
 
-    def privmsg(self, user, channel, msg):
-        toSend = helper.isKeyword(msg)
-        if toSend:
-            helper.sendMaster("MATCH PRV %s (U:%s T:%s): (%s/%s) %s" % (self.name, toSend[1], toSend[2], user, channel, toSend[0]))
-
-    def noticed(self, user, channel, msg):
-        toSend = helper.isKeyword(msg)
-        if toSend:
-            helper.sendMaster("MATCH NOT %s (U:%s T:%s): (%s/%s) %s" % (self.name, toSend[1], toSend[2], user, channel, toSend[0]))
-
-    def action(self, user, channel, msg):
-        toSend = helper.isKeyword(msg)
-        if toSend:
-            helper.sendMaster("MATCH ACT %s (U:%s T:%s): (%s/%s) %s" % (self.name, toSend[1], toSend[2], user, channel, toSend[0]))
-
     def refresh(self):
         instance = pool[self.name]
         if not instance["nickname"] == self.nickname:
@@ -94,6 +79,30 @@ class IRCBot(IRCClient):
         self.versionNum = None
         self.versionEnv = None
         self.sourceURL = instance["source"]
+
+    def privmsg(self, user, channel, msg):
+        toSend = helper.isKeyword(msg)
+        if toSend:
+            if self.name == config["Master"][0] and channel == config["Master"][1]:
+                pass
+            else:
+                helper.sendMaster("MATCH PRV %s (U:%s T:%s): (%s/%s) %s" % (self.name, toSend[1], toSend[2], user, channel, toSend[0]))
+
+    def noticed(self, user, channel, msg):
+        toSend = helper.isKeyword(msg)
+        if toSend:
+            if self.name == config["Master"][0] and channel == config["Master"][1]:
+                pass
+            else:
+                helper.sendMaster("MATCH NOT %s (U:%s T:%s): (%s/%s) %s" % (self.name, toSend[1], toSend[2], user, channel, toSend[0]))
+
+    def action(self, user, channel, msg):
+        toSend = helper.isKeyword(msg)
+        if toSend:
+            if self.name == config["Master"][0] and channel == config["Master"][1]:
+                pass
+            else:
+                helper.sendMaster("MATCH ACT %s (U:%s T:%s): (%s/%s) %s" % (self.name, toSend[1], toSend[2], user, channel, toSend[0]))
 
     def get(self, var):
         try:
