@@ -182,6 +182,7 @@ class IRCBot(IRCClient):
     def kickedFrom(self, channel, kicker, message):
         if channel in self.channels:
             self.channels.remove(channel)
+            helper.sendMaster("KICK %s: (%s/%s) %s" % (self.name, kicker, channel, message))
 
     def connectionLost(self, reason):
         self.connected = False
