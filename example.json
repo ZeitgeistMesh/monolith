@@ -6,6 +6,7 @@
     "ListenerCertificate": "cert.pem",
     "UsePassword": true,
     "ConnectOnCreate": false,
+    "HighlightNotifications": true,
     "Password": "s",
     "Default": {
         "password": null,
