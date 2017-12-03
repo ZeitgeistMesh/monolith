@@ -7,13 +7,12 @@
     "UsePassword": true,
     "ConnectOnCreate": false,
     "HighlightNotifications": true,
+    "DistEnabled": true,
     "Password": "s",
     "Default": {
         "password": null,
         "username": null,
         "authtype": null
     },
-    "Keywords": [],
-    "KeywordsExcept": {},
     "Master": []
 }

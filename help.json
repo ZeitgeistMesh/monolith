@@ -10,5 +10,7 @@
     "enable": "enable <name",
     "disable": "disable <name>",
     "list": "list",
-    "rehash": "rehash"
+    "rehash": "rehash",
+    "rekey": "rekey",
+    "dist": "dist"
 }
