@@ -471,7 +471,10 @@ class Helper(object):
             elif cmd == "dist":
                 if config["DistEnabled"]:
                     rtrn = run(["./dist.sh"], shell=True, stdout=PIPE)
-                    info("Exit code: %s -- Stdout: %s" % (rtrn.returncode, rtrn.stdout))
+                    if config["SendDistOutput"]:
+                        info("Exit code: %s -- Stdout: %s" % (rtrn.returncode, rtrn.stdout))
+                    else:
+                        info("Exit code: %s" % rtrn.returncode)
                 else:
                     failure("The dist command is not enabled")
                     return

@@ -3,4 +3,5 @@
 *.pem
 config.json
 pool.json
+dist.sh
 env/
