@@ -3,5 +3,6 @@
 *.pem
 config.json
 pool.json
+wholist.json
 dist.sh
 env/
