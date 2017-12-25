@@ -321,6 +321,7 @@ class Helper(object):
             wholist[network] = {}
         for i in newObjects.keys():
             wholist[network][i] = newObjects[i]
+
         return
 
     def setWhoSingle(self, network, nick, ident, host):
@@ -344,22 +345,13 @@ class Helper(object):
                     result[i].append(wholist[i][x])
         return result
 
-    def saveConfig(self):
-        global config
-        with open("config.json", "w") as f:
-            dump(config, f, indent=4)
-        return
-
     def getKeywordConfig(self):
         with open("keyword.json", "r") as f:
-            keyconf = load(f)
-            return keyconf
+            return load(f)
 
-    def saveKeywordConfig(self):
-        global keyconf
-        with open("keyword.json", "w") as f:
-            dump(keyconf, f, indent=4)
-        return
+    def getWholist(self):
+        with open("wholist.json", "r") as f:
+            return load(f)
 
     def getPool(self):
         with open("pool.json", "r") as f:
@@ -369,6 +361,24 @@ class Helper(object):
                 return pool
             else:
                 return {}
+
+    def saveConfig(self):
+        global config
+        with open("config.json", "w") as f:
+            dump(config, f, indent=4)
+        return
+
+    def saveKeywordConfig(self):
+        global keyconf
+        with open("keyword.json", "w") as f:
+            dump(keyconf, f, indent=4)
+        return
+
+    def saveWholist(self):
+        global wholist
+        with open("wholist.json", "w") as f:
+            dump(wholist, f, indent=4)
+        return
 
     def savePool(self):
         global pool
@@ -539,6 +549,11 @@ class Helper(object):
                 keyconf = helper.getKeywordConfig()
                 log("Keyword configuration rehashed")
                 success("Keyword configuration rehashed successfully")
+
+            elif cmd == "savewho":
+                self.saveWholist()
+                success("Saved WHO info to file")
+                return
 
             elif cmd == "dist":
                 if config["DistEnabled"]:
@@ -1017,6 +1032,8 @@ if __name__ == "__main__":
     keyconf = helper.getKeywordConfig()
     pool = helper.getPool()
     help = helper.getHelp()
+
+    wholist = helper.getWholist()
 
     for i in pool.keys():
         if pool[i]["enabled"] == True:
