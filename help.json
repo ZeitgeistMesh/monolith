@@ -8,9 +8,10 @@
     "key": "key <master|show|add|del|except|unexcept|showexcept|monitor> [<name>] [<target>] [<key>] [<on|off>]",
     "who": "who <nick>",
     "join": "join <name> <channel> [<key>]",
-    "enable": "enable <name",
+    "enable": "enable <name>",
     "disable": "disable <name>",
     "list": "list",
+    "stats": "stats",
     "rehash": "rehash",
     "rekey": "rekey",
     "dist": "dist"
