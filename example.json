@@ -7,7 +7,6 @@
     "UsePassword": true,
     "ConnectOnCreate": false,
     "HighlightNotifications": true,
-    "Debugger": false,
     "DistEnabled": true,
     "SendDistOutput": false,
     "Password": "s",

@@ -4,6 +4,7 @@
     "add": "add <name> [<address>] [<port>] [<ssl|plain>] [<nickname>]",
     "del": "del <name>",
     "mod": "mod <name> [<key>] [<value>]",
+    "default": "default [<key>] [<value>]",
     "get": "get <name> <variable>",
     "key": "key <master|show|add|del|except|unexcept|showexcept|monitor> [<name>] [<target>] [<key>] [<on|off>]",
     "who": "who <nick>",
