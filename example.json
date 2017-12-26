@@ -12,9 +12,25 @@
     "SendDistOutput": false,
     "Password": "s",
     "Default": {
-        "password": null,
+        "host": null,
+        "port": null,
+        "protocol": null,
+        "bind": null,
+        "timeout": 30,
+        "nickname": null,
         "username": null,
-        "authtype": null
+        "realname": null,
+        "userinfo": null,
+        "finger": null,
+        "version": null,
+        "source": null,
+        "autojoin": [],
+        "authtype": null,
+        "password": null,
+        "authentity": "NickServ",
+        "key": "key.pem",
+        "certificate": "cert.pem",
+        "enabled": true
     },
     "Master": [null, null]
 }
