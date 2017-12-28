@@ -217,7 +217,15 @@ class IRCBot(IRCClient):
         helper.actKeyword(user, None, quitMessage, self.nickname, "QUT", self.name)
 
     def userKicked(self, kickee, channel, kicker, message):
+        nick, ident, host = self.parsen(kicker)
+        helper.setWhoSingle(self.name, nick, ident, host)
+
         helper.actKeyword(kicker, channel, message, self.nickname, "KCK", self.name)
+
+    def userRenamed(self, oldname, newname):
+        nick, ident, host = self.parsen(oldname)
+        helper.setWhoSingle(self.name, nick, ident, host)
+        helper.setWhoSingle(self.name, newname, ident, host)
 
     def topicUpdated(self, user, channel, newTopic):
         nick, ident, host = self.parsen(user)
