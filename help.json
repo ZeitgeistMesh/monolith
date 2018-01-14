@@ -13,7 +13,7 @@
     "disable": "disable <name>",
     "list": "list",
     "stats": "stats",
-    "rehash": "rehash",
-    "rekey": "rekey",
+    "save": "save <config|keyconf|pool|help|wholist|all>",
+    "load": "load <config|keyconf|pool|help|wholist|all>",
     "dist": "dist"
 }
