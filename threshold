@@ -935,8 +935,8 @@ class Helper(object):
                                  "authtype": config["Default"]["authtype"],
                                  "password": config["Default"]["password"],
                                  "authentity": config["Default"]["authentity"],
-                                 "key": config["ListenerKey"],
-                                 "certificate": config["ListenerCertificate"],
+                                 "key": config["Default"]["key"],
+                                 "certificate": config["Default"]["certificate"],
                                  "enabled": config["ConnectOnCreate"],
                                }
                 if config["ConnectOnCreate"] == True:
