@@ -512,6 +512,11 @@ class Helper(object):
                         self.save(spl[1])
                         success("Saved %s to %s" % (spl[1], filemap[spl[1]][0]))
                         return
+                    elif spl[1] == "all":
+                        for i in filemap.keys():
+                            helper.save(i)
+                            success("Saved %s from %s" % (i, filemap[i][0]))
+                        return
                     else:
                         incUsage("save")
                         return
@@ -524,6 +529,11 @@ class Helper(object):
                     if spl[1] in filemap.keys():
                         self.load(spl[1])
                         success("Loaded %s from %s" % (spl[1], filemap[spl[1]][0]))
+                        return
+                    elif spl[1] == "all":
+                        for i in filemap.keys():
+                            helper.load(i)
+                            success("Loaded %s from %s" % (i, filemap[i][0]))
                         return
                     else:
                         incUsage("load")
