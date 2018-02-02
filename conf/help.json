@@ -12,7 +12,7 @@
     "enable": "enable <name>",
     "disable": "disable <name>",
     "list": "list",
-    "stats": "stats",
+    "stats": "stats [<name>]",
     "save": "save <config|keyconf|pool|help|wholist|all>",
     "load": "load <config|keyconf|pool|help|wholist|all>",
     "dist": "dist"
