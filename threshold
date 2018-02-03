@@ -251,6 +251,7 @@ class IRCBotFactory(ReconnectingClientFactory):
     def __init__(self, name):
         self.instance = pool[name]
         self.name = name
+        self.client = None
         self.maxDelay = self.instance["maxdelay"]
         self.initialDelay = self.instance["initialdelay"]
         self.factor = self.instance["factor"]
@@ -264,8 +265,9 @@ class IRCBotFactory(ReconnectingClientFactory):
         return entry
 
     def clientConnectionLost(self, connector, reason):
-        self.client.connected = False
-        self.client.channels = []
+        if not self.client == None:
+            self.client.connected = False
+            self.client.channels = []
         error = reason.getErrorMessage()
         log("%s: connection lost: %s" % (self.name, error))
         helper.sendAll("%s: connection lost: %s" % (self.name, error))
@@ -273,8 +275,9 @@ class IRCBotFactory(ReconnectingClientFactory):
         #ReconnectingClientFactory.clientConnectionLost(self, connector, reason)
 
     def clientConnectionFailed(self, connector, reason):
-        self.client.connected = False
-        self.client.channels = []
+        if not self.client == None:
+            self.client.connected = False
+            self.client.channels = []
         error = reason.getErrorMessage()
         log("%s: connection failed: %s" % (self.name, error))
         helper.sendAll("%s: connection failed: %s" % (self.name, error))
@@ -963,6 +966,10 @@ class Helper(object):
                                  "protocol": protocol,
                                  "bind": config["Default"]["bind"],
                                  "timeout": config["Default"]["timeout"],
+                                 "maxdelay": config["Default"]["maxdelay"],
+                                 "initialdelay": config["Default"]["initialdelay"],
+                                 "factor": config["Default"]["factor"],
+                                 "jitter": config["Default"]["jitter"],
                                  "nickname": nickname,
                                  "username": config["Default"]["username"],
                                  "realname": config["Default"]["realname"],
@@ -1024,11 +1031,18 @@ class Helper(object):
                         spl[2] = None
                         toUnset = True
 
-                    if spl[1] in ["port", "timeout", "maxdelay", "initialdelay", "factor", "jitter"]:
+                    if spl[1] in ["port", "timeout", "maxdelay"]:
                         try:
                             spl[2] = int(spl[2])
                         except:
                             failure("Value must be an integer, not %s" % spl[2])
+                            return
+
+                    if spl[2] in ["initialdelay", "factor", "jitter"]:
+                        try:
+                            spl[3] = float(spl[3])
+                        except:
+                            failure("Value must be a floating point integer, not %s" % spl[3])
                             return
 
                     if spl[1] == "protocol":
@@ -1108,11 +1122,18 @@ class Helper(object):
                         spl[3] = None
                         toUnset = True
 
-                    if spl[2] in ["port", "timeout", "maxdelay", "initialdelay", "factor", "jitter"]:
+                    if spl[2] in ["port", "timeout", "maxdelay"]:
                         try:
                             spl[3] = int(spl[3])
                         except:
                             failure("Value must be an integer, not %s" % spl[3])
+                            return
+
+                    if spl[2] in ["initialdelay", "factor", "jitter"]:
+                        try:
+                            spl[3] = float(spl[3])
+                        except:
+                            failure("Value must be a floating point integer, not %s" % spl[3])
                             return
 
                     if spl[2] == "authtype":
