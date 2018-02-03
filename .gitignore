@@ -1,8 +1,9 @@
 *.pyc
 *.db
 *.pem
-config.json
-pool.json
-wholist.json
-dist.sh
+conf/config.json
+conf/pool.json
+conf/wholist.json
+conf/keyword.json
+conf/dist.sh
 env/
