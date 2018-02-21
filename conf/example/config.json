@@ -9,7 +9,7 @@
     "UsePassword": true,
     "ConnectOnCreate": false,
     "HighlightNotifications": true,
-	"ConnectionNotifications": true,
+    "ConnectionNotifications": true,
     "Dist": {
         "Enabled": true,
         "SendOutput": false,
