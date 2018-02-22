@@ -13,6 +13,8 @@ from json import load, dump, loads
 from sys import exit
 from subprocess import run, PIPE
 
+from utils.logging.log import *
+
 numbers = "0123456789"
 
 listener = None
@@ -33,19 +35,6 @@ filemap = {
     "help": ["help.json", "command help"],
     "wholist": ["wholist.json", "WHO lists"],
 }
-
-def log(data):
-    print("[LOG]", data)
-
-def debug(data):
-    print("[DEBUG]", data)
-
-def warn(data):
-    print("[WARNING]", data)
-
-def error(data):
-    print("[ERROR]", data)
-    exit(1)
 
 def sendData(addr, data):
     connections[addr].send(data)
