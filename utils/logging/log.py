@@ -9,4 +9,3 @@ def warn(data):
 
 def error(data):
     print("[ERROR]", data)
-    exit(1)
