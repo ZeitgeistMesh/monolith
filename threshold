@@ -20,7 +20,8 @@ from core.main import (
     saveConf,
     loadConf,
     initMain,
-)
+    )
+
 initMain()
 
 from core.main import (
@@ -29,7 +30,8 @@ from core.main import (
     pool,
     help,
     wholist,
-)
+    counters,
+    )
 
 from utils.logging.log import *
 import modules.userinfo as userinfo

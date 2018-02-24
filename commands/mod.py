@@ -13,7 +13,7 @@ class Mod:
                     return
                 optionMap = ["Viewing options for %s" % spl[1]]
                 for i in pool[spl[1]].keys():
-                    optionMap.append("%s: %s" % (i, pool[spl[1]][i]))
+                    optionMap.append("    %s: %s" % (i, pool[spl[1]][i]))
                 info("\n".join(optionMap))
                 return
 
