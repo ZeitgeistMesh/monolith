@@ -14,7 +14,7 @@ class Save:
                 elif spl[1] == "all":
                     for i in filemap.keys():
                         saveConf(i)
-                        success("Saved %s from %s" % (i, filemap[i][0]))
+                        success("Saved %s to %s" % (i, filemap[i][0]))
                     return
                 else:
                     incUsage("save")

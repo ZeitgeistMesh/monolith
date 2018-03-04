@@ -6,5 +6,6 @@ conf/pool.json
 conf/wholist.json
 conf/keyword.json
 conf/counters.json
+conf/masterbuf.json
 conf/dist.sh
 env/

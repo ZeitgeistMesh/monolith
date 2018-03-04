@@ -13,8 +13,8 @@
     "disable": "disable <name>",
     "list": "list",
     "stats": "stats [<name>]",
-    "save": "save <config|keyconf|pool|help|wholist|counters|all>",
-    "load": "load <config|keyconf|pool|help|wholist|counters|all>",
+    "save": "save <config|keyconf|pool|help|wholist|counters|masterbuf|all>",
+    "load": "load <config|keyconf|pool|help|wholist|counters|masterbuf|all>",
     "dist": "dist",
     "loadmod": "loadmod <module>"
 }

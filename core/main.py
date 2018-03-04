@@ -1,4 +1,5 @@
 from json import load, dump, loads
+
 from utils.loaders.command_loader import loadCommands
 from utils.logging.log import *
 
@@ -12,11 +13,9 @@ filemap = {
     "help": ["help.json", "command help"],
     "wholist": ["wholist.json", "WHO lists"],
     "counters": ["counters.json", "counters file"],
+    "masterbuf": ["masterbuf.json", "master buffer"],
 }
 
-numbers = "0123456789"
-
-listener = None
 connections = {}
 IRCPool = {}
 ReactorPool = {}
