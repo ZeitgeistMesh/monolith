@@ -1,6 +1,6 @@
 *.pyc
-*.db
 *.pem
+__pycache__/
 conf/config.json
 conf/pool.json
 conf/wholist.json
