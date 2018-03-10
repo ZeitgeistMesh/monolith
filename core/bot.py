@@ -101,6 +101,10 @@ class IRCBot(IRCClient):
         newnick = nickname + "_"
         return newnick
 
+    def nickChanged(self, nick):
+        self.nickname = nick
+        count.event(self.name, "selfnick")
+
     def irc_ERR_NICKNAMEINUSE(self, prefix, params):
         self._attemptedNick = self.alterCollidedNick(self._attemptedNick)
         self.setNick(self._attemptedNick)
