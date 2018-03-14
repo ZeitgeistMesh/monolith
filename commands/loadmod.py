@@ -1,4 +1,4 @@
-from core.main import *
+import main
 from utils.loaders.single_loader import loadSingle
 
 class Loadmod:
@@ -8,7 +8,7 @@ class Loadmod:
     def loadmod(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
             if length == 2:
-                rtrn = loadSingle(spl[1], register)
+                rtrn = loadSingle(spl[1], main.register)
                 if rtrn == True:
                     success("Loaded module %s" % spl[1])
                     return

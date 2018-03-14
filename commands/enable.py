@@ -1,4 +1,4 @@
-from core.main import *
+import main
 import core.helper as helper
 
 class Enable:
@@ -11,9 +11,9 @@ class Enable:
                 if not spl[1] in pool.keys():
                     failure("Name does not exist: %s" % spl[1])
                     return
-                pool[spl[1]]["enabled"] = True
-                saveConf("pool")
-                if not spl[1] in IRCPool.keys():
+                main.pool[spl[1]]["enabled"] = True
+                main.saveConf("pool")
+                if not spl[1] in main.IRCPool.keys():
                     helper.addBot(spl[1])
                 else:
                     pass

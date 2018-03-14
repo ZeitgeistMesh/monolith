@@ -1,4 +1,4 @@
-from core.main import *
+import main
 
 class Logout:
     def __init__(self, register):
@@ -7,8 +7,8 @@ class Logout:
     def logout(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
             obj.authed = False
-            if obj.addr in MonitorPool:
-                MonitorPool.remove(obj.addr)
+            if obj.addr in main.MonitorPool:
+                main.MonitorPool.remove(obj.addr)
             success("Logged out")
             return
         else:

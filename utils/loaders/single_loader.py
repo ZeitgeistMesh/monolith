@@ -1,12 +1,12 @@
 from os import listdir
-from core.main import *
+import main
 from utils.logging.log import *
 import commands
 
 def loadSingle(command, func):
     if command+".py" in listdir("commands"):
         try:
-                if command in CommandMap.keys():
+                if command in main.CommandMap.keys():
                     return "Cannot reload modules"
                 else:
                     className = command.capitalize()

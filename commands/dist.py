@@ -1,4 +1,4 @@
-from core.main import *
+import main
 from subprocess import run, PIPE
 
 class Dist:
@@ -7,9 +7,9 @@ class Dist:
 
     def dist(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
-            if config["Dist"]["Enabled"]:
-                rtrn = run([config["Dist"]["File"]], shell=True, stdout=PIPE)
-                if config["Dist"]["SendOutput"]:
+            if main.config["Dist"]["Enabled"]:
+                rtrn = run([main.config["Dist"]["File"]], shell=True, stdout=PIPE)
+                if main.config["Dist"]["SendOutput"]:
                     info("Exit code: %s -- Stdout: %s" % (rtrn.returncode, rtrn.stdout))
                 else:
                     info("Exit code: %s" % rtrn.returncode)

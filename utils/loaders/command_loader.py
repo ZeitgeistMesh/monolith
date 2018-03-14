@@ -1,5 +1,4 @@
 from os import listdir
-from core.main import *
 from utils.logging.log import *
 import commands
 

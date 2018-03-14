@@ -1,4 +1,4 @@
-from core.main import *
+import main
 
 class Save:
     def __init__(self, register):
@@ -7,14 +7,14 @@ class Save:
     def save(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
             if length == 2:
-                if spl[1] in filemap.keys():
-                    saveConf(spl[1])
-                    success("Saved %s to %s" % (spl[1], filemap[spl[1]][0]))
+                if spl[1] in main.filemap.keys():
+                    main.saveConf(spl[1])
+                    success("Saved %s to %s" % (spl[1], main.filemap[spl[1]][0]))
                     return
                 elif spl[1] == "all":
-                    for i in filemap.keys():
-                        saveConf(i)
-                        success("Saved %s to %s" % (i, filemap[i][0]))
+                    for i in main.filemap.keys():
+                        main.saveConf(i)
+                        success("Saved %s to %s" % (i, main.filemap[i][0]))
                     return
                 else:
                     incUsage("save")

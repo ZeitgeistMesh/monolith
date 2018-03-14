@@ -1,4 +1,4 @@
-from core.main import *
+import main
 import modules.userinfo as userinfo
 
 class Who:

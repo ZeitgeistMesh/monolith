@@ -1,4 +1,4 @@
-from core.main import *
+import main
 
 class Password:
     def __init__(self, register):
@@ -10,7 +10,7 @@ class Password:
             return
         else:
             if length == 2:
-                if spl[1] == config["Password"]:
+                if spl[1] == main.config["Password"]:
                     success("Authenticated successfully")
                     obj.authed = True
                     return
