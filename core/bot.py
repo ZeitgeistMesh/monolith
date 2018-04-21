@@ -328,7 +328,7 @@ class IRCBotFactory(ReconnectingClientFactory):
         error = reason.getErrorMessage()
         log("%s: connection failed: %s" % (self.name, error))
         sendAll("%s: connection failed: %s" % (self.name, error))
-        if config["ConnectionNotifications"]:
+        if main.config["ConnectionNotifications"]:
             keyword.sendMaster("CONNFAIL %s: %s" % (self.name, error))
         self.retry(connector)
         #ReconnectingClientFactory.clientConnectionFailed(self, connector, reason)
