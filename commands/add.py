@@ -101,7 +101,7 @@ class Add:
                              "certificate": main.config["Default"]["certificate"],
                              "enabled": main.config["ConnectOnCreate"],
                            }
-            if config["ConnectOnCreate"] == True:
+            if main.config["ConnectOnCreate"] == True:
                 helper.addBot(name)
             success("Successfully created bot")
             main.saveConf("pool")
