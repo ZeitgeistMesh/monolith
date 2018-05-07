@@ -48,7 +48,7 @@ class Key:
                             return
                     else:
                         if not spl[2] in spl[3]:
-                            failure("Keyword %s not in exception %s. This won't work" % (spl[2], spl[3]))
+                            failure("Keyword %s not in exception %s. This won't work." % (spl[2], spl[3]))
                             return
                         main.keyconf["KeywordsExcept"][spl[2]] = []
 

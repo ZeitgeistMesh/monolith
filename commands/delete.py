@@ -10,7 +10,7 @@ class Delete:
                 if not spl[1] in main.pool.keys():
                     failure("Name does not exist: %s" % spl[1])
                     return
-                del pool[spl[1]]
+                del main.pool[spl[1]]
                 if spl[1] in main.ReactorPool.keys():
                     if spl[1] in main.FactoryPool.keys():
                         main.FactoryPool[spl[1]].stopTrying()

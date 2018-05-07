@@ -8,14 +8,25 @@
     },
     "UsePassword": true,
     "ConnectOnCreate": false,
-    "HighlightNotifications": true,
-    "ConnectionNotifications": true,
+    "Notifications": {
+        "Highlight": true,
+        "Connection": true,
+        "Query": true
+    },
+    "Compat": {
+        "ZNC": true
+    },
     "Dist": {
         "Enabled": true,
         "SendOutput": false,
         "File": "conf/dist.sh"
     },
     "Password": "s",
+    "Tweaks": {
+        "ZNC": {
+            "Prefix": "*"
+        }
+    },
     "Default": {
         "host": null,
         "port": null,

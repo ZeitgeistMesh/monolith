@@ -6,7 +6,7 @@
     "mod": "mod <name> [<key>] [<value>]",
     "default": "default [<key>] [<value>]",
     "get": "get <name> <variable>",
-    "key": "key <master|show|add|del|except|unexcept|showexcept|monitor> [<name>] [<target>] [<key>] [<on|off>]",
+    "key": "key <master|show|add|del|except|unexcept|showexcept|monitor> [<name>] [<target>] [<key...>] [<on|off>]",
     "who": "who <nick>",
     "join": "join <name> <channel> [<key>]",
     "enable": "enable <name>",
@@ -16,5 +16,6 @@
     "save": "save <config|keyconf|pool|help|wholist|counters|masterbuf|all>",
     "load": "load <config|keyconf|pool|help|wholist|counters|masterbuf|all>",
     "dist": "dist",
-    "loadmod": "loadmod <module>"
+    "loadmod": "loadmod <module>",
+    "msg": "msg <name> <target> <message...>"
 }
