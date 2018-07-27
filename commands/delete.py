@@ -19,7 +19,7 @@ class Delete:
                         del main.IRCPool[spl[1]]
                     del main.ReactorPool[spl[1]]
                     del main.FactoryPool[spl[1]]
-                success("Successfully removed bot")
+                success("Successfully removed bot: %s" % spl[1])
                 main.saveConf("pool")
                 return
             else:

@@ -89,7 +89,7 @@ def actKeyword(user, channel, message, nickname, actType, name):
                 if main.config["Notifications"]["Query"]:
                     if user == main.config["Tweaks"]["ZNC"]["Prefix"] + "status!znc@znc.in":
                         if main.config["Compat"]["ZNC"]:
-                            sendMaster("ZNC %s %s: (%s/%s) %s" % (actType, name, user, channel, msgLower))
+                            sendMaster("ZNC %s %s: %s" % (actType, name, msgLower))
                             ZNCAlreadySent = True
                         else:
                             sendMaster("QUERY %s %s: (%s) %s" % (actType, name, user, msgLower))
@@ -98,7 +98,7 @@ def actKeyword(user, channel, message, nickname, actType, name):
                 if not ZNCAlreadySent == True:
                     if main.config["Compat"]["ZNC"]:
                         if user == main.config["Tweaks"]["ZNC"]["Prefix"] + "status!znc@znc.in":
-                            sendMaster("ZNC %s %s: (%s/%s) %s" % (actType, name, user, channel, msgLower))
+                            sendMaster("ZNC %s %s: %s" % (actType, name, msgLower))
         if toSend:
             sendMaster("MATCH %s %s (U:%s T:%s): (%s/%s) %s" % (actType, name, toSend[1], toSend[2], user, channel, toSend[0]))
             count.event(name, "keymatch")

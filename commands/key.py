@@ -123,11 +123,11 @@ class Key:
                     incUsage("key")
                     return
             elif length == 2:
-                if spl[1] == "show":
+                if spl[1] == "list":
                     info(",".join(main.keyconf["Keywords"]))
                     return
 
-                elif spl[1] == "showexcept":
+                elif spl[1] == "listexcept":
                     exceptMap = []
                     for i in main.keyconf["KeywordsExcept"].keys():
                         exceptMap.append("Key: %s" % i)

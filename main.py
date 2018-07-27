@@ -14,7 +14,8 @@ filemap = {
     "wholist": ["wholist.json", "WHO lists"],
     "counters": ["counters.json", "counters file"],
     "masterbuf": ["masterbuf.json", "master buffer"],
-}
+    "monitor": ["monitor.json", "monitoring database"],
+    }
 
 connections = {}
 IRCPool = {}
