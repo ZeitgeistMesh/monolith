@@ -25,12 +25,15 @@
     "Tweaks": {
         "ZNC": {
             "Prefix": "*"
+        },
+        "Delays": {
+            "WhoLoop": 60
         }
     },
     "Default": {
         "host": null,
         "port": null,
-        "protocol": null,
+        "protocol": "ssl",
         "bind": null,
         "timeout": 30,
         "maxdelay": 360,

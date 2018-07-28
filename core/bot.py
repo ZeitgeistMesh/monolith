@@ -247,7 +247,7 @@ class IRCBot(IRCClient):
                 main.saveConf("masterbuf")
         lc = LoopingCall(self.getWho, channel)
         self._getWho[channel] = lc
-        lc.start(60)
+        lc.start(main.config["Tweaks"]["Delays"]["WhoLoop"])
 
     def left(self, channel, message):
         if channel in self.channels:
