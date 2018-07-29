@@ -27,7 +27,8 @@
             "Prefix": "*"
         },
         "Delays": {
-            "WhoLoop": 60
+            "WhoLoop": 600,
+            "WhoRange": 1800
         }
     },
     "Default": {
