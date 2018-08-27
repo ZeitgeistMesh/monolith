@@ -29,7 +29,6 @@ def sendMaster(data):
         if not hasMonitors:
             main.masterbuf.append(data)
             main.saveConf("masterbuf")
-        warn("Master with no IRC instance defined")
 
     for i in main.MonitorPool:
         main.connections[i].send(data)
