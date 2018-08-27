@@ -6,6 +6,7 @@
         "Key": "key.pem",
         "Certificate": "cert.pem"
     },
+    "RedisSocket": "/tmp/redis.sock",
     "UsePassword": true,
     "ConnectOnCreate": false,
     "Notifications": {
