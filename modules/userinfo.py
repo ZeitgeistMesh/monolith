@@ -3,7 +3,7 @@ from string import digits
 from utils.logging.log import *
 
 def getWhoSingle(name, query):
-    result = main.r.sscan("live.who."+name, 0, query)
+    result = main.r.sscan("live.who."+name, 0, query, count=9999999)
     if result[1] == []:
         return None
     return [i.decode() for i in result[1]]
