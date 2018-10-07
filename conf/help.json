@@ -19,5 +19,6 @@
     "dist": "dist",
     "loadmod": "loadmod <module>",
     "msg": "msg <name> <target> <message...>",
-    "mon": "mon -h"
+    "mon": "mon -h",
+    "chans": "chans <nick>"
 }
