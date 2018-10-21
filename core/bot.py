@@ -76,7 +76,7 @@ class IRCBot(IRCClient):
 
     def privmsg(self, user, channel, msg):
         nick, ident, host = self.parsen(user)
-        userinfo.editUser(self.net, channel, nick, user)
+        #userinfo.editUser(self.net, channel, nick, user)
         count.event(self.net, "privmsg")
 
         keyword.actKeyword(user, channel, msg, self.nickname, "MSG", self.name)
