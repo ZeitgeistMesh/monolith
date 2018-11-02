@@ -20,6 +20,6 @@
     "loadmod": "loadmod <module>",
     "msg": "msg <name> <target> <message...>",
     "mon": "mon -h",
-    "chans": "chans <nick>",
-    "users": "users <channel>"
+    "chans": "chans <nick> [<nick> ...]",
+    "users": "users <channel> [<channel> ...]"
 }
