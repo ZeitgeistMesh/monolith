@@ -12,10 +12,11 @@ filemap = {
     "keyconf": ["keyword.json", "keyword lists"],
     "pool": ["pool.json", "pool"],
     "help": ["help.json", "command help"],
-#    "wholist": ["wholist.json", "WHO lists"],
     "counters": ["counters.json", "counters file"],
     "masterbuf": ["masterbuf.json", "master buffer"],
     "monitor": ["monitor.json", "monitoring database"],
+    "alias": ["alias.json", "alias details"],
+    "relay": ["relay.json", "relay list"],
     }
 
 connections = {}

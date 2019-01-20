@@ -3,14 +3,20 @@ import main
 def sendData(addr, data):
     main.connections[addr].send(data)
 
+def sendWithPrefix(addr, data, prefix):
+    toSend = ""
+    for i in data.split("\n"):
+        toSend += prefix + " " + i + "\n"
+    sendData(addr, toSend)
+
 def sendSuccess(addr, data):
-    sendData(addr, "[y] " + data)
+    sendWithPrefix(addr, data, "[y]")
 
 def sendFailure(addr, data):
-    sendData(addr, "[n] " + data)
+    sendWithPrefix(addr, data, "[n]")
 
 def sendInfo(addr, data):
-    sendData(addr, "[i] " + data)
+    sendWithPrefix(addr, data, "[i]")
 
 def sendAll(data):
     for i in main.connections:

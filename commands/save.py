@@ -16,6 +16,8 @@ class Save:
                         main.saveConf(i)
                         success("Saved %s to %s" % (i, main.filemap[i][0]))
                     return
+                elif spl[1] == "list":
+                    info(", ".join(main.filemap.keys()))
                 else:
                     incUsage("save")
                     return
