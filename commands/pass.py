@@ -1,8 +1,8 @@
 import main
 
-class Password:
-    def __init__(self, register):
-        register("pass", self.password)
+class Pass:
+    def __init__(self, *args):
+        self.password(*args)
 
     def password(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

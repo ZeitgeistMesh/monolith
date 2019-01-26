@@ -4,8 +4,8 @@ import modules.userinfo as userinfo
 from string import digits
 
 class Stats:
-    def __init__(self, register):
-        register("stats", self.stats)
+    def __init__(self, *args):
+        self.stats(*args)
 
     def stats(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

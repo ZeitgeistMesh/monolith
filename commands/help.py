@@ -1,8 +1,8 @@
 import main
 
 class Help:
-    def __init__(self, register):
-        register("help", self.help)
+    def __init__(self, *args):
+        self.help(*args)
 
     def help(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

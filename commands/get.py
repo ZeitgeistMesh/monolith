@@ -1,8 +1,8 @@
 import main
 
 class Get:
-    def __init__(self, register):
-        register("get", self.get)
+    def __init__(self, *args):
+        self.get(*args)
 
     def get(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

@@ -2,8 +2,8 @@ import main
 import modules.keyword as keyword
 
 class Key:
-    def __init__(self, register):
-        register("key", self.key)
+    def __init__(self, *args):
+        self.key(*args)
 
     def key(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

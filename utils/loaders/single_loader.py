@@ -1,17 +1,26 @@
 from os import listdir
-import main
+from importlib import reload
+from sys import modules
+
 from utils.logging.log import *
 import commands
 
-def loadSingle(command, func):
-    if command+".py" in listdir("commands"):
+from main import CommandMap
+
+def loadSingle(commandName):
+    if commandName+".py" in listdir("commands"):
+        className = commandName.capitalize()
         try:
-                if command in main.CommandMap.keys():
-                    return "Cannot reload modules"
-                else:
-                    className = command.capitalize()
-                    __import__("commands.%s" % command)
-                    eval("commands.%s.%s(func)" % (command, className))
-                return True
+            if commandName in CommandMap.keys():
+                reload(modules["commands."+commandName])
+                CommandMap[commandName] = getattr(modules["commands."+commandName], className)
+                debug("Reloaded command: %s" % commandName)
+                return "RELOAD"
+            module = __import__('commands.%s' % commandName)
+            CommandMap[commandName] = getattr(getattr(module, commandName), className)
+            debug("Registered command: %s" % commandName)
+            return True
+
         except Exception as err:
             return err
+    return False

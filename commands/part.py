@@ -1,8 +1,8 @@
 import main
 
 class Part:
-    def __init__(self, register):
-        register("part", self.part)
+    def __init__(self, *args):
+        self.part(*args)
 
     def part(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

@@ -1,8 +1,8 @@
 import main
 
 class Load:
-    def __init__(self, register):
-        register("load", self.load)
+    def __init__(self, *args):
+        self.list(*args)
 
     def load(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

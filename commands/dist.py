@@ -2,8 +2,8 @@ import main
 from subprocess import run, PIPE
 
 class Dist:
-    def __init__(self, register):
-        register("dist", self.dist)
+    def __init__(self, *args):
+        self.dist(*args)
 
     def dist(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

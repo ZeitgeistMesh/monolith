@@ -2,8 +2,8 @@ import main
 from yaml import dump
 
 class Relay:
-    def __init__(self, register):
-        register("relay", self.relay)
+    def __init__(self, *args):
+        self.relay(*args)
 
     def relay(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

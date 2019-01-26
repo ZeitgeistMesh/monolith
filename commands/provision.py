@@ -2,8 +2,8 @@ import main
 from modules import provision
 
 class Provision:
-    def __init__(self, register):
-        register("provision", self.provision)
+    def __init__(self, *args):
+        self.provision(*args)
 
     def provision(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

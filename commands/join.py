@@ -1,8 +1,8 @@
 import main
 
 class Join:
-    def __init__(self, register):
-        register("join", self.join)
+    def __init__(self, *args):
+        self.join(*args)
 
     def join(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

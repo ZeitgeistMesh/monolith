@@ -1,8 +1,8 @@
 import main
 
 class Msg:
-    def __init__(self, register):
-        register("msg", self.msg)
+    def __init__(self, *args):
+        self.msg(*args)
 
     def msg(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

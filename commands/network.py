@@ -2,8 +2,8 @@ import main
 from yaml import dump
 
 class Network:
-    def __init__(self, register):
-        register("network", self.network)
+    def __init__(self, *args):
+        self.network(*args)
 
     def network(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

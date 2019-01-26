@@ -1,8 +1,8 @@
 import main
 
-class Delete:
-    def __init__(self, register):
-        register("del", self.delete)
+class Del:
+    def __init__(self, *args):
+        self.delete(*args)
 
     def delete(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

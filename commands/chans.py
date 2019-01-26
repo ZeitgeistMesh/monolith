@@ -2,8 +2,8 @@ import main
 import modules.userinfo as userinfo
 
 class Chans:
-    def __init__(self, register):
-        register("chans", self.chans)
+    def __init__(self, *args):
+        self.chans(*args)
 
     def chans(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:

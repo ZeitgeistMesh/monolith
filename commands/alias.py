@@ -2,8 +2,8 @@ import main
 from yaml import dump
 
 class Alias:
-    def __init__(self, register):
-        register("alias", self.alias)
+    def __init__(self, *args):
+        self.alias(*args)
 
     def alias(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
