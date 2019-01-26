@@ -12,10 +12,10 @@ class Relay:
                     if spl[2] in main.relay.keys():
                         failure("Relay already exists: %s" % spl[2])
                         return
+                    if not spl[4].isdigit():
+                        failure("Port must be an integer, not %s" % spl[4])
+                        return
                     else:
-                        if not spl[4].isdigit():
-                            failure("Port must be an integer, not %s" % spl[4])
-                            return
                         main.relay[spl[2]] = {"host": spl[3],
                                               "port": spl[4],
                                               "user": spl[5],

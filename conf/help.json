@@ -1,10 +1,8 @@
 {
     "pass": "pass <password>",
     "logout": "logout",
-    "add": "add <name> [<address>] [<port>] [<ssl|plain>] [<nickname>]",
     "del": "del <name>",
     "mod": "mod <name> [<key>] [<value>]",
-    "default": "default [<key>] [<value>]",
     "get": "get <name> <variable>",
     "key": "key <master|list|add|del|except|unexcept|listexcept|monitor> [<name>] [<target>] [<key...>] [<on|off>]",
     "who": "who <query>",
@@ -22,6 +20,8 @@
     "mon": "mon -h",
     "chans": "chans <nick> [<nick> ...]",
     "users": "users <channel> [<channel> ...]",
-    "alias": "alias <add|del|list> [<alias> <nickname> <ident> <realname>]",
-    "relay": "relay <add|del|list> [<relay> <host> <port> <user> <password>"
+    "alias": "alias <add|del|list> [<alias> <nickname> <altnick> <ident> <realname> <password>]",
+    "relay": "relay <add|del|list> [<relay> <host> <port> <user> <password>]",
+    "network": "network <add|del|list> [<name> <address> <port> <ssl|plain> <sasl|ns|none>]",
+    "provision": "provision <relay> <alias> [<network>]"
 }

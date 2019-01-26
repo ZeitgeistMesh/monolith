@@ -10,13 +10,14 @@ certPath = "cert/"
 filemap = {
     "config": ["config.json", "configuration"],
     "keyconf": ["keyword.json", "keyword lists"],
-    "pool": ["pool.json", "pool"],
+    "pool": ["pool.json", "network, alias and relay mappings"],
     "help": ["help.json", "command help"],
     "counters": ["counters.json", "counters file"],
     "masterbuf": ["masterbuf.json", "master buffer"],
     "monitor": ["monitor.json", "monitoring database"],
     "alias": ["alias.json", "alias details"],
     "relay": ["relay.json", "relay list"],
+    "network": ["network.json", "network list"],
     }
 
 connections = {}

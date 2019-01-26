@@ -10,5 +10,6 @@ conf/masterbuf.json
 conf/monitor.json
 conf/alias.json
 conf/relay.json
+conf/network.json
 conf/dist.sh
 env/
