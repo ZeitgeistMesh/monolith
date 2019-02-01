@@ -121,7 +121,11 @@ class IRCBot(IRCClient):
         nick = step[0]
         if len(step) == 2:
             step2 = step[1].split("@")
-            ident, host = step2
+            if len(step2) == 2:
+                ident, host = step2
+            else:
+                ident = nick
+                host = nick
         else:
             ident = nick
             host = nick

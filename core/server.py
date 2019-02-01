@@ -29,7 +29,7 @@ class Server(Protocol):
 
     def connectionMade(self):
         log("Connection from %s:%s" % (self.addr.host, self.addr.port))
-        self.send("Hello.")
+        self.send("Greetings.")
 
     def connectionLost(self, reason):
         self.authed = False
