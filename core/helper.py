@@ -16,23 +16,12 @@ def startBot(name):
     certFN = main.certPath+main.config["Certificate"]
     contextFactory = DefaultOpenSSLContextFactory(keyFN.encode("utf-8", "replace"),
             certFN.encode("utf-8", "replace"))
-    if "bind" in main.relay[relay].keys():
-        bot = IRCBotFactory(name)
-        rct = reactor.connectSSL(host,
-                port,
-                bot, contextFactory,
-                bindAddress=main.relay[relay]["bind"])
+    bot = IRCBotFactory(name)
+    rct = reactor.connectSSL(host,
+            port,
+            bot, contextFactory)
 
-        main.ReactorPool[name] = rct
-        main.FactoryPool[name] = bot
-        return
-    else: 
-        bot = IRCBotFactory(name)
-        rct = reactor.connectSSL(host,
-                port,
-                bot, contextFactory)
-
-        main.ReactorPool[name] = rct
-        main.FactoryPool[name] = bot
-        return
+    main.ReactorPool[name] = rct
+    main.FactoryPool[name] = bot
+    return
 

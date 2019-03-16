@@ -2,7 +2,7 @@ import main
 
 class Load:
     def __init__(self, *args):
-        self.list(*args)
+        self.load(*args)
 
     def load(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
