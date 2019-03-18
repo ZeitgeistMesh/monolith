@@ -17,9 +17,11 @@ filemap = {
     "alias": ["alias.json", "alias details"],
     "relay": ["relay.json", "relay list"],
     "network": ["network.json", "network list"],
+    "tokens": ["tokens.json", "authentication tokens"],
     }
 
 connections = {}
+relayConnections = {}
 IRCPool = {}
 ReactorPool = {}
 FactoryPool = {}

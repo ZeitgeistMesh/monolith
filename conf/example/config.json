@@ -4,12 +4,17 @@
         "Address": "127.0.0.1",
         "UseSSL": true
     },
+    "Relay": {
+        "Enabled": true,
+        "Port": 13868,
+        "Address": "127.0.0.1",
+        "UseSSL": true
+    },
     "Key": "key.pem",
     "Certificate": "cert.pem",
     "RedisSocket": "/tmp/redis.sock",
     "UsePassword": true,
     "ConnectOnCreate": false,
-    "RelayPassword": "s",
     "Notifications": {
         "Highlight": true,
         "Connection": true,

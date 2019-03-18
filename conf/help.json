@@ -24,5 +24,6 @@
     "relay": "relay <add|del|list> [<relay> <host> <port> <user> <password>]",
     "network": "network <add|del|list> [<name> <address> <port> <ssl|plain> <sasl|ns|none>]",
     "provision": "provision <relay> <alias> [<network>]",
-    "cmd": "cmd <relay> <user> <entity> <text ...>"
+    "cmd": "cmd <relay> <user> <entity> <text ...>",
+    "token": "token <add|del|list> [<key>] [<relay>]"
 }
