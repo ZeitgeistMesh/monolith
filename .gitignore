@@ -11,5 +11,6 @@ conf/monitor.json
 conf/alias.json
 conf/relay.json
 conf/network.json
+conf/tokens.json
 conf/dist.sh
 env/
