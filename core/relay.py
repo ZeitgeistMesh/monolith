@@ -64,8 +64,8 @@ class Relay(Protocol):
                 self.sendErr("SUBSCRIBED")
                 return
             self.subscriptions.append(i)
-            self.sendMsg({"type": "success"})
-            return
+        self.sendMsg({"type": "success"})
+        return
 
     def handleUnubscribe(self, lst):
         if not isinstance(lst, list):
@@ -78,9 +78,9 @@ class Relay(Protocol):
             if not i in self.subscriptions:
                 self.sendErr("NOTSUBSCRIBED")
                 return
-            del self.subscriptions[i]
-            self.sendMsg({"type": "success"})
-            return
+        del self.subscriptions[i]
+        self.sendMsg({"type": "success"})
+        return
 
     def handleHello(self, parsed):
         if parsed["key"] in main.tokens.keys():
