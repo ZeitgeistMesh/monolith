@@ -30,6 +30,9 @@ MonitorPool = []
 
 CommandMap = {}
 
+runningSample = 0
+lastMinuteSample = 0
+
 def nets():
     if not "pool" in globals():
         return

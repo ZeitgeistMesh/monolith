@@ -14,7 +14,7 @@ from utils.loaders.command_loader import loadCommands
 from core.helper import startBot
 from core.server import Server, ServerFactory
 from core.relay import Relay, RelayFactory
-
+import modules.counters
 loadCommands()
 
 if __name__ == "__main__":
@@ -38,5 +38,5 @@ if __name__ == "__main__":
             continue
         if main.pool[i]["enabled"] == True:
             startBot(i)
-
+    modules.counters.setupCounterLoop()
     reactor.run()
