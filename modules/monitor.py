@@ -57,6 +57,7 @@ def event(name, target, cast):
                 newCast["target"] = target
             if "exact" in newCast.keys():
                 del newCast["exact"]
+            newCast["name"] = name
             main.relayConnections[i].send(dumps(newCast))
     monitorGroups = testNetTarget(name, target)
     if monitorGroups == False:
