@@ -24,7 +24,6 @@ class Mon:
 
         self.parser.add_argument("--type", nargs="*", metavar="type", dest="specType", help="Specify type of spec matching. Available types: join, part, quit, msg, topic, mode, nick, kick, notice, action, who")
         self.parser.add_argument("--free", nargs="*", metavar="query", dest="free", help="Use freeform matching")
-        self.parser.add_argument("--exact", nargs="*", metavar="query", dest="exact", help="Use exact matching")
         self.parser.add_argument("--nick", nargs="*", metavar="nickname", dest="nick", help="Use nickname matching")
         self.parser.add_argument("--ident", nargs="*", metavar="ident", dest="ident", help="Use ident matching")
         self.parser.add_argument("--host", nargs="*", metavar="host", dest="host", help="Use host matching")
@@ -208,8 +207,6 @@ class Mon:
             cast["status"] = obj.status
         if not obj.free == None:
             cast["free"] = obj.free
-        if not obj.exact == None:
-            cast["exact"] = obj.exact
         if not obj.nick == None:
             cast["nick"] = obj.nick
         if not obj.ident == None:

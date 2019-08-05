@@ -8,7 +8,6 @@ certPath = "cert/"
 
 filemap = {
     "config": ["config.json", "configuration"],
-    "keyconf": ["keyword.json", "keyword lists"],
     "pool": ["pool.json", "network, alias and relay mappings"],
     "help": ["help.json", "command help"],
     "counters": ["counters.json", "counters file"],
