@@ -140,5 +140,5 @@ def sendRelayNotification(name, cast):
             if cast["type"] in main.relayConnections[i].subscriptions or set(main.relayConnections[i].subscriptions).issubset(cast):
                 newCast = deepcopy(cast)
                 newCast["name"] = name
-                newCast["time"] = datetime.now()
+                newCast["time"] = str(datetime.now())
                 main.relayConnections[i].send(dumps(newCast))
