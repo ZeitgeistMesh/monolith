@@ -4,7 +4,6 @@ __pycache__/
 conf/config.json
 conf/pool.json
 conf/wholist.json
-conf/keyword.json
 conf/counters.json
 conf/masterbuf.json
 conf/monitor.json
