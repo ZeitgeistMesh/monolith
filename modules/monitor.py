@@ -50,7 +50,7 @@ def magicFunction(A, B):
     else:
         return all(A[k] in B[k] for k in set(A) & set(B)) and set(B) <= set(A)
 
-def event(name, cast, event=None):
+def event(name, numberedName, cast, event=None):
     if "target" in cast.keys():
         target = cast["target"]
     else:
@@ -58,7 +58,7 @@ def event(name, cast, event=None):
     if set(["nick", "ident", "host", "message"]).issubset(set(cast)):
         if main.config["Compat"]["ZNC"] and "message" in cast.keys():
             if cast["nick"][0] == main.config["Tweaks"]["ZNC"]["Prefix"] and cast["ident"] == "znc" and cast["host"] == "znc.in":
-                sendRelayNotification(name, {"type": "znc", "message": cast["message"]})
+                sendRelayNotification(numberedName, {"type": "znc", "message": cast["message"]})
                 return
 
     sendRelayNotification(name, cast)
