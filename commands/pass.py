@@ -1,6 +1,6 @@
 import main
 
-class Pass:
+class PassCommand:
     def __init__(self, *args):
         self.password(*args)
 

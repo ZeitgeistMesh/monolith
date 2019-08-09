@@ -1,6 +1,6 @@
 import main
 
-class Del:
+class DelCommand:
     def __init__(self, *args):
         self.delete(*args)
 

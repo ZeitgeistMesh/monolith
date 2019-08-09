@@ -4,7 +4,7 @@ import sys
 from io import StringIO
 from yaml import dump
 
-class Mon:
+class MonCommand:
     def __init__(self, *args):
         self.mon(*args)
 

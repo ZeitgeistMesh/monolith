@@ -1,6 +1,6 @@
 import main
 
-class Msg:
+class MsgCommand:
     def __init__(self, *args):
         self.msg(*args)
 

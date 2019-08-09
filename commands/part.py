@@ -1,6 +1,6 @@
 import main
 
-class Part:
+class PartCommand:
     def __init__(self, *args):
         self.part(*args)
 

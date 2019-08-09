@@ -1,6 +1,6 @@
 import main
 
-class Load:
+class LoadCommand:
     def __init__(self, *args):
         self.load(*args)
 

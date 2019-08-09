@@ -1,7 +1,7 @@
 import main
 import modules.userinfo as userinfo
 
-class Chans:
+class ChansCommand:
     def __init__(self, *args):
         self.chans(*args)
 

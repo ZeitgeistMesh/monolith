@@ -1,6 +1,6 @@
 import main
 
-class Join:
+class JoinCommand:
     def __init__(self, *args):
         self.join(*args)
 

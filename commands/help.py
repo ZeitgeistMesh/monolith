@@ -1,6 +1,6 @@
 import main
 
-class Help:
+class HelpCommand:
     def __init__(self, *args):
         self.help(*args)
 

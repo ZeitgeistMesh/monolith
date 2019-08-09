@@ -1,7 +1,7 @@
 import main
 from modules import provision
 
-class Provision:
+class ProvisionCommand:
     def __init__(self, *args):
         self.provision(*args)
 

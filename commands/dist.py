@@ -1,7 +1,7 @@
 import main
 from subprocess import run, PIPE
 
-class Dist:
+class DistCommand:
     def __init__(self, *args):
         self.dist(*args)
 

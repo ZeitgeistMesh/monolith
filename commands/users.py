@@ -1,7 +1,7 @@
 import main
 import modules.userinfo as userinfo
 
-class Users:
+class UsersCommand:
     def __init__(self, *args):
         self.users(*args)
 

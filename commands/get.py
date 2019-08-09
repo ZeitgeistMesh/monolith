@@ -1,6 +1,6 @@
 import main
 
-class Get:
+class GetCommand:
     def __init__(self, *args):
         self.get(*args)
 

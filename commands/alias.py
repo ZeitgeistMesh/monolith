@@ -1,7 +1,7 @@
 import main
 from yaml import dump
 
-class Alias:
+class AliasCommand:
     def __init__(self, *args):
         self.alias(*args)
 
