@@ -17,6 +17,7 @@ filemap = {
     "relay": ["relay.json", "relay list"],
     "network": ["network.json", "network list"],
     "tokens": ["tokens.json", "authentication tokens"],
+    "aliasdata": ["aliasdata.json", "data for alias generation"]
     }
 
 connections = {}

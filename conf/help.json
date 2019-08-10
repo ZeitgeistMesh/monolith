@@ -20,7 +20,7 @@
     "mon": "mon -h",
     "chans": "chans <nick> [<nick> ...]",
     "users": "users <channel> [<channel> ...]",
-    "alias": "alias <add|del|list> [<alias> <nickname> <altnick> <ident> <realname> <password>]",
+    "alias": "alias <add|del|list> [<alias> <nickname> <altnick> <ident> <realname> <password> OR auto]",
     "relay": "relay <add|del|list> [<relay> <host> <port> <user> <password>]",
     "network": "network <add|del|list> [<name> <address> <port> <ssl|plain> <sasl|ns|none>]",
     "provision": "provision <relay> <alias> [<network>]",
