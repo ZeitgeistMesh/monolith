@@ -1,7 +1,7 @@
 import main
 from yaml import dump
 
-class Mod:
+class ModCommand:
     def __init__(self, *args):
         self.mod(*args)
 

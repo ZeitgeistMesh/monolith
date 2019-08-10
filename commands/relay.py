@@ -1,7 +1,7 @@
 import main
 from yaml import dump
 
-class Relay:
+class RelayCommand:
     def __init__(self, *args):
         self.relay(*args)
 

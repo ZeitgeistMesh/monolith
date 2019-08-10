@@ -2,7 +2,7 @@ import main
 from yaml import dump
 import modules.alias as alias
 
-class Alias:
+class AliasCommand:
     def __init__(self, *args):
         self.alias(*args)
 

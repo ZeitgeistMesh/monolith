@@ -1,7 +1,7 @@
 import main
 from yaml import dump
 
-class List:
+class ListCommand:
     def __init__(self, *args):
         self.list(*args)
 
