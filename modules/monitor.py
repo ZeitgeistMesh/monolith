@@ -55,11 +55,6 @@ def event(name, numberedName, cast, event=None):
         target = cast["target"]
     else:
         target = None
-    if set(["nick", "ident", "host", "message"]).issubset(set(cast)):
-        if main.config["Compat"]["ZNC"] and "message" in cast.keys():
-            if cast["nick"][0] == main.config["Tweaks"]["ZNC"]["Prefix"] and cast["ident"] == "znc" and cast["host"] == "znc.in":
-                sendRelayNotification(numberedName, {"type": "znc", "message": cast["message"]})
-                return
 
     sendRelayNotification(name, cast)
     monitorGroups = testNetTarget(name, target)

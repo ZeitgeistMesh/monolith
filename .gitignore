@@ -5,7 +5,6 @@ conf/config.json
 conf/pool.json
 conf/wholist.json
 conf/counters.json
-conf/masterbuf.json
 conf/monitor.json
 conf/alias.json
 conf/relay.json

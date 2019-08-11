@@ -13,7 +13,6 @@ class Cmd:
                     return
 
                 commands = {spl[3]: [" ".join(spl[4:])]}
-                print(" ".join(spl[4:]))
                 success("Sending commands to relay %s as user %s" % (spl[1], spl[2]))
                 deliverRelayCommands(spl[1], commands, user=spl[2])
                 return

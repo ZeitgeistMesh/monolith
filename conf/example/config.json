@@ -15,18 +15,14 @@
     "RedisSocket": "/tmp/redis.sock",
     "UsePassword": true,
     "ConnectOnCreate": false,
-    "Notifications": {
-        "Highlight": true,
-        "Connection": true,
-        "Query": true
-    },
-    "Compat": {
-        "ZNC": true
-    },
     "Dist": {
         "Enabled": true,
         "SendOutput": false,
         "File": "conf/dist.sh"
+    },
+    "Toggles": {
+        "Who": false,
+        "CycleChans": true
     },
     "Password": "s",
     "Tweaks": {
@@ -42,6 +38,5 @@
             "Factor": 2.718281828459045,
             "Jitter": 0.11962656472
         }
-    },
-    "Master": [null, null]
+    }
 }
