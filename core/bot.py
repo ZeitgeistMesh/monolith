@@ -6,6 +6,7 @@ from twisted.internet import reactor
 
 from string import digits
 from random import randint
+from copy import deepcopy
 
 from modules import userinfo
 from modules import counters as count
@@ -74,8 +75,7 @@ class IRCRelay(IRCClient):
     def signedOn(self):
         self.connected = True
         log("signed on as a relay: %s" % self.relay)
-        if main.config["Notifications"]["Connection"]:
-            sendRelayNotification("Relay", {"type": "conn", "status": "connected"}) 
+        #sendRelayNotification("Relay", {"type": "conn", "status": "connected"})  nobody actually cares
         for i in self.relayCommands.keys():
             for x in self.relayCommands[i]:
                 self.msg(main.config["Tweaks"]["ZNC"]["Prefix"]+i, x)
@@ -131,29 +131,69 @@ class IRCBot(IRCClient):
 
         return [nick, ident, host]
 
+    def event(self, **cast):
+        for i in list(cast.keys()): # Make a copy of the .keys() as Python 3 cannot handle iterating over
+            if cast[i] == "":       #  a dictionary that changes length with each iteration
+                del cast[i]
+        if "muser" in cast.keys():
+            cast["nick"], cast["ident"], cast["host"] = self.parsen(cast["muser"])
+            del cast["muser"]
+        if set(["nick", "ident", "host", "message"]).issubset(set(cast)):
+            if "message" in cast.keys():
+                if cast["ident"] == "znc" and cast["host"] == "znc.in":
+                    cast["type"] = "znc"
+                    cast["name"] = self.name
+                    del cast["nick"]
+                    del cast["ident"]
+                    del cast["host"]
+                    del cast["target"]
+        if not cast["type"] in ["query", "self", "highlight", "znc", "who"]:
+            if "target" in cast.keys():
+                if cast["target"].lower() == self.nickname.lower():
+                    #castDup = deepcopy(cast)
+                    cast["mtype"] = cast["type"]
+                    cast["type"] = "query"
+                    cast["name"] = self.name
+                    #self.event(**castDup)
+                    # Don't call self.event for this one because queries are not events on a
+                    #  channel, but we still want to see them
+            if "user" in cast.keys():
+                if cast["user"].lower() == self.nickname.lower():
+                    castDup = deepcopy(cast)
+                    castDup["mtype"] = cast["type"]
+                    castDup["type"] = "self"
+                    castDup["name"] = self.name
+                    self.event(**castDup)
+            if "nick" in cast.keys():
+                if cast["nick"].lower() == self.nickname.lower():
+                    castDup = deepcopy(cast)
+                    castDup["mtype"] = cast["type"]
+                    castDup["type"] = "self"
+                    castDup["name"] = self.name
+                    self.event(**castDup)
+            if "message" in cast.keys() and not cast["type"] == "query": # Don't highlight queries
+                if self.nickname.lower() in cast["message"].lower():
+                    castDup = deepcopy(cast)
+                    castDup["mtype"] = cast["type"]
+                    castDup["type"] = "highlight"
+                    castDup["name"] = self.name
+                    self.event(**castDup)
+
+        if "name" not in cast.keys():
+            cast["name"] = self.net
+        if cast["type"] in ["msg", "notice", "action"]:
+            userinfo.editUser(self.net, cast["nick"]+"!"+cast["ident"]+"@"+cast["host"])
+        count.event(self.net, cast["type"])
+        monitor.event(self.net, self.name, cast)
+
     def privmsg(self, user, channel, msg):
-        nick, ident, host = self.parsen(user)
-        # ZNC adds messages when no users are in the channel, messing up tracking
-        #userinfo.editUser(self.net, channel, nick, user)
-        count.event(self.net, "msg")
-        #event = None
-        #if self.nickname.lower() in msg.lower():
-        #    event = "highlight"
-        monitor.event(self.net, self.name, {"type": "msg", "nick": nick, "ident": ident, "host": host, "target": channel, "message": msg})
+        self.event(type="msg", muser=user, target=channel, message=msg)
 
     def noticed(self, user, channel, msg):
-        nick, ident, host = self.parsen(user)
-        #userinfo.editUser(self.net, channel, nick, user)
-        count.event(self.net, "notice")
-
-        monitor.event(self.net, self.name, {"type": "notice", "nick": nick, "ident": ident, "host": host, "target": channel, "message": msg})
+        self.event(type="notice", muser=user, target=channel, message=msg)
 
     def action(self, user, channel, msg):
-        nick, ident, host = self.parsen(user)
-        #userinfo.editUser(self.net, channel, nick, user)
-        count.event(self.net, "action")
-
-        monitor.event(self.net, self.name, {"type": "action", "nick": nick, "ident": ident, "host": host, "target": channel, "message": msg})
+        self.event(type="action", muser=user, target=channel, message=msg)
 
     def get(self, var):
         try:
@@ -175,7 +215,7 @@ class IRCBot(IRCClient):
         oldnick, ident, host = self.parsen(olduser)
         userinfo.renameUser(self.net, oldnick, olduser, newnick, newnick+"!"+ident+"@"+host)
         self.nickname = newnick
-        count.event(self.net, "selfnick")
+        self.event(type="self", mtype="nick", nick=oldnick, ident=ident, host=host, user=newnick)
 
     def irc_ERR_NICKNAMEINUSE(self, prefix, params):
         self._attemptedNick = self.alterCollidedNick(self._attemptedNick)
@@ -195,7 +235,7 @@ class IRCBot(IRCClient):
 
     def irc_RPL_WHOREPLY(self, prefix, params):
         channel = params[1]
-        user = params[2]
+        ident = params[2]
         host = params[3]
         server = params[4]
         nick = params[5]
@@ -204,9 +244,8 @@ class IRCBot(IRCClient):
         if channel not in self._who:
             return
         n = self._who[channel][1]
-        n.append([nick, user, host, server, status, realname])
-        count.event(self.net, "whoreply")
-        monitor.event(self.net, self.name, {"type": "who", "nick": nick, "ident": user, "host": host, "realname": realname, "target": channel, "server": server, "status": status})
+        n.append([nick, nick, host, server, status, realname])
+        self.event(type="who", nick=nick, ident=ident, host=host, realname=realname, target=channel, server=server, status=status)
 
     def irc_RPL_ENDOFWHO(self, prefix, params):
         channel = params[1]
@@ -258,7 +297,7 @@ class IRCBot(IRCClient):
         newNicklist = []
         for i in nicklist[1]:
             for x in i:
-                f = self.sanit(x)
+                f = self.sanit(x) # need to store this as well, or potentially just do not remove it...
                 if f:
                     newNicklist.append(f)
         userinfo.initialNames(self.net, nicklist[0], newNicklist)
@@ -295,10 +334,10 @@ class IRCBot(IRCClient):
         Called when a user has quit.
         """
         nick = prefix.split('!')[0]
-        if nick == self.nickname:
-            self.botQuit(prefix, params[0])
-        else:
-            self.userQuit(prefix, params[0])
+        #if nick == self.nickname:
+        #self.botQuit(prefix, params[0])
+        #else:
+        self.userQuit(prefix, params[0])
 
     def irc_NICK(self, prefix, params):
         """
@@ -318,11 +357,8 @@ class IRCBot(IRCClient):
         channel = params[0]
         kicked = params[1]
         message = params[-1]
-        if kicked.lower() == self.nickname.lower():
-            # Yikes!
-            self.kickedFrom(channel, prefix, message)
-        else:
-            self.userKicked(kicked, channel, prefix, message)
+        # Checks on whether it was us that was kicked are done in userKicked
+        self.userKicked(kicked, channel, prefix, message)
 
     def irc_TOPIC(self, prefix, params):
         """
@@ -337,26 +373,20 @@ class IRCBot(IRCClient):
     def signedOn(self):
         self.connected = True
         log("signed on: %s" % self.name)
-        if main.config["Notifications"]["Connection"]:
-            sendRelayNotification(self.name, {"type": "conn", "status": "connected"}) 
-        count.event(self.net, "signedon")
+        self.event(type="conn", status="connected")
 
     def joined(self, channel):
         if not channel in self.channels:
             self.channels.append(channel)
         self.names(channel).addCallback(self.got_names)
         self.who(channel).addCallback(self.got_who)
-        count.event(self.net, "selfjoin")
-        if self.name == main.config["Master"][0] and channel == main.config["Master"][1]:
-            for i in range(len(main.masterbuf)):
-                self.msg(channel, main.masterbuf.pop(0))
-                main.saveConf("masterbuf")
-        lc = LoopingCall(self.who, channel)
-        self._getWho[channel] = lc
-        intrange = main.config["Tweaks"]["Delays"]["WhoRange"]
-        minint = main.config["Tweaks"]["Delays"]["WhoLoop"]
-        interval = randint(minint, minint+intrange)
-        lc.start(interval)
+        if main.config["Toggles"]["Who"]:
+            lc = LoopingCall(self.who, channel)
+            self._getWho[channel] = lc
+            intrange = main.config["Tweaks"]["Delays"]["WhoRange"]
+            minint = main.config["Tweaks"]["Delays"]["WhoLoop"]
+            interval = randint(minint, minint+intrange)
+            lc.start(interval)
 
     def botLeft(self, channel):
         if channel in self.channels:
@@ -366,79 +396,62 @@ class IRCBot(IRCClient):
             lc.stop()
             del self._getWho[channel]
         userinfo.delChannel(self.net, channel)
+        log("Can no longer cover %s, removing records" % channel)
 
     def left(self, user, channel, message):
-        nick, ident, host = self.parsen(user)
-        count.event(self.net, "selfpart")
-        monitor.event(self.net, self.name, {"type": "part", "target": channel, "message": message})
-        monitor.event(self.net, self.name, {"type": "part", "self": True, "target": channel, "message": message})
-        self.botLeft(channel)
-
-    def kickedFrom(self, channel, kicker, message):
-        nick, ident, host = self.parsen(kicker)
-        if channel in self.channels:
-            self.channels.remove(channel)
-        count.event(self.net, "selfkick")
-        monitor.event(self.net, self.name, {"type": "kick", "nick": nick, "ident": ident, "host": host, "target": channel, "message": message})
-        monitor.event(self.net, self.name, {"type": "kick", "self": True, "nick": nick, "ident": ident, "host": host, "target": channel, "message": message})
+        self.event(type="part", muser=user, target=channel, message=message)
         self.botLeft(channel)
 
     def userJoined(self, user, channel):
         nick, ident, host = self.parsen(user)
         userinfo.addUser(self.net, channel, nick, user)
-        count.event(self.net, "join")
-        monitor.event(self.net, self.name, {"type": "join", "nick": nick, "ident": ident, "host": host, "target": channel})
+        self.event(type="join", nick=nick, ident=ident, host=host, target=channel)
 
     def userLeft(self, user, channel, message):
         nick, ident, host = self.parsen(user)
         userinfo.delUser(self.net, channel, nick, user)
-        count.event(self.net, "part")
-        monitor.event(self.net, self.name, {"type": "part", "nick": nick, "ident": ident, "host": host, "target": channel, "message": message})
+        self.event(type="part", nick=nick, ident=ident, host=host, target=channel, message=message)
 
     def userQuit(self, user, quitMessage):
         nick, ident, host = self.parsen(user)
+        self.chanlessEvent(type="quit", nick=nick, ident=ident, host=host, message=quitMessage)
         userinfo.delUserByNetwork(self.net, nick, user)
-        count.event(self.net, "quit")
-
-        monitor.event(self.net, self.name, {"type": "quit", "nick": nick, "ident": ident, "host": host, "message": quitMessage})
-
-    def botQuit(self, user, quitMessage):
-        nick, ident, host = self.parsen(user)
-        userinfo.delUserByNetwork(self.net, nick, user)
-        count.event(self.net, "selfquit")
-
-        monitor.event(self.net, self.name, {"type": "quit", "nick": nick, "ident": ident, "host": host, "message": quitMessage})
-        monitor.event(self.net, self.name, {"type": "quit", "self": True, "nick": nick, "ident": ident, "host": host, "message": quitMessage})
 
     def userKicked(self, kickee, channel, kicker, message):
         nick, ident, host = self.parsen(kicker)
-        userinfo.editUser(self.net, channel, nick, kicker)
+        userinfo.editUser(self.net, kicker)
         userinfo.delUserByNick(self.net, channel, kickee)
-        count.event(self.net, "kick")
+        if kickee.lower == self.nickname.lower:
+            self.botLeft(channel)
+        self.event(type="kick", nick=nick, ident=ident, host=host, target=channel, message=message, user=kickee)
 
-        monitor.event(self.net, self.name, {"type": "kick", "nick": nick, "ident": ident, "host": host, "target": channel, "message": message, "user": kickee})
+    def chanlessEvent(self, **cast):
+        chans = userinfo.getChansSingle(self.net, cast["nick"])
+        if chans == None:
+            self.event(**cast)
+            return
+        for i in chans:
+            cast["target"] = i
+            self.event(**cast)
 
     def userRenamed(self, oldname, newname):
         nick, ident, host = self.parsen(oldname)
+        self.chanlessEvent(type="nick", nick=nick, ident=ident, host=host, user=newname)
         userinfo.renameUser(self.net, nick, oldname, newname, newname+"!"+ident+"@"+host)
-        count.event(self.net, "nick")
-        monitor.event(self.net, self.name, {"type": "nick", "nick": nick, "ident": ident, "host": host, "user": newname})
 
     def topicUpdated(self, user, channel, newTopic):
         nick, ident, host = self.parsen(user)
-        userinfo.editUser(self.net, channel, nick, user)
-        count.event(self.net, "topic")
+        userinfo.editUser(self.net, user)
 
-        monitor.event(self.net, self.name, {"type": "topic", "nick": nick, "ident": ident, "host": host, "target": channel, "message": newTopic})
+        self.event(type="topic", nick=nick, ident=ident, host=host, target=channel, message= newTopic)
 
     def modeChanged(self, user, channel, toset, modes, args):
         nick, ident, host = self.parsen(user)
-        userinfo.editUser(self.net, channel, nick, user)
-        count.event(self.net, "mode")
+        userinfo.editUser(self.net, user)
         argList = list(args)
         modeList = [i for i in modes]
         for a, m in zip(argList, modeList):
-            monitor.event(self.net, self.name, {"type": "mode", "nick": nick, "ident": ident, "host": host, "target": channel, "modes": m, "modeargs": a})
+            self.event(type="mode", nick=nick, ident=ident, host=host, target=channel, modes=m, status=toset, modeargs=a)
 
 class IRCBotFactory(ReconnectingClientFactory):
     def __init__(self, name, relay=None, relayCommands=None, user=None, stage2=None):
@@ -475,9 +488,7 @@ class IRCBotFactory(ReconnectingClientFactory):
         log("%s: connection lost: %s" % (self.name, error))
         if not self.relay:
             sendAll("%s: connection lost: %s" % (self.name, error))
-        if main.config["Notifications"]["Connection"]:
-            sendRelayNotification(self.name, {"type": "conn", "status": "lost", "reason": error})
-        if not self.relay:
+            sendRelayNotification(self.name, {"type": "conn", "status": "lost", "message": error})
             self.retry(connector)
         #ReconnectingClientFactory.clientConnectionLost(self, connector, reason)
 
@@ -489,9 +500,7 @@ class IRCBotFactory(ReconnectingClientFactory):
         log("%s: connection failed: %s" % (self.name, error))
         if not self.relay:
             sendAll("%s: connection failed: %s" % (self.name, error))
-        if main.config["Notifications"]["Connection"]:
-            sendRelayNotification(self.name, {"type": "conn", "status": "failed", "reason": error})
-        if not self.relay:
+            sendRelayNotification(self.name, {"type": "conn", "status": "failed", "message": error})
             self.retry(connector)
         #ReconnectingClientFactory.clientConnectionFailed(self, connector, reason)
 
