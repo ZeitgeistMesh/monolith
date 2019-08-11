@@ -1,15 +1,13 @@
 *.pyc
 *.pem
+*.swp
 __pycache__/
 conf/config.json
-conf/pool.json
 conf/wholist.json
 conf/counters.json
 conf/masterbuf.json
 conf/monitor.json
-conf/alias.json
-conf/relay.json
-conf/network.json
 conf/tokens.json
+conf/network.dat
 conf/dist.sh
 env/

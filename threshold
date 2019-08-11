@@ -11,7 +11,6 @@ main.initMain()
 
 from utils.logging.log import *
 from utils.loaders.command_loader import loadCommands
-from core.helper import startBot
 from core.server import Server, ServerFactory
 from core.relay import Relay, RelayFactory
 import modules.counters
@@ -33,10 +32,7 @@ if __name__ == "__main__":
         else:
             reactor.listenTCP(main.config["Relay"]["Port"], relay, interface=main.config["Relay"]["Address"])
             log("Threshold relay running on %s:%s" % (main.config["Relay"]["Address"], main.config["Relay"]["Port"]))
-    for i in main.pool.keys():
-        if not "enabled" in main.pool[i]:
-            continue
-        if main.pool[i]["enabled"] == True:
-            startBot(i)
+    for net in main.network.keys():
+        main.network[net].start_bots()
     modules.counters.setupCounterLoop()
     reactor.run()

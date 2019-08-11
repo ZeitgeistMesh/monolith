@@ -2,48 +2,41 @@ import main
 from yaml import dump
 
 class ModCommand:
+    # This could be greatly improved, but not really important right now
     def __init__(self, *args):
         self.mod(*args)
 
     def mod(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
-            if length == 2:
-                if not spl[1] in main.pool.keys():
-                    failure("Name does not exist: %s" % spl[1])
-                    return
-                info(dump({spl[1]: main.pool[spl[1]]}))
-                return
-
-            elif length == 3:
-                if not spl[1] in main.pool.keys():
-                    failure("Name does not exist: %s" % spl[1])
-                    return
-                if not spl[2] in main.pool[spl[1]].keys():
-                    failure("No such key: %s" % spl[2])
-                    return
-                info("%s: %s" % (spl[2], main.pool[spl[1]][spl[2]]))
-                return
-
-            elif length == 4:
-                if not spl[1] in main.pool.keys():
-                    failure("Name does not exist: %s" % spl[1])
-                    return
-                if not spl[2] in main.pool[spl[1]].keys():
-                    failure("No such key: %s" % spl[2])
+            if length == 4:
+                if not spl[1] in main.network.keys():
+                    failure("Network does not exist: %s" % spl[1])
                     return
 
-                if spl[3] == main.pool[spl[1]][spl[2]]:
-                    failure("Value already exists: %s" % spl[3])
+                try:
+                    setattr(main.network[spl[1]], spl[2], spl[3])
+                except e:
+                    failure("Something went wrong.")
                     return
 
-                if spl[2] == "enabled":
-                    failure("Use the enable and disable commands to manage this")
-                    return
-
-                main.pool[spl[1]][spl[2]] = spl[3]
-                main.saveConf("pool")
+                main.saveConf("network")
                 success("Successfully set key %s to %s on %s" % (spl[2], spl[3], spl[1]))
                 return
+
+            elif length == 6:
+                if not spl[1] in main.network.keys():
+                    failure("Network does not exist: %s" % spl[1])
+                    return
+                if not int(spl[3]) in main.network[spl[1]].relays.keys():
+                    failure("Relay/alias does not exist: %s" % spl[3])
+                    return
+
+                try:
+                    x = getattr(main.network[spl[1]], spl[2])
+                    x[spl[3]] = spl[4]
+                except e:
+                    failure("Something went wrong.")
+                    return
 
             else:
                 incUsage("mod")
