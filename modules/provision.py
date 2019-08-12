@@ -48,40 +48,40 @@ def provisionNetworkData(relay, alias, network, host, port, security, auth, pass
     return
 
 def provisionRelayForAlias(relay, alias):
-    if "users" in main.relay[relay].keys():
-        if alias in main.relay[relay]["users"]:
-            return "PROVISIONED"
-    else:
-        main.relay[relay]["users"] = []
-    main.relay[relay]["users"].append(alias)
+    #if "users" in main.relay[relay].keys():
+    #    if alias in main.relay[relay]["users"]:
+    #        return "PROVISIONED"
+    #else:
+    #    main.relay[relay]["users"] = []
+    #main.relay[relay]["users"].append(alias)
     provisionUserData(relay, alias, main.alias[alias]["nick"],
             main.alias[alias]["altnick"],
             main.alias[alias]["ident"],
             main.alias[alias]["realname"],
             main.relay[relay]["password"])
-    main.saveConf("relay")
+    #main.saveConf("relay")
     return True
 
 def provisionRelayForNetwork(relay, alias, network):
-    if set(["users", "networks"]).issubset(main.relay[relay].keys()):
-        if network in main.relay[relay]["networks"] and alias in main.relay[relay]["users"]:
-            return "PROVISIONED"
-    else:
-        main.relay[relay]["networks"] = []
-    main.relay[relay]["networks"].append(network)
+    #if set(["users", "networks"]).issubset(main.relay[relay].keys()):
+    #    if network in main.relay[relay]["networks"] and alias in main.relay[relay]["users"]:
+    #        return "PROVISIONED"
+    #else:
+    #    main.relay[relay]["networks"] = []
+    #main.relay[relay]["networks"].append(network)
     provisionNetworkData(relay, alias, network,
             main.network[network]["host"],
             main.network[network]["port"],
             main.network[network]["security"],
             main.network[network]["auth"],
             main.alias[alias]["password"])
-    main.saveConf("relay")
+    #main.saveConf("relay")
     storedNetwork = False
     num = 1
     while not storedNetwork:
         i = str(num)
         if num == 1000:
-            error("Too many iterations in while trying to choose name for r: %s a: %s n: %s" % (relay, alias, network))
+            error("Iteration limit exceeded while trying to choose name for r: %s a: %s n: %s" % (relay, alias, network))
             return False
 
         if network+i in main.pool.keys():

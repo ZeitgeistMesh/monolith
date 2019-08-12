@@ -132,11 +132,10 @@ class RelayFactory(Factory):
         else:
             return
 
-def sendRelayNotification(name, cast):
+def sendRelayNotification(cast):
     for i in main.relayConnections.keys():
         if main.relayConnections[i].authed:
             if cast["type"] in main.relayConnections[i].subscriptions:
                 newCast = deepcopy(cast)
-                newCast["name"] = name
                 newCast["time"] = str(datetime.now().isoformat())
                 main.relayConnections[i].send(dumps(newCast))
