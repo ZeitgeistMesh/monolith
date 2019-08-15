@@ -23,6 +23,13 @@ def getChansSingle(name, nick):
         return None
     return [i.decode() for i in result]
 
+def getChanList(name, nick):
+    chanspace =  "live.chan."+name+"."+nick
+    result = main.r.smembers(chanspace)
+    if len(result) == 0:
+        return None
+    return [i.decode() for i in result]
+
 def getChans(nick):
     result = {}
     for i in main.nets():

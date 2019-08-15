@@ -15,6 +15,7 @@
     "RedisSocket": "/tmp/redis.sock",
     "UsePassword": true,
     "ConnectOnCreate": false,
+    "Debug": false,
     "Dist": {
         "Enabled": true,
         "SendOutput": false,
@@ -26,6 +27,7 @@
     },
     "Password": "s",
     "Tweaks": {
+        "MaxHash": 10,
         "ZNC": {
             "Prefix": "*"
         },

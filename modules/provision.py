@@ -34,7 +34,7 @@ def provisionNetworkData(relay, alias, network, host, port, security, auth, pass
     elif auth == "ns":
         stage2commands["status"] = []
         stage2commands["nickserv"] = []
-        stage2commands["status"].append("LoadMod NickServ")
+        stage2commands["status"].append("LoadMod nickserv")
         stage2commands["nickserv"].append("Set %s" % password)
     if not main.config["ConnectOnCreate"]:
         stage3commands["status"] = []
@@ -42,6 +42,7 @@ def provisionNetworkData(relay, alias, network, host, port, security, auth, pass
     if main.config["Toggles"]["CycleChans"]:
         stage2commands["status"] = []
         stage2commands["status"].append("LoadMod disconkick")
+    stage2commands["status"].append("LoadMod chansaver")
     deliverRelayCommands(relay, commands,
         stage2=[[alias+"/"+network, stage2commands],
                 [alias+"/"+network, stage3commands]])

@@ -1,6 +1,8 @@
 from json import load, dump, loads
 from redis import StrictRedis
 from string import digits
+from os import urandom
+
 from utils.logging.log import *
 
 configPath = "conf/"
@@ -30,6 +32,10 @@ CommandMap = {}
 
 runningSample = 0
 lastMinuteSample = 0
+
+# Generate 16-byte hex key for message checksums
+hashKey = urandom(16)
+lastEvents = {}
 
 def nets():
     if not "pool" in globals():
