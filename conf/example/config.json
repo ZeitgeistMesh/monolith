@@ -28,6 +28,7 @@
     "Password": "s",
     "Tweaks": {
         "MaxHash": 10,
+        "DedupPrecision": 9,
         "ZNC": {
             "Prefix": "*"
         },

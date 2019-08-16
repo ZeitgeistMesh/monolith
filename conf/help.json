@@ -25,5 +25,6 @@
     "provision": "provision <relay> <alias> [<network>]",
     "cmd": "cmd <relay> <user> <entity> <text ...>",
     "token": "token <add|del|list> [<key>] [<relay>]",
-    "all": "all <entity> <text ...>"
+    "all": "all <entity> <text ...>",
+    "allc": "allc <network|alias> <(network)|(alias)> <entity> <text ...>"
 }
