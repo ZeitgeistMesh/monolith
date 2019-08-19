@@ -1,6 +1,9 @@
-import main
+from twisted.internet.threads import deferToThread
 from string import digits
+
+import main
 from utils.logging.log import *
+from utils.logging.debug import debug
 
 def getWhoSingle(name, query):
     result = main.r.sscan("live.who."+name, 0, query, count=9999999)
@@ -19,6 +22,13 @@ def getWho(query):
 def getChansSingle(name, nick):
     nick = ["live.chan."+name+"."+i for i in nick]
     result = main.r.sinter(*nick)
+    if len(result) == 0:
+        return None
+    return [i.decode() for i in result]
+
+def getChanList(name, nick):
+    chanspace =  "live.chan."+name+"."+nick
+    result = main.r.smembers(chanspace)
     if len(result) == 0:
         return None
     return [i.decode() for i in result]
@@ -61,20 +71,30 @@ def getNamespace(name, channel, nick):
     chanspace = "live.chan.%s.%s" % (name, nick)
     return [gnamespace, namespace, chanspace]
 
-def initialUsers(name, channel, users):
+def _initialUsers(name, channel, users):
     gnamespace = "live.who.%s" % name
     p = main.r.pipeline()
     for i in users:
         p.sadd(gnamespace, i[0]+"!"+i[1]+"@"+i[2])
     p.execute()
 
-def initialNames(name, channel, names):
+def initialUsers(name, channel, users):
+    debug("Initialising WHO records for %s on %s" % (channel, name))
+    d = deferToThread(_initialUsers, name, channel, users)
+    #d.addCallback(testCallback)
+
+def _initialNames(name, channel, names):
     namespace = "live.who.%s.%s" % (name, channel)
     p = main.r.pipeline()
     for i in names:
         p.sadd(namespace, i)
         p.sadd("live.chan."+name+"."+i, channel)
     p.execute()
+
+def initialNames(name, channel, names):
+    debug("Initialising NAMES records for %s on %s" % (channel, name))
+    d = deferToThread(_initialNames, name, channel, names)
+    #d.addCallback(testCallback)
 
 def editUser(name, user):
     gnamespace = "live.who.%s" % name
@@ -151,7 +171,7 @@ def delUserByNetwork(name, nick, user):
     p.delete(chanspace)
     p.execute()
 
-def delChannel(name, channel): # This function is extremely expensive, look to replace
+def _delChannel(name, channel): # This function is extremely expensive, look to replace
     gnamespace = "live.who.%s" % name
     namespace = "live.who.%s.%s" % (name, channel)
     p = main.r.pipeline()
@@ -166,10 +186,16 @@ def delChannel(name, channel): # This function is extremely expensive, look to r
             p.srem("live.chan."+name+"."+i.decode(), channel)
     p.delete(namespace)
     p.execute()
+    return [name, channel]
+
+def delChannel(name, channel):
+    debug("Purging channel %s for %s" % (channel, name))
+    d = deferToThread(_delChannel, name, channel)
+    #d.addCallback(testCallback)
 
 def delNetwork(name, channels):
-    log("Purging channels for %s" % name)
+    debug("Purging channels for %s" % name)
     for i in channels:
         delChannel(name, i)
-    log("Finished purging channels for %s" % name)
+    #log("Finished purging channels for %s" % name)
     return
