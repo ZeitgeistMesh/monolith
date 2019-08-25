@@ -108,7 +108,7 @@ class Relay(Protocol):
             return
 
     def connectionMade(self):
-        log("Connection from %s:%s" % (self.addr.host, self.addr.port))
+        log("Relay connection from %s:%s" % (self.addr.host, self.addr.port))
         #self.send("Greetings.")
 
     def connectionLost(self, reason):

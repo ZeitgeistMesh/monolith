@@ -1,6 +1,7 @@
 from os import listdir
 
 from utils.logging.debug import debug
+from utils.logging.log import *
 import commands
 
 from main import CommandMap
