@@ -1,7 +1,7 @@
 {
     "pass": "pass <password>",
     "logout": "logout",
-    "del": "del <name>",
+    "del": "del <name> <num>",
     "mod": "mod <name> [<key>] [<value>]",
     "who": "who <query>",
     "join": "join <name> <num> <channel> [<key>]",
@@ -24,5 +24,6 @@
     "cmd": "cmd <relay> <user> <entity> <text ...>",
     "token": "token <add|del|list> [<key>] [<relay>]",
     "all": "all <entity> <text ...>",
-    "allc": "allc <network|alias> <(network)|(alias)> <entity> <text ...>"
+    "allc": "allc <network|alias> <(network)|(alias)> <entity> <text ...>",
+    "swho": "swho <network> [<channel>]"
 }

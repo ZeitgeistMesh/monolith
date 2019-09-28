@@ -17,7 +17,7 @@ class StatsCommand:
                     numChannels += len(main.IRCPool[i].channels)
                 numWhoEntries += userinfo.getNumTotalWhoEntries()
                 stats.append("Registered servers:")
-                stats.append("    Total: %s" % len(main.network.keys()))
+                stats.append("    Unique: %s" % len(main.network.keys()))
                 stats.append("Online servers:")
                 stats.append("    Total: %s" % len(main.IRCPool.keys()))
                 stats.append("    Unique: %s" % len(main.liveNets()))
