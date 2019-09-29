@@ -469,11 +469,11 @@ class IRCBotFactory(ReconnectingClientFactory):
         self.relayCommands, self.user, self.stage2 = relayCommands, user, stage2
 
     def buildProtocol(self, addr):
-        if self.relay == None:
-            entry = IRCRelay(self.num, self.relayCommands, self.user, self.stage2)
-        else:
+        if self.relay == False:
             entry = IRCBot(self.net, self.num)
             main.IRCPool[self.name] = entry
+        else:
+            entry = IRCRelay(self.num, self.relayCommands, self.user, self.stage2)
 
         self.client = entry
         return entry
