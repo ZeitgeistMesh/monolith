@@ -8,5 +8,6 @@ conf/counters.json
 conf/monitor.json
 conf/tokens.json
 conf/network.dat
+conf/alias.json
 conf/dist.sh
 env/
