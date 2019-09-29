@@ -9,4 +9,4 @@ def getRelay(num):
         port = int(port)
     except ValueError:
         return False
-    return [host, port]
+    return (host, port)

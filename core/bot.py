@@ -14,7 +14,7 @@ from modules import monitor
 
 from core.relay import sendRelayNotification
 from utils.dedup import dedup
-from utils.getrelay import getRelay
+from utils.get import getRelay
 
 import main
 from utils.logging.log import *
@@ -99,7 +99,7 @@ class IRCBot(IRCClient):
         self.num = num
         self.buffer = ""
         self.name = net + str(num)
-        alias = main.network[self.net].aliases[num]
+        alias = main.alias[num]
         relay = main.network[self.net].relays[num]
         self.nickname = alias["nick"]
         self.realname = alias["realname"]

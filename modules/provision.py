@@ -57,8 +57,10 @@ def provisionRelayForNetwork(num, alias, network):
     return
 
 def provisionRelay(num, network):
-    aliasObj = main.network[network].aliases[num]
+    aliasObj = main.alias[num]
     alias = aliasObj["nick"]
     provisionUserData(num, *aliasObj.values())
     provisionRelayForNetwork(num, alias, network)
+    if main.config["ConnectOnCreate"]:
+        main.network[network].start_bot(num)
     return alias

@@ -6,7 +6,7 @@ from twisted.internet import reactor
 from core.bot import IRCBot, IRCBotFactory
 import main
 from utils.logging.log import *
-from utils.getrelay import getRelay
+from utils.get import getRelay
 
 class Network:
     def __init__(self, net, host, port, security, auth):
@@ -29,14 +29,19 @@ class Network:
             "net": self.net,
             "id": num
         }
-        self.aliases[num] = alias.generate_alias()
-        if main.config["ConnectOnCreate"]:
-            self.start_bot(num)
-        return num, self.aliases[num]["nick"]
+        password = alias.generate_password()
+        if not num in main.alias.keys():
+            main.alias[num] = alias.generate_alias()
+            main.saveConf("alias")
+        self.aliases[num] = {"password": password}
+        #if main.config["ConnectOnCreate"]: -- Done in provision
+        #    self.start_bot(num)
+        return num, main.alias[num]["nick"]
 
     def delete_relay(self, id):
         del self.relays[id]
         del self.aliases[id]
+        #del main.alias[id] - Aliases are global per num, so don't delete them!
 
     def start_bot(self, num):
         # a single name is given to relays in the backend

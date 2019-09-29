@@ -12,7 +12,7 @@ class AllCommand:
                     for x in main.network[i].relays.keys():
                         num = main.network[i].relays[x]["id"]
                         net = main.network[i].relays[x]["net"]
-                        alias = main.network[i].aliases[x]["nick"]
+                        alias = main.alias[x]["nick"]
                         commands = {spl[1]: [" ".join(spl[2:])]}
                         success("Sending commands to relay %s as user %s" % (num, alias+"/"+net))
                         deliverRelayCommands(num, commands, user=alias+"/"+net)
