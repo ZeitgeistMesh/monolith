@@ -1,7 +1,7 @@
 from twisted.internet.ssl import DefaultOpenSSLContextFactory
 import json
 
-import modules.alias as alias
+from modules import alias
 from twisted.internet import reactor
 from core.bot import IRCBot, IRCBotFactory
 import main
@@ -42,6 +42,19 @@ class Network:
         del self.relays[id]
         del self.aliases[id]
         #del main.alias[id] - Aliases are global per num, so don't delete them!
+
+    def seppuku(self):
+        # Removes all bots in preperation for deletion
+        for i in self.relays.keys():
+            name = self.net+str(i)
+            if name in main.ReactorPool.keys():
+                if name in main.FactoryPool.keys():
+                    main.FactoryPool[name].stopTrying()
+                main.ReactorPool[name].disconnect()
+                if name in main.IRCPool.keys():
+                    del main.IRCPool[name]
+                del main.ReactorPool[name]
+                del main.FactoryPool[name]
 
     def start_bot(self, num):
         # a single name is given to relays in the backend

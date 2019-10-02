@@ -25,13 +25,23 @@ class AutoCommand:
                 if not spl[1] in main.network.keys():
                     failure("No such network: %s" % spl[1])
                     return
-                num, alias = main.network[spl[1]].add_relay()
-                success("Successfully created relay %i on network %s with alias %s" % (num, spl[1], alias))
+                for i in main.alias.keys():
+                    print("num", i)
+                    num, alias = main.network[spl[1]].add_relay(i)
+                    success("Successfully created relay %i on network %s with alias %s" % (num, spl[1], alias))
+                    rtrn = provision.provisionRelay(num, spl[1])
+                    success("Started provisioning network %s on relay %s for alias %s" % (spl[1], num, rtrn))
                 main.saveConf("network")
-                rtrn = provision.provisionRelay(num, spl[1])
-                success("Started provisioning network %s on relay %s for alias %s" % (spl[1], num, rtrn))
                 return
-
+            elif length == 1:
+                for i in main.network.keys():
+                    for x in main.alias.keys():
+                        num, alias = main.network[i].add_relay(x)
+                        success("Successfully created relay %i on network %s with alias %s" % (num, i, alias))
+                        rtrn = provision.provisionRelay(num, i)
+                        success("Started provisioning network %s on relay %s for alias %s" % (i, num, rtrn))
+                main.saveConf("network")
+                return
             else:
                 incUsage("auto")
                 return

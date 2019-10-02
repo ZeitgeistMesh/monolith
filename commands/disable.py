@@ -32,7 +32,7 @@ class DisableCommand:
                     if name in main.FactoryPool.keys():
                         main.FactoryPool[name].stopTrying()
                     main.ReactorPool[name].disconnect()
-                    if spl[1] in main.IRCPool.keys():
+                    if name in main.IRCPool.keys():
                         del main.IRCPool[name]
                     del main.ReactorPool[name]
                     del main.FactoryPool[name]
