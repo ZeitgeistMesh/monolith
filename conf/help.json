@@ -26,5 +26,6 @@
     "token": "token <add|del|list> [<key>] [<relay>]",
     "all": "all <entity> <text ...>",
     "allc": "allc <network|alias> <(network)|(alias)> <entity> <text ...>",
+    "admall": "admall <entity> <text ...>",
     "swho": "swho <network> [<channel>]"
 }
