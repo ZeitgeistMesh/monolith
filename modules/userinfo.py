@@ -108,14 +108,17 @@ def addUser(name, channel, nick, user):
     p.sadd(chanspace, channel)
     p.execute()
 
-def delUser(name, channel,  nick, user):
+def delUser(name, channel, nick, user):
     gnamespace, namespace, chanspace = getNamespace(name, channel, nick)
     p = main.r.pipeline()
     channels = main.r.smembers(chanspace)
     p.srem(namespace, nick)
     if channels == {channel.encode()}:
         p.delete(chanspace)
-        p.srem(gnamespace, user)
+        if user:
+            p.srem(gnamespace, user)
+        else:
+            warn("Attempt to delete nonexistent user: %s" % user)
     else:
         p.srem(chanspace, channel)
     p.execute()
