@@ -1,7 +1,6 @@
 {
     "pass": "pass <password>",
     "logout": "logout",
-    "del": "del <name> <num>",
     "mod": "mod <name> [<key>] [<value>]",
     "who": "who <query>",
     "join": "join <name> <num> <channel> [<key>]",
