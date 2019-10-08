@@ -132,7 +132,7 @@ def escape(text):
 
 def getUserByNick(name, nick):
     gnamespace = "live.who.%s" % name
-    usermatch = main.r.sscan(gnamespace, match=escape(nick)+"!*", count=9999999)
+    usermatch = main.r.sscan(gnamespace, match=escape(nick)+"!*", count=-1)
     if usermatch[1] == []:
         return False
     else:
