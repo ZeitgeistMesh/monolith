@@ -64,3 +64,10 @@ def provisionRelay(num, network):
     if main.config["ConnectOnCreate"]:
         main.network[network].start_bot(num)
     return alias
+
+def provisionMultipleRelays(net, relaysNeeded):
+    for i in range(1, relaysNeeded):
+        num, alias = main.network[net].add_relay()
+        provisionRelay(num, net)
+    main.saveConf("network")
+
