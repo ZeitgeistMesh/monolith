@@ -19,6 +19,7 @@ class Network:
         self.last = 0
         self.relays = {}
         self.aliases = {}
+        self.list = {}
 
     def add_relay(self, num=None):
         if not num:
