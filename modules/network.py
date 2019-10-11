@@ -17,14 +17,16 @@ class Network:
         self.security = security
         self.auth = auth
 
-        self.last = 0
+        self.last = 1
         self.relays = {}
         self.aliases = {}
 
     def add_relay(self, num=None):
         if not num:
-            self.last += 1
             num = self.last
+            self.last += 1
+        elif num == self.last:
+            self.last += 1
         self.relays[num] = {
             "enabled": main.config["ConnectOnCreate"],
             "net": self.net,

@@ -22,6 +22,10 @@
         "User": "sir",
         "Password": "sir"
     },
+    "ChanKeep": {
+        "MaxRelay": 30,
+        "SigSwitch": 20
+    },
     "Dist": {
         "Enabled": true,
         "SendOutput": false,

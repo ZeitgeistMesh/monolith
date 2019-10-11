@@ -28,6 +28,7 @@ relayConnections = {}
 IRCPool = {}
 ReactorPool = {}
 FactoryPool = {}
+TempChan = {}
 
 MonitorPool = []
 

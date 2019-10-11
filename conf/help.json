@@ -27,5 +27,6 @@
     "allc": "allc <network|alias> <(network)|(alias)> <entity> <text ...>",
     "admall": "admall <entity> <text ...>",
     "swho": "swho <network> [<channel>]",
+    "list": "list <network>",
     "exec": "exec <expr ...>"
 }
