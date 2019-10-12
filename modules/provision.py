@@ -65,7 +65,6 @@ def provisionRelay(num, network):
 def provisionMultipleRelays(net, relaysNeeded):
     for i in range(relaysNeeded):
         num, alias = main.network[net].add_relay()
-        print(relaysNeeded, "for", net, ":", num, alias)
         provisionRelay(num, net)
     main.saveConf("network")
 
