@@ -6,6 +6,11 @@ from os import urandom
 
 from utils.logging.log import *
 
+ZNCErrors = ["Error:",
+             "Unable to load",
+             "does not exist",
+             "doesn't exist"]
+
 configPath = "conf/"
 certPath = "cert/"
 
