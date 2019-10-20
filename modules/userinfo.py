@@ -7,7 +7,7 @@ from utils.logging.debug import debug
 from utils.parsing import parsen
 
 def getWhoSingle(name, query):
-    result = main.r.sscan("live.who."+name, 0, query, count=-1)
+    result = main.r.sscan("live.who."+name, 0, query, count=999999)
     if result[1] == []:
         return None
     return (i.decode() for i in result[1])

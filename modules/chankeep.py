@@ -27,7 +27,6 @@ def getChanFree(net, new):
         name = net+str(i)
         chanfree[i] = main.IRCPool[name].chanlimit-len(main.IRCPool[name].channels)
         chanlimits.add(main.IRCPool[name].chanlimit)
-
     if not len(chanlimits) == 1:
         error("Network %s has servers with different CHANMAX values" % net)
         return False
@@ -39,7 +38,6 @@ def emptyChanAllocate(net, flist, relay, new):
         return
     for i in new:
         chanfree[0][i] = chanfree[1]
-    print("chanfree", chanfree)
     allocated = {}
     toalloc = len(flist)
     if toalloc > sum(chanfree[0].values()):
