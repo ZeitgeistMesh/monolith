@@ -38,8 +38,6 @@ class Server(Protocol):
             del main.connections[self.addr]
         else:
             warn("Tried to remove a non-existant connection.")
-        if self.addr in main.MonitorPool:
-            main.MonitorPool.remove(self.addr)
 
 class ServerFactory(Factory):
     def buildProtocol(self, addr):
