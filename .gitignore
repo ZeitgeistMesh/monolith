@@ -9,5 +9,6 @@ conf/monitor.json
 conf/tokens.json
 conf/network.dat
 conf/alias.json
+conf/irc.json
 conf/dist.sh
 env/
