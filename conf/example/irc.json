@@ -1,0 +1,9 @@
+{
+    "_": {
+        "register": true,
+        "entity": "NickServ",
+        "email": "{nickname}@example.com",
+        "register": "REGISTER {password} {email}",
+        "confirm": "CONFIRM {token}"
+    }
+}

@@ -13,7 +13,7 @@
     "load": "load <(file)|list|all>",
     "dist": "dist",
     "loadmod": "loadmod <module>",
-    "msg": "msg <name> <target> <message...>",
+    "msg": "msg <network> <num> <target> <message...>",
     "mon": "mon -h",
     "chans": "chans <nick> [<nick> ...]",
     "users": "users <channel> [<channel> ...]",
@@ -28,5 +28,7 @@
     "admall": "admall <entity> <text ...>",
     "swho": "swho <network> [<channel>]",
     "list": "list <network>",
-    "exec": "exec <expr ...>"
+    "exec": "exec <expr ...>",
+    "reg": "reg <network> <num>",
+    "confirm": "confirm <network> <num> <token>"
 }

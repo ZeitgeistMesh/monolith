@@ -27,10 +27,19 @@ class Network:
             self.last += 1
         elif num == self.last:
             self.last += 1
+        registered = False
+        if self.net in main.irc.keys():
+            if "register" in main.irc[self.net].keys():
+                if not main.irc[self.net]["register"]:
+                    registered = True
+                    # Don't need to register if it's been disabled in definitions,
+                    #  so we'll pretend we already did
+
         self.relays[num] = {
             "enabled": main.config["ConnectOnCreate"],
             "net": self.net,
-            "id": num
+            "id": num,
+            "registered": registered
         }
         password = alias.generate_password()
         if not num in main.alias.keys():

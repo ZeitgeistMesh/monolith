@@ -15,6 +15,7 @@
     "RedisSocket": "/tmp/redis.sock",
     "UsePassword": true,
     "ConnectOnCreate": false,
+    "AutoReg": false,
     "Debug": false,
     "Relay": {
         "Host": "127.0.0.1",
