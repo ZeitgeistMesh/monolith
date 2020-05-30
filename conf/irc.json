@@ -1,8 +1,0 @@
-{
-    "_": {
-        "register": true,
-        "authentity": "NickServ",
-        "authcmd": "REGISTER {password} {email}",
-        "tokenregex": ""
-    }
-}
