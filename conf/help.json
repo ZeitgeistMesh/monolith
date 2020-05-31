@@ -30,5 +30,6 @@
     "list": "list <network>",
     "exec": "exec <expr ...>",
     "reg": "reg <network> <num>",
-    "confirm": "confirm <network> <num> <token>"
+    "confirm": "confirm <network> <num> <token>",
+    "pending": "pending [<network>]"
 }
