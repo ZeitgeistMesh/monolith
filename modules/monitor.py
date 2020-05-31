@@ -5,6 +5,7 @@ from datetime import datetime
 import main
 from core.relay import sendRelayNotification
 from modules import userinfo
+from modules import regproc
 from utils.dedup import dedup
 
 order = ["type", "net", "num", "channel", "msg", "nick",
@@ -63,6 +64,7 @@ def event(numName, c): # yes I'm using a short variable because otherwise it goe
 
     if dedup(numName, c):
         return
+    regproc.registerTest(c)
     # metadata scraping
     # need to check if this was received from a relay
     #  in which case, do not do this

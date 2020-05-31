@@ -2,8 +2,12 @@
     "_": {
         "register": true,
         "entity": "NickServ",
-        "email": "{nickname}@example.com",
+        "email": "{nickname}.irc@domain.com",
         "register": "REGISTER {password} {email}",
-        "confirm": "CONFIRM {token}"
+        "confirm": "CONFIRM {token}",
+        "check": true,
+        "checktype": "mode",
+        "checkmode": "r",
+        "checkmsg": "Password accepted - you are now recognized."
     }
 }
