@@ -5,7 +5,6 @@ __pycache__/
 conf/config.json
 conf/wholist.json
 conf/counters.json
-conf/monitor.json
 conf/tokens.json
 conf/network.dat
 conf/alias.json
