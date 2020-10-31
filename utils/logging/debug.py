@@ -5,3 +5,6 @@ def debug(*data):
     if main.config["Debug"]:
         print("[DEBUG]", *data)
 
+def trace(*data):
+    if main.config["Trace"]:
+        print("[TRACE]", *data)
