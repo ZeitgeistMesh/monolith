@@ -17,6 +17,7 @@
     "ConnectOnCreate": false,
     "AutoReg": false,
     "Debug": false,
+    "Trace", false,
     "Relay": {
         "Host": "127.0.0.1",
         "Port": "201x",
