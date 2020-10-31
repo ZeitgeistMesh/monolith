@@ -31,5 +31,6 @@
     "reg": "reg <network> <num>",
     "confirm": "confirm <network> <num> <token>",
     "pending": "pending [<network>]",
-    "authcheck": "authcheck [<network>]"
+    "authcheck": "authcheck [<network>]",
+    "recheckauth": "recheckauth [<network>]"
 }
