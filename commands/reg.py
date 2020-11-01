@@ -7,7 +7,15 @@ class RegCommand:
 
     def reg(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
-            if length == 3:
+            if length == 2:
+                if not spl[1] in main.network.keys():
+                    failure("No such network: %s" % spl[1])
+                    return
+                if for i in main.network[spl[1]].relays.keys():
+                    regproc.registerAccount(spl[1], int(spl[2]))
+                success("Requested registration for all relays on %s" % spl[1])
+                return
+            elif length == 3:
                 if not spl[1] in main.network.keys():
                     failure("No such network: %s" % spl[1])
                     return
