@@ -221,7 +221,8 @@ class IRCBot(IRCClient):
 
         # expand out the hostmask
         if not {"nick", "ident", "host"}.issubset(set(cast.keys())):
-            cast["nick"], cast["ident"], cast["host"] = parsen(cast["muser"])
+            if "muser" in cast.keys():
+                cast["nick"], cast["ident"], cast["host"] = parsen(cast["muser"])
 
         # handle ZNC stuff
         if {"nick", "ident", "host", "msg"}.issubset(set(cast)):
