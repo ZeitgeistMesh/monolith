@@ -32,5 +32,6 @@
     "confirm": "confirm <network> <num> <token>",
     "pending": "pending [<network>]",
     "authcheck": "authcheck [<network>]",
-    "recheckauth": "recheckauth [<network>]"
+    "recheckauth": "recheckauth [<network>]",
+    "blacklist": "blacklist <network> <channel>"
 }
