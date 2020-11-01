@@ -10,4 +10,5 @@ conf/network.dat
 conf/alias.json
 conf/irc.json
 conf/dist.sh
+conf/blacklist.json
 env/
