@@ -63,4 +63,4 @@ def generate_alias():
     if rand == 3 or rand == 4:
         realname = realname.capitalize()
 
-    return {"nick": nick, "altnick": altnick, "ident": ident, "realname": realname}
+    return {"nick": nick, "altnick": altnick, "ident": ident, "realname": realname, "emails": []}
