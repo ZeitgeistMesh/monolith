@@ -25,6 +25,8 @@ from core.server import Server, ServerFactory
 from core.relay import Relay, RelayFactory
 import modules.counters
 loadCommands()
+import core.logstash
+core.logstash.init_logstash()
 
 if __name__ == "__main__":
     listener = ServerFactory()

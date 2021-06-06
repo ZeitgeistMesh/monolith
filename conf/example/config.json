@@ -24,6 +24,10 @@
         "User": "sir",
         "Password": "sir"
     },
+    "Logstash": {
+        "Host": "10.0.0.2",
+        "Port": "4000"
+    },
     "ChanKeep": {
         "MaxRelay": 30,
         "SigSwitch": 20
