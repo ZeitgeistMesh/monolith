@@ -3,6 +3,7 @@ from json import dumps
 
 import main
 from core.relay import sendRelayNotification
+from core.logstash import sendLogstashNotification
 from modules import userinfo
 from modules import regproc
 from utils.dedup import dedup
@@ -47,4 +48,7 @@ def event(numName, c): # yes I'm using a short variable because otherwise it goe
 
     if "muser" in c.keys():
         del c["muser"]
-    sendRelayNotification({k: c[k] for k in order if k in c}) # Sort dict keys according to order
+    sortedKeys = {k: c[k] for k in order if k in c} # Sort dict keys according to order
+    sortedKeys["src"] = "irc"
+    sendLogstashNotification(sortedKeys)
+    sendRelayNotification(sortedKeys)
