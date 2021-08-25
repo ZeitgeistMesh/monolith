@@ -33,5 +33,6 @@
     "pending": "pending [<network>]",
     "authcheck": "authcheck [<network>]",
     "recheckauth": "recheckauth [<network>]",
-    "blacklist": "blacklist <network> <channel>"
+    "blacklist": "blacklist <network> <channel>",
+    "email": "email <add|del|list> [(domain)|<num>] [<email>]"
 }
