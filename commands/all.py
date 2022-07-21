@@ -1,6 +1,7 @@
 import main
 from core.bot import deliverRelayCommands
 
+
 class AllCommand:
     def __init__(self, *args):
         self.all(*args)
@@ -14,8 +15,8 @@ class AllCommand:
                         net = main.network[i].relays[x]["net"]
                         alias = main.alias[x]["nick"]
                         commands = {spl[1]: [" ".join(spl[2:])]}
-                        success("Sending commands to relay %s as user %s" % (num, alias+"/"+net))
-                        deliverRelayCommands(num, commands, user=alias+"/"+net)
+                        success("Sending commands to relay %s as user %s" % (num, alias + "/" + net))
+                        deliverRelayCommands(num, commands, user=alias + "/" + net)
                 return
             else:
                 incUsage("all")

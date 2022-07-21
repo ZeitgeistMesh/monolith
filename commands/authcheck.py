@@ -1,5 +1,6 @@
 import main
 
+
 class AuthcheckCommand:
     def __init__(self, *args):
         self.authcheck(*args)

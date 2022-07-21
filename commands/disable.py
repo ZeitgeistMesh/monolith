@@ -1,6 +1,7 @@
 import main
 from core.bot import deliverRelayCommands
 
+
 class DisableCommand:
     def __init__(self, *args):
         self.disable(*args)
@@ -15,7 +16,7 @@ class DisableCommand:
                     failure("Must be a number, not %s" % spl[2])
                     return
                 relayNum = int(spl[2])
-                name = spl[1]+spl[2]
+                name = spl[1] + spl[2]
                 if not spl[1] in main.IRCPool.keys():
                     info("Note - instance not running, proceeding anyway")
                 if not relayNum in main.network[spl[1]].relays.keys():
@@ -26,7 +27,7 @@ class DisableCommand:
                 network = spl[1]
                 relay = main.network[spl[1]].relays[relayNum]
                 commands = {"status": ["Disconnect"]}
-                deliverRelayCommands(relayNum, commands, user=user+"/"+network)
+                deliverRelayCommands(relayNum, commands, user=user + "/" + network)
                 main.saveConf("network")
                 if name in main.ReactorPool.keys():
                     if name in main.FactoryPool.keys():

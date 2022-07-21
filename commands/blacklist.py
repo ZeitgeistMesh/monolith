@@ -1,6 +1,7 @@
 import main
 from yaml import dump
 
+
 class BlacklistCommand:
     def __init__(self, *args):
         self.blacklist(*args)

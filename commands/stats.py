@@ -3,6 +3,7 @@ import modules.counters as count
 import modules.userinfo as userinfo
 from string import digits
 
+
 class StatsCommand:
     def __init__(self, *args):
         self.stats(*args)

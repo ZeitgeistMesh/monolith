@@ -1,6 +1,7 @@
 import main
 from yaml import dump
 
+
 class ModCommand:
     # This could be greatly improved, but not really important right now
     def __init__(self, *args):
@@ -23,7 +24,7 @@ class ModCommand:
                 success("Successfully set key %s to %s on %s" % (spl[2], spl[3], spl[1]))
                 return
             # Find a better way to do this
-            #elif length == 6:
+            # elif length == 6:
             #    if not spl[1] in main.network.keys():
             #        failure("Network does not exist: %s" % spl[1])
             #        return

@@ -1,6 +1,7 @@
 import main
 from modules import regproc
 
+
 class ConfirmCommand:
     def __init__(self, *args):
         self.confirm(*args)

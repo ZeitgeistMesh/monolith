@@ -6,11 +6,13 @@ from utils.logging.log import *
 from utils.logging.debug import debug, trace
 from utils.parsing import parsen
 
+
 def getWhoSingle(name, query):
-    result = main.r.sscan("live.who."+name, 0, query, count=999999)
+    result = main.r.sscan("live.who." + name, 0, query, count=999999)
     if result[1] == []:
         return None
     return (i.decode() for i in result[1])
+
 
 def getWho(query):
     result = {}
@@ -20,19 +22,22 @@ def getWho(query):
             result[i] = f
     return result
 
+
 def getChansSingle(name, nick):
-    nick = ["live.chan."+name+"."+i for i in nick]
+    nick = ["live.chan." + name + "." + i for i in nick]
     result = main.r.sinter(*nick)
     if len(result) == 0:
         return None
     return (i.decode() for i in result)
 
+
 def getChanList(name, nick):
-    chanspace =  "live.chan."+name+"."+nick
+    chanspace = "live.chan." + name + "." + nick
     result = main.r.smembers(chanspace)
     if len(result) == 0:
         return None
     return (i.decode() for i in result)
+
 
 def getChans(nick):
     result = {}
@@ -42,12 +47,14 @@ def getChans(nick):
             result[i] = f
     return result
 
+
 def getUsersSingle(name, nick):
-    nick = ("live.who."+name+"."+i for i in nick)
+    nick = ("live.who." + name + "." + i for i in nick)
     result = main.r.sinter(*nick)
     if len(result) == 0:
         return None
     return (i.decode() for i in result)
+
 
 def getUsers(nick):
     result = {}
@@ -57,14 +64,17 @@ def getUsers(nick):
             result[i] = f
     return result
 
+
 def getNumWhoEntries(name):
-    return main.r.scard("live.who."+name)
+    return main.r.scard("live.who." + name)
+
 
 def getNumTotalWhoEntries():
     total = 0
     for i in main.network.keys():
         total += getNumWhoEntries(i)
     return total
+
 
 def getNamespace(name, channel, nick):
     gnamespace = "live.who.%s" % name
@@ -73,35 +83,40 @@ def getNamespace(name, channel, nick):
     mapspace = "live.map.%s" % name
     return (gnamespace, namespace, chanspace, mapspace)
 
+
 def _initialUsers(name, channel, users):
     gnamespace = "live.who.%s" % name
     mapspace = "live.map.%s" % name
     p = main.r.pipeline()
     for i in users:
-        user = i[0]+"!"+i[1]+"@"+i[2]
+        user = i[0] + "!" + i[1] + "@" + i[2]
         p.hset(mapspace, i[0], user)
         p.sadd(gnamespace, user)
     p.execute()
 
+
 def initialUsers(name, channel, users):
     trace("Initialising WHO records for %s on %s" % (channel, name))
     d = deferToThread(_initialUsers, name, channel, users)
-    #d.addCallback(testCallback)
+    # d.addCallback(testCallback)
+
 
 def _initialNames(name, channel, names):
     namespace = "live.who.%s.%s" % (name, channel)
     p = main.r.pipeline()
     for mode, nick in names:
         p.sadd(namespace, nick)
-        p.sadd("live.chan."+name+"."+nick, channel)
+        p.sadd("live.chan." + name + "." + nick, channel)
         if mode:
-            p.hset("live.prefix."+name+"."+channel, nick, mode)
+            p.hset("live.prefix." + name + "." + channel, nick, mode)
     p.execute()
+
 
 def initialNames(name, channel, names):
     trace("Initialising NAMES records for %s on %s" % (channel, name))
     d = deferToThread(_initialNames, name, channel, names)
-    #d.addCallback(testCallback)
+    # d.addCallback(testCallback)
+
 
 def editUser(name, user):
     gnamespace = "live.who.%s" % name
@@ -109,8 +124,9 @@ def editUser(name, user):
     parsed = parsen(user)
     p = main.r.pipeline()
     p.sadd(gnamespace, user)
-    p.hset(mapspace, parsed[0], user) # add nick -> user mapping
+    p.hset(mapspace, parsed[0], user)  # add nick -> user mapping
     p.execute()
+
 
 def addUser(name, channel, nick, user):
     gnamespace, namespace, chanspace, mapspace = getNamespace(name, channel, nick)
@@ -121,40 +137,43 @@ def addUser(name, channel, nick, user):
     p.hset(mapspace, nick, user)
     p.execute()
 
+
 def delUser(name, channel, nick, user):
     gnamespace, namespace, chanspace, mapspace = getNamespace(name, channel, nick)
     p = main.r.pipeline()
     channels = main.r.smembers(chanspace)
     p.srem(namespace, nick)
-    if channels == {channel.encode()}: # can we only see them on this channel?
-        p.delete(chanspace) # remove channel tracking entry
-        p.hdel("live.prefix."+name+"."+channel, nick) # remove prefix tracking entry
-        p.hdel(mapspace, nick) # remove nick mapping entry
+    if channels == {channel.encode()}:  # can we only see them on this channel?
+        p.delete(chanspace)  # remove channel tracking entry
+        p.hdel("live.prefix." + name + "." + channel, nick)  # remove prefix tracking entry
+        p.hdel(mapspace, nick)  # remove nick mapping entry
         if user:
-            p.srem(gnamespace, user) # remove global userinfo entry
+            p.srem(gnamespace, user)  # remove global userinfo entry
         else:
             warn("Attempt to delete nonexistent user: %s" % user)
     else:
-        p.srem(chanspace, channel) # keep up - remove the channel from their list
+        p.srem(chanspace, channel)  # keep up - remove the channel from their list
     p.execute()
+
 
 def escape(text):
     chars = ["[", "]", "^", "-", "*", "?"]
     text = text.replace("\\", "\\\\")
     for i in chars:
-        text = text.replace(i, "\\"+i)
+        text = text.replace(i, "\\" + i)
     return text
 
+
 def getUserByNick(name, nick):
-    gnamespace = "live.who.%s" % name # "nick": "nick!ident@host"
+    gnamespace = "live.who.%s" % name  # "nick": "nick!ident@host"
     mapspace = "live.map.%s" % name
     if main.r.hexists(mapspace, nick):
         return main.r.hget(mapspace, nick)
     else:
         warn("Entry doesn't exist: %s on %s - attempting auxiliary lookup" % (nick, mapspace))
-        #return False
+        # return False
     # legacy code below - remove when map is reliable
-    usermatch = main.r.sscan(gnamespace, match=escape(nick)+"!*", count=999999999)
+    usermatch = main.r.sscan(gnamespace, match=escape(nick) + "!*", count=999999999)
     if usermatch[1] == []:
         warn("No matches found for user query: %s on %s" % (nick, name))
         return False
@@ -166,6 +185,7 @@ def getUserByNick(name, nick):
             warn("Auxiliary lookup failed: %s on %s" % (nick, gnamespace))
             return False
 
+
 def renameUser(name, oldnick, olduser, newnick, newuser):
     gnamespace = "live.who.%s" % name
     chanspace = "live.chan.%s.%s" % (name, oldnick)
@@ -176,39 +196,42 @@ def renameUser(name, oldnick, olduser, newnick, newuser):
     p.sadd(gnamespace, newuser)
     for i in main.r.smembers(chanspace):
         i = i.decode()
-        p.srem("live.who."+name+"."+i, oldnick)
-        p.sadd("live.who."+name+"."+i, newnick)
+        p.srem("live.who." + name + "." + i, oldnick)
+        p.sadd("live.who." + name + "." + i, newnick)
         p.hdel(mapspace, oldnick)
         p.hset(mapspace, newnick, newuser)
-        if main.r.exists("live.prefix."+name+"."+i): # if there's a prefix entry for the channel
-            if main.r.hexists("live.prefix."+name+"."+i, oldnick): # if the old nick is in it
-                mode = main.r.hget("live.prefix."+name+"."+i, oldnick) # retrieve old modes
-                p.hset("live.prefix."+name+"."+i, newnick, mode) # set old modes to new nickname
+        if main.r.exists("live.prefix." + name + "." + i):  # if there's a prefix entry for the channel
+            if main.r.hexists("live.prefix." + name + "." + i, oldnick):  # if the old nick is in it
+                mode = main.r.hget("live.prefix." + name + "." + i, oldnick)  # retrieve old modes
+                p.hset("live.prefix." + name + "." + i, newnick, mode)  # set old modes to new nickname
     if main.r.exists(chanspace):
         p.rename(chanspace, newchanspace)
     else:
         warn("Key doesn't exist: %s" % chanspace)
     p.execute()
 
-def delUserByNick(name, channel, nick): # kick
+
+def delUserByNick(name, channel, nick):  # kick
     user = getUserByNick(name, nick)
     if not user:
         return
     delUser(name, channel, nick, user)
 
-def delUserByNetwork(name, nick, user): # quit
+
+def delUserByNetwork(name, nick, user):  # quit
     gnamespace = "live.who.%s" % name
     chanspace = "live.chan.%s.%s" % (name, nick)
     mapspace = "live.chan.%s" % name
     p = main.r.pipeline()
     p.srem(gnamespace, user)
     for i in main.r.smembers(chanspace):
-        p.srem("live.who."+name+"."+i.decode(), nick)
-        p.hdel("live.prefix."+name+"."+i.decode(), nick)
+        p.srem("live.who." + name + "." + i.decode(), nick)
+        p.hdel("live.prefix." + name + "." + i.decode(), nick)
 
     p.delete(chanspace)
     p.hdel(mapspace, nick)
     p.execute()
+
 
 def _delChannels(net, channels):
     gnamespace = "live.who.%s" % net
@@ -218,23 +241,24 @@ def _delChannels(net, channels):
         namespace = "live.who.%s.%s" % (net, channel)
         for i in main.r.smembers(namespace):
             nick = i.decode()
-            #user = getUserByNick(net, nick) -- far too many function calls
+            # user = getUserByNick(net, nick) -- far too many function calls
             user = main.r.hget(mapspace, nick)
             if not user:
                 warn("User lookup failed: %s on %s" % (nick, net))
-            if main.r.smembers("live.chan."+net+"."+nick) == {channel.encode()}:
+            if main.r.smembers("live.chan." + net + "." + nick) == {channel.encode()}:
                 if user:
                     p.srem(gnamespace, user)
 
-                p.delete("live.chan."+net+"."+nick)
-                p.hdel(mapspace, nick) # remove map entry
+                p.delete("live.chan." + net + "." + nick)
+                p.hdel(mapspace, nick)  # remove map entry
             else:
-                p.srem("live.chan."+net+"."+nick, channel)
+                p.srem("live.chan." + net + "." + nick, channel)
         p.delete(namespace)
-        p.delete("live.prefix."+net+"."+channel)
+        p.delete("live.prefix." + net + "." + channel)
     p.execute()
 
-def delChannels(net, channels): # we have left a channel
+
+def delChannels(net, channels):  # we have left a channel
     trace("Purging channel %s for %s" % (", ".join(channels), net))
     d = deferToThread(_delChannels, net, channels)
-    #d.addCallback(testCallback)
+    # d.addCallback(testCallback)

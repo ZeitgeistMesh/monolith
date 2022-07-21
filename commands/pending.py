@@ -1,5 +1,6 @@
 import main
 
+
 class PendingCommand:
     def __init__(self, *args):
         self.pending(*args)
