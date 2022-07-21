@@ -1,11 +1,25 @@
+from twisted.internet import reactor
+
 import main
+import modules.regproc
 from core.bot import deliverRelayCommands
 from utils.logging.log import *
-from twisted.internet import reactor
-import modules.regproc
 
 
-def provisionUserNetworkData(num, nick, altnick, ident, realname, emails, network, host, port, security, auth, password):
+def provisionUserNetworkData(
+    num,
+    nick,
+    altnick,
+    ident,
+    realname,
+    emails,
+    network,
+    host,
+    port,
+    security,
+    auth,
+    password,
+):
     print("nick", nick)
     print("altnick", altnick)
     print("emails", emails)
@@ -16,17 +30,25 @@ def provisionUserNetworkData(num, nick, altnick, ident, realname, emails, networ
     stage2commands["status"] = []
     commands["controlpanel"] = []
     user = nick.lower()
-    commands["controlpanel"].append("AddUser %s %s" % (user, main.config["Relay"]["Password"]))
+    commands["controlpanel"].append(
+        "AddUser %s %s" % (user, main.config["Relay"]["Password"])
+    )
     commands["controlpanel"].append("AddNetwork %s %s" % (user, network))
     commands["controlpanel"].append("Set Nick %s %s" % (user, nick))
     commands["controlpanel"].append("Set Altnick %s %s" % (user, altnick))
     commands["controlpanel"].append("Set Ident %s %s" % (user, ident))
     commands["controlpanel"].append("Set RealName %s %s" % (user, realname))
     if security == "ssl":
-        commands["controlpanel"].append("SetNetwork TrustAllCerts %s %s true" % (user, network))  # Don't judge me
-        commands["controlpanel"].append("AddServer %s %s %s +%s" % (user, network, host, port))
+        commands["controlpanel"].append(
+            "SetNetwork TrustAllCerts %s %s true" % (user, network)
+        )  # Don't judge me
+        commands["controlpanel"].append(
+            "AddServer %s %s %s +%s" % (user, network, host, port)
+        )
     elif security == "plain":
-        commands["controlpanel"].append("AddServer %s %s %s %s" % (user, network, host, port))
+        commands["controlpanel"].append(
+            "AddServer %s %s %s %s" % (user, network, host, port)
+        )
     if not main.config["ConnectOnCreate"]:
         stage2commands["status"].append("Disconnect")
     if main.config["Toggles"]["CycleChans"]:

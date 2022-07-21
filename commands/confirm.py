@@ -6,7 +6,9 @@ class ConfirmCommand:
     def __init__(self, *args):
         self.confirm(*args)
 
-    def confirm(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
+    def confirm(
+        self, addr, authed, data, obj, spl, success, failure, info, incUsage, length
+    ):
         if authed:
             if length == 4:
                 if not spl[1] in main.network.keys():
@@ -19,7 +21,10 @@ class ConfirmCommand:
                     failure("No such relay on %s: %s" % (spl[1], spl[2]))
                     return
                 regproc.confirmAccount(spl[1], int(spl[2]), spl[3])
-                success("Requested confirmation on %s - %s with token %s" % (spl[1], spl[2], spl[3]))
+                success(
+                    "Requested confirmation on %s - %s with token %s"
+                    % (spl[1], spl[2], spl[3])
+                )
                 return
             else:
                 incUsage("confirm")
