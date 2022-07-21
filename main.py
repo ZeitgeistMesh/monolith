@@ -1,8 +1,9 @@
 import json
 import pickle
-from redis import StrictRedis
-from string import digits
 from os import urandom
+from string import digits
+
+from redis import StrictRedis
 
 # List of errors ZNC can give us
 ZNCErrors = ["Error:", "Unable to load", "does not exist", "doesn't exist"]

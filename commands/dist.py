@@ -1,5 +1,6 @@
+from subprocess import PIPE, run
+
 import main
-from subprocess import run, PIPE
 
 
 class DistCommand:

@@ -1,10 +1,9 @@
-from os import listdir
-from importlib import reload
 import sys
-
-from utils.logging.debug import debug
+from importlib import reload
+from os import listdir
 
 from main import CommandMap
+from utils.logging.debug import debug
 
 
 def loadSingle(commandName):

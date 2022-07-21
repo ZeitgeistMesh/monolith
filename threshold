@@ -1,27 +1,20 @@
 #!/usr/bin/env python
+import sys
+from codecs import getwriter
+from signal import SIGINT, signal
+from sys import stderr, stdout
+
 from twisted.internet import reactor
 from twisted.internet.ssl import DefaultOpenSSLContextFactory
-import sys
-from signal import signal, SIGINT
 
-# from twisted.python import log
-# from sys import stdout
-# log.startLogging(stdout)
-from sys import stdout, stderr  # Import again because we want to override
-from codecs import getwriter  # fix printing odd shit to the terminal
-
-
-import main
-
-from utils.cleanup import handler
-
-
-from utils.logging.log import log
-from utils.loaders.command_loader import loadCommands
-from core.server import ServerFactory
-from core.relay import RelayFactory
-import modules.counters
 import core.logstash
+import main
+import modules.counters
+from core.relay import RelayFactory
+from core.server import ServerFactory
+from utils.cleanup import handler
+from utils.loaders.command_loader import loadCommands
+from utils.logging.log import log
 
 main.initMain()
 

@@ -1,8 +1,8 @@
-from twisted.internet.protocol import Protocol, Factory
-import main
-from utils.logging.log import log, warn
+from twisted.internet.protocol import Factory, Protocol
 
+import main
 from core.parser import parseCommand
+from utils.logging.log import log, warn
 
 
 class Server(Protocol):

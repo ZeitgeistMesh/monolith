@@ -1,8 +1,8 @@
 from twisted.internet.threads import deferToThread
 
 import main
-from utils.logging.log import warn
 from utils.logging.debug import trace
+from utils.logging.log import warn
 from utils.parsing import parsen
 
 

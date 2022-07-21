@@ -1,7 +1,9 @@
-from datetime import datetime
-from csiphash import siphash24
 from copy import deepcopy
+from datetime import datetime
 from json import dumps
+
+from csiphash import siphash24
+
 import main
 from utils.logging.debug import debug
 

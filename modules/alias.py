@@ -1,6 +1,7 @@
-import main
 import random
 import re
+
+import main
 
 
 def generate_password():

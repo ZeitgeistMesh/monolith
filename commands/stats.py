@@ -1,7 +1,8 @@
+from string import digits
+
 import main
 import modules.counters as count
 import modules.userinfo as userinfo
-from string import digits
 
 
 class StatsCommand:

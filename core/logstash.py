@@ -1,7 +1,8 @@
-import logstash
 import logging
-
 from json import dumps
+
+import logstash
+
 import main
 
 logger = None

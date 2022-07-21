@@ -1,5 +1,5 @@
-from core.relay import sendRelayNotification
 from core.logstash import sendLogstashNotification
+from core.relay import sendRelayNotification
 from modules import userinfo
 from utils.dedup import dedup
 
