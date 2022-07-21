@@ -24,7 +24,7 @@ order = [
     "realname",
     "server",
     "status",
-    "time",
+    "ts",
 ]
 
 

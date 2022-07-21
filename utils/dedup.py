@@ -8,8 +8,8 @@ from utils.logging.debug import debug
 
 def dedup(numName, b):
     c = deepcopy(b)
-    if "time" in c.keys():
-        del c["time"]
+    if "ts" in c.keys():
+        del c["ts"]
     c["approxtime"] = str(datetime.utcnow().timestamp())[: main.config["Tweaks"]["DedupPrecision"]]
     castHash = siphash24(main.hashKey, dumps(c, sort_keys=True).encode("utf-8"))
     del c["approxtime"]
