@@ -46,7 +46,10 @@ if __name__ == "__main__":
             ),
             interface=main.config["Listener"]["Address"],
         )
-        log("Threshold running with SSL on %s:%s" % (main.config["Listener"]["Address"], main.config["Listener"]["Port"]))
+        log(
+            "Threshold running with SSL on %s:%s"
+            % (main.config["Listener"]["Address"], main.config["Listener"]["Port"])
+        )
     else:
         reactor.listenTCP(
             main.config["Listener"]["Port"],
@@ -76,7 +79,10 @@ if __name__ == "__main__":
                 relay,
                 interface=main.config["RelayAPI"]["Address"],
             )
-            log("Threshold relay running on %s:%s" % (main.config["RelayAPI"]["Address"], main.config["RelayAPI"]["Port"]))
+            log(
+                "Threshold relay running on %s:%s"
+                % (main.config["RelayAPI"]["Address"], main.config["RelayAPI"]["Port"])
+            )
     for net in main.network.keys():
         main.network[net].start_bots()
     modules.counters.setupCounterLoop()
