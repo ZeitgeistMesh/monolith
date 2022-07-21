@@ -1,6 +1,5 @@
 import main
 from utils.deliver_relay_commands import deliverRelayCommands
-from utils.logging.log import *
 from twisted.internet import reactor
 import modules.regproc
 
@@ -64,7 +63,7 @@ def provisionAuthenticationData(num, nick, network, security, auth, password):
 def provisionRelay(num, network):  # provision user and network data
     aliasObj = main.alias[num]
     print("ALIASOBJ FALUES", aliasObj.values())
-    alias = aliasObj["nick"]
+    # alias = aliasObj["nick"]
     provisionUserNetworkData(
         num,
         *aliasObj.values(),

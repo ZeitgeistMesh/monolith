@@ -32,7 +32,7 @@ def sendAll(data):
 
 
 def incorrectUsage(addr, mode):
-    if mode == None:
+    if mode is None:
         sendFailure(addr, "Incorrect usage")
         return
     if mode in main.help.keys():

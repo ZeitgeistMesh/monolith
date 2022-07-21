@@ -3,7 +3,6 @@
         "register": true,
         "entity": "NickServ",
         "email": "{nickname}@domain.com",
-        "domains": [],
         "registermsg": "REGISTER {password} {email}",
         "confirm": "CONFIRM {token}",
         "check": true,

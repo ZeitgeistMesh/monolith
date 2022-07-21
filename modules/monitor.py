@@ -1,11 +1,6 @@
-from copy import deepcopy
-from json import dumps
-
-import main
 from core.relay import sendRelayNotification
 from core.logstash import sendLogstashNotification
 from modules import userinfo
-from modules import regproc
 from utils.dedup import dedup
 
 order = [
@@ -29,7 +24,7 @@ order = [
 
 
 def parsemeta(numName, c):
-    if not "channel" in c.keys():
+    if "channel" not in c.keys():
         c["channel"] = None
     # metadata scraping
     # need to check if this was received from a relay

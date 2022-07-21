@@ -1,4 +1,3 @@
-import main
 import modules.userinfo as userinfo
 
 

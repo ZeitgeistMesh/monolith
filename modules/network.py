@@ -1,13 +1,12 @@
 from twisted.internet.ssl import DefaultOpenSSLContextFactory
-import json
 
 from modules import alias
 from modules.chankeep import nukeNetwork
 from modules.regproc import needToRegister
 from twisted.internet import reactor
-from core.bot import IRCBot, IRCBotFactory
+from core.bot import IRCBotFactory
 import main
-from utils.logging.log import *
+from utils.logging.log import log
 from utils.get import getRelay
 
 
@@ -41,7 +40,7 @@ class Network:
             "registered": registered,
         }
         password = alias.generate_password()
-        if not num in main.alias.keys():
+        if num not in main.alias.keys():
             main.alias[num] = alias.generate_alias()
             main.saveConf("alias")
         self.aliases[num] = {"password": password}

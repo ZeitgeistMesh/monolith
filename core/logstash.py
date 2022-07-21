@@ -1,9 +1,8 @@
 import logstash
 import logging
 
-from json import dumps, loads
+from json import dumps
 import main
-from utils.logging.log import *
 
 logger = None
 
@@ -22,7 +21,7 @@ def init_logstash():
 
 
 def sendLogstashNotification(text):
-    if not logger == None:
+    if logger is not None:
         logger.info(dumps(text))
         return True
     return False
