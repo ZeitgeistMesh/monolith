@@ -2,6 +2,7 @@ from core.logstash import sendLogstashNotification
 from core.relay import sendRelayNotification
 from modules import userinfo
 from utils.dedup import dedup
+import main
 
 order = [
     "type",
@@ -74,5 +75,6 @@ def event(numName, c):  # yes I'm using a short variable because otherwise it go
         del c["muser"]
     sortedKeys = {k: c[k] for k in order if k in c}  # Sort dict keys according to order
     sortedKeys["src"] = "irc"
-    sendLogstashNotification(sortedKeys)
+    if main.config["Logstash"]["Enabled"]:
+        sendLogstashNotification(sortedKeys)
     sendRelayNotification(sortedKeys)
