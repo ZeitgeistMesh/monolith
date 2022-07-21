@@ -1,6 +1,7 @@
 import main
 from core.bot import deliverRelayCommands
 
+
 class AdmallCommand:
     def __init__(self, *args):
         self.admall(*args)

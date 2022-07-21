@@ -2,6 +2,7 @@ import main
 from yaml import dump
 from modules import alias
 
+
 class AliasCommand:
     def __init__(self, *args):
         self.alias(*args)
@@ -21,7 +22,7 @@ class AliasCommand:
                         if len(main.alias.keys()) == 0:
                             nextNum = 1
                         else:
-                            nextNum = max(main.alias.keys())+1
+                            nextNum = max(main.alias.keys()) + 1
                         main.alias[nextNum] = alias.generate_alias()
                         success("Generated new alias: %i" % nextNum)
                     main.saveConf("alias")

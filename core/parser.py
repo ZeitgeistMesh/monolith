@@ -2,8 +2,9 @@ import main
 from utils.logging.log import *
 from utils.logging.send import *
 
+
 def parseCommand(addr, authed, data):
-    #call command modules with: (addr, authed, data, spl, success, failure, info, incUsage, length)
+    # call command modules with: (addr, authed, data, spl, success, failure, info, incUsage, length)
     spl = data.split()
     if addr in main.connections.keys():
         obj = main.connections[addr]

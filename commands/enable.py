@@ -1,6 +1,7 @@
 import main
 from core.bot import deliverRelayCommands
 
+
 class EnableCommand:
     def __init__(self, *args):
         self.enable(*args)
@@ -22,9 +23,9 @@ class EnableCommand:
                 user = main.alias[int(spl[2])]["nick"]
                 network = spl[1]
                 commands = {"status": ["Connect"]}
-                deliverRelayCommands(int(spl[2]), commands, user=user+"/"+network)
+                deliverRelayCommands(int(spl[2]), commands, user=user + "/" + network)
                 main.saveConf("network")
-                if not spl[1]+spl[2] in main.IRCPool.keys():
+                if not spl[1] + spl[2] in main.IRCPool.keys():
                     main.network[spl[1]].start_bot(int(spl[2]))
                 else:
                     pass

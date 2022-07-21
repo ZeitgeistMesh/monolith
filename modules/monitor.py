@@ -8,9 +8,25 @@ from modules import userinfo
 from modules import regproc
 from utils.dedup import dedup
 
-order = ["type", "net", "num", "channel", "msg", "nick",
-        "ident", "host", "mtype", "user", "mode", "modearg",
-        "realname", "server", "status", "time"]
+order = [
+    "type",
+    "net",
+    "num",
+    "channel",
+    "msg",
+    "nick",
+    "ident",
+    "host",
+    "mtype",
+    "user",
+    "mode",
+    "modearg",
+    "realname",
+    "server",
+    "status",
+    "time",
+]
+
 
 def parsemeta(numName, c):
     if not "channel" in c.keys():
@@ -21,10 +37,16 @@ def parsemeta(numName, c):
     if c["type"] in ["msg", "notice", "action", "topic", "mode"]:
         if "muser" in c.keys():
             userinfo.editUser(c["net"], c["muser"])
-        #if c["type"] == "mode":
+        # if c["type"] == "mode":
         #    userinfo.updateMode(c)
     elif c["type"] == "nick":
-        userinfo.renameUser(c["net"], c["nick"], c["muser"], c["user"], c["user"]+"!"+c["ident"]+"@"+c["host"])
+        userinfo.renameUser(
+            c["net"],
+            c["nick"],
+            c["muser"],
+            c["user"],
+            c["user"] + "!" + c["ident"] + "@" + c["host"],
+        )
     elif c["type"] == "kick":
         userinfo.editUser(c["net"], c["muser"])
         userinfo.delUserByNick(c["net"], c["channel"], c["user"])
@@ -37,9 +59,16 @@ def parsemeta(numName, c):
 
     if "mtype" in c.keys():
         if c["mtype"] == "nick":
-            userinfo.renameUser(c["net"], c["nick"], c["muser"], c["user"], c["user"]+"!"+c["ident"]+"@"+c["host"])
+            userinfo.renameUser(
+                c["net"],
+                c["nick"],
+                c["muser"],
+                c["user"],
+                c["user"] + "!" + c["ident"] + "@" + c["host"],
+            )
 
-def event(numName, c): # yes I'm using a short variable because otherwise it goes off the screen
+
+def event(numName, c):  # yes I'm using a short variable because otherwise it goes off the screen
     if dedup(numName, c):
         return
 
@@ -48,7 +77,7 @@ def event(numName, c): # yes I'm using a short variable because otherwise it goe
 
     if "muser" in c.keys():
         del c["muser"]
-    sortedKeys = {k: c[k] for k in order if k in c} # Sort dict keys according to order
+    sortedKeys = {k: c[k] for k in order if k in c}  # Sort dict keys according to order
     sortedKeys["src"] = "irc"
     sendLogstashNotification(sortedKeys)
     sendRelayNotification(sortedKeys)

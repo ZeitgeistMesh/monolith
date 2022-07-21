@@ -1,5 +1,6 @@
 import main
 
+
 class SwhoCommand:
     def __init__(self, *args):
         self.swho(*args)

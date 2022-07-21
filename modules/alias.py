@@ -2,8 +2,10 @@ import main
 import random
 import re
 
+
 def generate_password():
     return "".join([chr(random.randint(0, 74) + 48) for i in range(32)])
+
 
 def generate_alias():
     nick = random.choice(main.aliasdata["stubs"])
@@ -12,8 +14,8 @@ def generate_alias():
         nick = nick.capitalize()
     rand = random.randint(1, 4)
     while rand == 1:
-        split = random.randint(0, len(nick)-1)
-        nick = nick[:split] + nick[split+1:]
+        split = random.randint(0, len(nick) - 1)
+        nick = nick[:split] + nick[split + 1 :]
         rand = random.randint(1, 4)
     rand = random.randint(1, 3)
     if rand == 1 or rand == 4:
@@ -63,4 +65,10 @@ def generate_alias():
     if rand == 3 or rand == 4:
         realname = realname.capitalize()
 
-    return {"nick": nick, "altnick": altnick, "ident": ident, "realname": realname, "emails": []}
+    return {
+        "nick": nick,
+        "altnick": altnick,
+        "ident": ident,
+        "realname": realname,
+        "emails": [],
+    }

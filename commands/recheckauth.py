@@ -1,5 +1,6 @@
 import main
 
+
 class RecheckauthCommand:
     def __init__(self, *args):
         self.recheckauth(*args)

@@ -1,6 +1,7 @@
 import main
 from modules import regproc
 
+
 class RegCommand:
     def __init__(self, *args):
         self.reg(*args)
