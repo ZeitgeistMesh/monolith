@@ -1,8 +1,10 @@
-import main
+import sys
+
 from twisted.internet import reactor
+
+import main
 from utils.logging.debug import debug
 from utils.logging.log import *
-import sys
 
 
 def handler(sig, frame):
