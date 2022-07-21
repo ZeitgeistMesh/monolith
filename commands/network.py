@@ -1,7 +1,9 @@
-import main
-from yaml import dump
-from modules.network import Network
 from string import digits
+
+from yaml import dump
+
+import main
+from modules.network import Network
 
 
 class NetworkCommand:

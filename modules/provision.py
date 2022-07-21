@@ -1,7 +1,8 @@
-import main
-from utils.deliver_relay_commands import deliverRelayCommands
 from twisted.internet import reactor
+
+import main
 import modules.regproc
+from utils.deliver_relay_commands import deliverRelayCommands
 
 
 def provisionUserNetworkData(

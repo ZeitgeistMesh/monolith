@@ -1,5 +1,6 @@
-import main
 from yaml import dump
+
+import main
 
 
 class RelayCommand:

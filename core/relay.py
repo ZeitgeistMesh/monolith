@@ -1,5 +1,7 @@
-from twisted.internet.protocol import Protocol, Factory
 from json import dumps, loads
+
+from twisted.internet.protocol import Factory, Protocol
+
 import main
 from utils.logging.log import log, warn
 

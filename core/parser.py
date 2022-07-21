@@ -1,6 +1,6 @@
 import main
 from utils.logging.log import warn
-from utils.logging.send import sendSuccess, sendFailure, sendInfo, incorrectUsage
+from utils.logging.send import incorrectUsage, sendFailure, sendInfo, sendSuccess
 
 
 def parseCommand(addr, authed, data):

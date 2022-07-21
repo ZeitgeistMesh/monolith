@@ -1,13 +1,13 @@
+from twisted.internet import reactor
 from twisted.internet.ssl import DefaultOpenSSLContextFactory
 
+import main
+from core.bot import IRCBotFactory
 from modules import alias
 from modules.chankeep import nukeNetwork
 from modules.regproc import needToRegister
-from twisted.internet import reactor
-from core.bot import IRCBotFactory
-import main
-from utils.logging.log import log
 from utils.get import getRelay
+from utils.logging.log import log
 
 
 class Network:

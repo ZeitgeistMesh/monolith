@@ -1,9 +1,8 @@
 from os import listdir
 
+from main import CommandMap
 from utils.logging.debug import debug
 from utils.logging.log import error
-
-from main import CommandMap
 
 
 def loadCommands(allowDup=False):

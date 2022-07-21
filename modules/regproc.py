@@ -1,9 +1,10 @@
-import main
-from modules import provision
-from utils.logging.log import error
-from utils.logging.debug import debug
 from copy import deepcopy
 from random import choice
+
+import main
+from modules import provision
+from utils.logging.debug import debug
+from utils.logging.log import error
 
 
 def needToRegister(net):

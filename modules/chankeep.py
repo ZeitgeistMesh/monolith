@@ -1,10 +1,12 @@
-import main
-from utils.logging.log import log, warn, error
-from utils.logging.debug import debug
 from copy import deepcopy
 from math import ceil
-import modules.provision
+
 from twisted.internet.threads import deferToThread
+
+import main
+import modules.provision
+from utils.logging.debug import debug
+from utils.logging.log import error, log, warn
 
 
 def allRelaysActive(net):

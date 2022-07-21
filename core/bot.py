@@ -1,31 +1,25 @@
-from twisted.internet.protocol import ReconnectingClientFactory
-from twisted.words.protocols.irc import IRCClient
-from twisted.internet.defer import Deferred
-from twisted.internet.task import LoopingCall
-from twisted.internet import reactor
-from twisted.words.protocols.irc import (
-    numeric_to_symbolic,
-    lowDequote,
-    IRCBadMessage,
-)
-
 import sys
-from random import randint
 from copy import deepcopy
 from datetime import datetime
+from random import randint
 
-from modules import userinfo
-from modules import counters
-from modules import monitor
-from modules import chankeep
-from modules import regproc
-
-from core.relay import sendRelayNotification
-from utils.dedup import dedup
+from twisted.internet import reactor
+from twisted.internet.defer import Deferred
+from twisted.internet.protocol import ReconnectingClientFactory
+from twisted.internet.task import LoopingCall
+from twisted.words.protocols.irc import (
+    IRCBadMessage,
+    IRCClient,
+    lowDequote,
+    numeric_to_symbolic,
+)
 
 import main
-from utils.logging.log import log, warn, error
+from core.relay import sendRelayNotification
+from modules import chankeep, counters, monitor, regproc, userinfo
+from utils.dedup import dedup
 from utils.logging.debug import debug
+from utils.logging.log import error, log, warn
 from utils.logging.send import sendAll
 from utils.parsing import parsen
 

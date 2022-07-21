@@ -1,6 +1,8 @@
-import main
-from yaml import dump
 from uuid import uuid4
+
+from yaml import dump
+
+import main
 
 
 class TokenCommand:

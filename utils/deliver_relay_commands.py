@@ -1,16 +1,17 @@
-import main
-from twisted.internet.ssl import DefaultOpenSSLContextFactory
+from datetime import datetime
+
 from twisted.internet import reactor
+from twisted.internet.protocol import ReconnectingClientFactory
+from twisted.internet.ssl import DefaultOpenSSLContextFactory
 from twisted.words.protocols.irc import IRCClient
 
-from twisted.internet.protocol import ReconnectingClientFactory
-from utils.parsing import parsen
-from utils.logging.log import log, error
-from utils.logging.send import sendAll
-from modules import userinfo
-from datetime import datetime
+import main
 from core.relay import sendRelayNotification
+from modules import userinfo
 from utils.get import getRelay
+from utils.logging.log import error, log
+from utils.logging.send import sendAll
+from utils.parsing import parsen
 
 
 # TODO: strip out non-relay functionality
