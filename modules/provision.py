@@ -1,11 +1,13 @@
 import main
-from core.bot import deliverRelayCommands
+from utils.deliver_relay_commands import deliverRelayCommands
 from utils.logging.log import *
 from twisted.internet import reactor
 import modules.regproc
 
 
-def provisionUserNetworkData(num, nick, altnick, ident, realname, emails, network, host, port, security, auth, password):
+def provisionUserNetworkData(
+    num, nick, altnick, ident, realname, emails, network, host, port, security, auth, password
+):
     print("nick", nick)
     print("altnick", altnick)
     print("emails", emails)
