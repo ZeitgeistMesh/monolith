@@ -1,15 +1,14 @@
+from twisted.internet.ssl import DefaultOpenSSLContextFactory
 import json
 
-from twisted.internet import reactor
-from twisted.internet.ssl import DefaultOpenSSLContextFactory
-
-import main
-from core.bot import IRCBot, IRCBotFactory
 from modules import alias
 from modules.chankeep import nukeNetwork
 from modules.regproc import needToRegister
-from utils.get import getRelay
+from twisted.internet import reactor
+from core.bot import IRCBot, IRCBotFactory
+import main
 from utils.logging.log import *
+from utils.get import getRelay
 
 
 class Network:
@@ -78,9 +77,7 @@ class Network:
         # e.g. freenode1 for the first relay on freenode network
         keyFN = main.certPath + main.config["Key"]
         certFN = main.certPath + main.config["Certificate"]
-        contextFactory = DefaultOpenSSLContextFactory(
-            keyFN.encode("utf-8", "replace"), certFN.encode("utf-8", "replace")
-        )
+        contextFactory = DefaultOpenSSLContextFactory(keyFN.encode("utf-8", "replace"), certFN.encode("utf-8", "replace"))
         bot = IRCBotFactory(self.net, num)
         # host, port = self.relays[num]["host"], self.relays[num]["port"]
         host, port = getRelay(num)

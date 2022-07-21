@@ -6,9 +6,7 @@ class UsersCommand:
     def __init__(self, *args):
         self.users(*args)
 
-    def users(
-        self, addr, authed, data, obj, spl, success, failure, info, incUsage, length
-    ):
+    def users(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
             if len(spl) < 2:
                 incUsage("users")

@@ -5,9 +5,7 @@ class RecheckauthCommand:
     def __init__(self, *args):
         self.recheckauth(*args)
 
-    def recheckauth(
-        self, addr, authed, data, obj, spl, success, failure, info, incUsage, length
-    ):
+    def recheckauth(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
             if length == 1:
                 results = []
