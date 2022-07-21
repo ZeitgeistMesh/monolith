@@ -5,7 +5,12 @@ from twisted.internet import reactor
 import modules.regproc
 
 
-def provisionUserNetworkData(num, nick, altnick, emails, ident, realname, network, host, port, security, auth, password):
+def provisionUserNetworkData(num, nick, altnick, ident, realname, emails, network, host, port, security, auth, password):
+    print("nick", nick)
+    print("altnick", altnick)
+    print("emails", emails)
+    print("ident", ident)
+    print("realname", realname)
     commands = {}
     stage2commands = {}
     stage2commands["status"] = []
@@ -56,6 +61,7 @@ def provisionAuthenticationData(num, nick, network, security, auth, password):
 
 def provisionRelay(num, network):  # provision user and network data
     aliasObj = main.alias[num]
+    print("ALIASOBJ FALUES", aliasObj.values())
     alias = aliasObj["nick"]
     provisionUserNetworkData(
         num,
