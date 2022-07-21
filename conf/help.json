@@ -13,7 +13,6 @@
     "dist": "dist",
     "loadmod": "loadmod <module>",
     "msg": "msg <network> <num> <target> <message...>",
-    "mon": "mon -h",
     "chans": "chans <nick> [<nick> ...]",
     "users": "users <channel> [<channel> ...]",
     "relay": "relay <add|del|list> [<network>] [<num>]",
