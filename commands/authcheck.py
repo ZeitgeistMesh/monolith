@@ -5,9 +5,7 @@ class AuthcheckCommand:
     def __init__(self, *args):
         self.authcheck(*args)
 
-    def authcheck(
-        self, addr, authed, data, obj, spl, success, failure, info, incUsage, length
-    ):
+    def authcheck(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
             if length == 1:
                 results = []
@@ -15,9 +13,7 @@ class AuthcheckCommand:
                     num = main.IRCPool[i].num
                     net = main.IRCPool[i].net
                     if not main.IRCPool[i].authenticated:
-                        results.append(
-                            "%s - %s: %s" % (net, num, main.alias[num]["nick"])
-                        )
+                        results.append("%s - %s: %s" % (net, num, main.alias[num]["nick"]))
                 info("\n".join(results))
                 return
             elif length == 2:
@@ -31,9 +27,7 @@ class AuthcheckCommand:
                     if not net == spl[1]:
                         continue
                     if not main.IRCPool[i].authenticated:
-                        results.append(
-                            "%s - %s: %s" % (net, num, main.alias[num]["nick"])
-                        )
+                        results.append("%s - %s: %s" % (net, num, main.alias[num]["nick"]))
                 info("\n".join(results))
                 return
             else:

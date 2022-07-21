@@ -6,9 +6,7 @@ class WhoCommand:
     def __init__(self, *args):
         self.who(*args)
 
-    def who(
-        self, addr, authed, data, obj, spl, success, failure, info, incUsage, length
-    ):
+    def who(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
             if length == 2:
                 result = userinfo.getWho(spl[1])

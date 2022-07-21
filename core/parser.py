@@ -24,9 +24,7 @@ def parseCommand(addr, authed, data):
         failure("No text was sent")
         return
     if spl[0] in main.CommandMap.keys():
-        main.CommandMap[spl[0]](
-            addr, authed, data, obj, spl, success, failure, info, incUsage, length
-        )
+        main.CommandMap[spl[0]](addr, authed, data, obj, spl, success, failure, info, incUsage, length)
         return
     incUsage(None)
     return

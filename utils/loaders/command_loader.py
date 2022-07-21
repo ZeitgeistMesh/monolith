@@ -1,9 +1,10 @@
 from os import listdir
 
-import commands
-from main import CommandMap
 from utils.logging.debug import debug
 from utils.logging.log import *
+import commands
+
+from main import CommandMap
 
 
 def loadCommands(allowDup=False):
@@ -14,15 +15,11 @@ def loadCommands(allowDup=False):
             try:
                 module = __import__("commands.%s" % commandName)
                 if not commandName in CommandMap:
-                    CommandMap[commandName] = getattr(
-                        getattr(module, commandName), className
-                    )
+                    CommandMap[commandName] = getattr(getattr(module, commandName), className)
                     debug("Registered command: %s" % commandName)
                 else:
                     if allowDup:
-                        CommandMap[commandName] = getattr(
-                            getattr(module, commandName), className
-                        )
+                        CommandMap[commandName] = getattr(getattr(module, commandName), className)
                         debug("Registered command: %s" % commandName)
 
                     error("Duplicate command: %s" % (commandName))

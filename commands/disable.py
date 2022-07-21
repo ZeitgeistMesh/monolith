@@ -6,9 +6,7 @@ class DisableCommand:
     def __init__(self, *args):
         self.disable(*args)
 
-    def disable(
-        self, addr, authed, data, obj, spl, success, failure, info, incUsage, length
-    ):
+    def disable(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
             if length == 3:
                 if not spl[1] in main.network.keys():

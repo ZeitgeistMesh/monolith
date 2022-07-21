@@ -1,8 +1,7 @@
-import logging
-from json import dumps, loads
-
 import logstash
+import logging
 
+from json import dumps, loads
 import main
 from utils.logging.log import *
 

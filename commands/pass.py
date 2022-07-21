@@ -5,9 +5,7 @@ class PassCommand:
     def __init__(self, *args):
         self.password(*args)
 
-    def password(
-        self, addr, authed, data, obj, spl, success, failure, info, incUsage, length
-    ):
+    def password(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
             info("You are already authenticated")
             return
