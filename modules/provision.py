@@ -5,7 +5,7 @@ from twisted.internet import reactor
 import modules.regproc
 
 
-def provisionUserNetworkData(num, nick, altnick, ident, realname, network, host, port, security, auth, password):
+def provisionUserNetworkData(num, nick, altnick, emails, ident, realname, network, host, port, security, auth, password):
     commands = {}
     stage2commands = {}
     stage2commands["status"] = []
