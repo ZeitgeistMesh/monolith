@@ -1,5 +1,4 @@
-import main
-from core.bot import deliverRelayCommands
+from utils.deliver_relay_commands import deliverRelayCommands
 
 
 class CmdCommand:

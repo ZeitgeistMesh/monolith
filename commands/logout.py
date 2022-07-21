@@ -1,6 +1,3 @@
-import main
-
-
 class LogoutCommand:
     def __init__(self, *args):
         self.logout(*args)

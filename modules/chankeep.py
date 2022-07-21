@@ -1,6 +1,6 @@
 import main
-from utils.logging.log import *
-from utils.logging.debug import *
+from utils.logging.log import log, warn, error
+from utils.logging.debug import debug
 from copy import deepcopy
 from math import ceil
 import modules.provision
@@ -166,7 +166,7 @@ def _initialList(net, num, listinfo, chanlimit):
 
     sigrelay = ceil(siglength / chanlimit)
     relay = ceil(listlength / chanlimit)
-    netbase = "list.%s" % net
+    # netbase = "list.%s" % net
     abase = "analytics.list.%s" % net
     p = main.g.pipeline()
     p.hset(abase, "mean", mean)

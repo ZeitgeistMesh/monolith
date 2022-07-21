@@ -1,6 +1,3 @@
-import main
-
-
 class ExecCommand:
     def __init__(self, *args):
         self.exec(*args)

@@ -17,7 +17,7 @@ class EmailCommand:
                             if "@" in domain:
                                 failure("Not a domain: %s" % domain)
                                 return
-                            if not domain in main.irc["_"]["domains"]:
+                            if domain not in main.irc["_"]["domains"]:
                                 main.irc["_"]["domains"].append(domain)
                                 success("Successfully added domain %s to default config" % domain)
                                 main.saveConf("irc")
@@ -41,7 +41,7 @@ class EmailCommand:
                 else:
                     num = int(spl[2])
                     if spl[1] == "add":
-                        if not num in main.alias.keys():
+                        if num not in main.alias.keys():
                             failure("No such alias: %i" % num)
                             return
                         if not spl[3] in main.alias[num]["emails"]:
@@ -53,7 +53,7 @@ class EmailCommand:
                             failure("Email already exists in alias %i: %s" % (num, spl[3]))
                             return
                     elif spl[1] == "del":
-                        if not num in main.alias.keys():
+                        if num not in main.alias.keys():
                             failure("No such alias: %i" % num)
                             return
                         if spl[3] in main.alias[num]["emails"]:

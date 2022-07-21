@@ -15,7 +15,7 @@ def generate_alias():
     rand = random.randint(1, 4)
     while rand == 1:
         split = random.randint(0, len(nick) - 1)
-        nick = nick[:split] + nick[split + 1 :]
+        nick = nick[:split] + nick[split + 1 :]  # noqa: E203
         rand = random.randint(1, 4)
     rand = random.randint(1, 3)
     if rand == 1 or rand == 4:
@@ -53,7 +53,7 @@ def generate_alias():
         ident = namebase.split(" ")[0]
         ident = ident[:10]
     elif rand == 6:
-        ident = re.sub("\s", "", namebase).lower()
+        ident = re.sub("\s", "", namebase).lower()  # noqa: W605
         ident = ident[:10]
 
     realname = nick

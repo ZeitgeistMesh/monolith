@@ -8,9 +8,7 @@ class RecheckauthCommand:
     def recheckauth(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
         if authed:
             if length == 1:
-                results = []
                 for i in main.IRCPool.keys():
-                    num = main.IRCPool[i].num
                     net = main.IRCPool[i].net
                     main.IRCPool[i].authenticated = False
                     main.IRCPool[i].regPing()
@@ -20,9 +18,8 @@ class RecheckauthCommand:
                 if not spl[1] in main.network.keys():
                     failure("No such network: %s" % spl[1])
                     return
-                results = []
                 for i in main.IRCPool.keys():
-                    num = main.IRCPool[i].num
+                    # num = main.IRCPool[i].num
                     net = main.IRCPool[i].net
                     if not net == spl[1]:
                         continue
