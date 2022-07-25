@@ -1,8 +1,8 @@
+import main
 from core.logstash import sendLogstashNotification
 from core.relay import sendRelayNotification
 from modules import userinfo
 from utils.dedup import dedup
-import main
 
 order = [
     "type",
