@@ -6,3 +6,4 @@ pyYaML
 python-logstash
 service_identity
 csiphash
+Klein
