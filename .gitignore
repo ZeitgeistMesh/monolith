@@ -12,3 +12,4 @@ conf/irc.json
 conf/dist.sh
 conf/blacklist.json
 env/
+.idea/
