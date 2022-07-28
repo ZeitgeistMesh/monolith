@@ -10,7 +10,7 @@ from redis import StrictRedis
 ZNCErrors = ["Error:", "Unable to load", "does not exist", "doesn't exist"]
 
 configPath = "conf/"
-exampleConfigPath = "conf/example"
+exampleConfigPath = "conf/example/"
 certPath = "cert/"
 
 filemap = {
