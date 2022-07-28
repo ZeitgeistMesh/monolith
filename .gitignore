@@ -13,3 +13,4 @@ conf/dist.sh
 conf/blacklist.json
 env/
 .idea/
+.env
