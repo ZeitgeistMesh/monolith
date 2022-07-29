@@ -2,7 +2,7 @@ version: "2"
    
 services:
   app:
-    image: pathogen/threshold
+    image: pathogen/threshold:latest
     build: ./docker
     volumes:
       - ${PORTAINER_GIT_DIR}:/code
