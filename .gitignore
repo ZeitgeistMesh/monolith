@@ -2,15 +2,8 @@
 *.pem
 *.swp
 __pycache__/
-conf/config.json
-conf/wholist.json
-conf/counters.json
-conf/tokens.json
-conf/network.dat
-conf/alias.json
-conf/irc.json
-conf/dist.sh
-conf/blacklist.json
+conf/live/
+conf/cert/
 env/
 .idea/
 .env
