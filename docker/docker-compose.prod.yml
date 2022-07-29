@@ -11,7 +11,7 @@ services:
       - "${THRESHOLD_RELAY_PORT}:${THRESHOLD_RELAY_PORT}"
       - "${THRESHOLD_API_PORT}:${THRESHOLD_API_PORT}"
     env_file:
-      - stack.env
+      - ../stack.env
     volumes_from:
         - tmp
 
