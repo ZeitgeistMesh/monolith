@@ -10,9 +10,9 @@ from os import getenv
 # List of errors ZNC can give us
 ZNCErrors = ["Error:", "Unable to load", "does not exist", "doesn't exist"]
 
-configPath = getenv("THRESHOLD_CONFIG_DIR", "conf/live/")
-templateConfigPath = getenv("THRESHOLD_TEMPLATE_DIR", "conf/templates/")
-certPath = getenv("THRESHOLD_CERT_DIR", "conf/cert/")
+configPath = "conf/live/"
+templateConfigPath = "conf/templates/"
+certPath = "conf/cert/"
 
 filemap = {
     # JSON configs
