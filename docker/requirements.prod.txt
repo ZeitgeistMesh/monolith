@@ -1,0 +1,9 @@
+wheel
+twisted
+pyOpenSSL
+redis
+pyYaML
+python-logstash
+service_identity
+csiphash
+Klein
