@@ -28,7 +28,7 @@ services:
       image: redis
       command: redis-server /etc/redis.conf
       volumes:
-          - redis.conf:/etc/redis.conf
+          - ./redis.conf:/etc/redis.conf
       volumes_from:
           - tmp
 
