@@ -12,7 +12,7 @@ USER pathogen
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 WORKDIR /code
-COPY requirements.txt /code/
+COPY requirements.prod.txt /code/
 RUN python -m venv /venv
-RUN . /venv/bin/activate && pip install -r requirements.txt
+RUN . /venv/bin/activate && pip install -r requirements.prod.txt
 CMD . /venv/bin/activate && exec python /code/threshold
