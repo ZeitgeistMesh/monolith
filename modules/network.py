@@ -24,6 +24,8 @@ class Network:
         self.aliases = {}
 
     def add_relay(self, num=None):
+        # Grrrrrrrrrr
+        self.last = int(self.last)
         if not num:
             num = self.last
             self.last += 1
