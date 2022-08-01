@@ -63,7 +63,6 @@ def provisionAuthenticationData(num, nick, network, security, auth, password):
 
 def provisionRelay(num, network):  # provision user and network data
     aliasObj = main.alias[num]
-    print("ALIASOBJ FALUES", aliasObj.values())
     # alias = aliasObj["nick"]
     provisionUserNetworkData(
         num,
