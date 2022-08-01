@@ -409,13 +409,25 @@ class API(object):
     @app.route("/irc/auto/<net>/", methods=["POST"])
     @login_required
     def irc_auto_network(self, request, net):
-        print(repr(main.network[net].relays.keys()))
         if net not in main.network.keys():
             return dumps({"success": False, "reason": "no such net."})
         if 1 in main.network[net].relays.keys():
-            return dumps({"success": False, "reason": f"First relay exists on {net}"})
+            return dumps({"success": False, "reason": f"first relay exists on {net}"})
         num, alias = main.network[net].add_relay(1)
         provision.provisionRelay(num, net)
         main.saveConf("network")
 
-        return dumps({"success": True, f"message": "Created relay {num} with alias {alias} on {net}"})
+        return dumps({"success": True, f"message": "created relay {num} with alias {alias} on {net}"})
+
+    @app.route("/irc/list/<net>/", methods=["POST"])
+    @login_required
+    def irc_list_network(self, request, net):
+        if net not in main.network.keys():
+            return dumps({"success": False, "reason": "no such net."})
+        if 1 not in main.network[net].relays.keys():
+            return dumps({"success": False, "reason": f"no first relay on {net}"})
+        num, alias = main.network[net].add_relay(1)
+        provision.provisionRelay(num, net)
+        main.saveConf("network")
+
+        return dumps({"success": True, f"message": "created relay {num} with alias {alias} on {net}"})
