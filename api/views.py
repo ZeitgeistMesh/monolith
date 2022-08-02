@@ -211,6 +211,16 @@ class API(object):
         network["records"] = userinfo.getNumWhoEntries(net)
         return dumps(network)
 
+    @app.route("/irc/network/<net>/", methods=["DELETE"])
+    @login_required
+    def irc_network_delete(self, request, net):
+        if net not in main.network.keys():
+            return dumps({"success": False, "reason": "no such net."})
+        main.network[net].seppuku()
+        del main.network[net]
+        main.saveConf("network")
+        return dumps({"success": True})
+
     @app.route("/irc/network/<net>/edit/", methods=["POST"])
     @login_required
     def irc_network_edit(self, request, net):
