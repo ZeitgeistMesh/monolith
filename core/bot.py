@@ -252,6 +252,10 @@ class IRCBot(IRCClient):
     def action(self, user, channel, msg):
         self.event(type="action", muser=user, channel=channel, msg=msg)
 
+    def sendmsg(self, channel, msg):
+        self.event(type="self", mtype="msg", channel=channel, nick=self.nickname, msg=msg)
+        self.msg(channel, msg)
+
     def get(self, var):
         try:
             result = getattr(self, var)
