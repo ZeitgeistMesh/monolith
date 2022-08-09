@@ -482,7 +482,6 @@ class API(object):
     @app.route("/irc/msg/<net>/<num>/<channel>/", methods=["PUT"])
     @login_required
     def irc_send_message(self, request, net, num, channel):
-        print("IRC SEND", net, num, channel)
         try:
             data = loads(request.content.read())
         except JSONDecodeError:
