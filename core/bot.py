@@ -16,7 +16,7 @@ from twisted.words.protocols.irc import (
 
 import main
 from core.relay import sendRelayNotification
-from modules import chankeep, counters, helpers, monitor, regproc, userinfo, userinfo
+from modules import chankeep, counters, helpers, monitor, regproc, userinfo
 from utils.dedup import dedup
 from utils.logging.debug import debug
 from utils.logging.log import error, log, warn
@@ -252,7 +252,7 @@ class IRCBot(IRCClient):
     def action(self, user, channel, msg):
         self.event(type="action", muser=user, channel=channel, msg=msg)
 
-    def sendmsg(self, channel, msg):
+    def sendmsg(self, channel, msg, in_query=False):
         query = f"{self.nickname}!*@*"
         us = list(userinfo.getWhoSingle(self.net, query))
         if len(us) > 0:
@@ -262,8 +262,12 @@ class IRCBot(IRCClient):
             hostmask = f"{self.nickname}!*@{self.servername}"
             warn(f"Could not get a hostname, using {hostmask}")
         nick, ident, host = parsen(hostmask)
-        self.event(type="self", mtype="msg", channel=channel, nick=self.nickname, ident=ident, host=host, msg=msg)
-        self.event(type="msg", channel=channel, nick=self.nickname, ident=ident, host=host, msg=msg)
+        # We sent someone a query reply
+        if in_query:
+            self.event(type="self", mtype="msg", channel=self.nickname, nick=channel, ident=ident, host=host, msg=msg)
+        else:
+            self.event(type="self", mtype="msg", channel=channel, nick=self.nickname, ident=ident, host=host, msg=msg)
+            self.event(type="msg", channel=channel, nick=self.nickname, ident=ident, host=host, msg=msg)
         self.msg(channel, msg)
 
     def get(self, var):
