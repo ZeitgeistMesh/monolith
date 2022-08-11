@@ -57,8 +57,6 @@ api_enabled = getenv("THRESHOLD_API_ENABLED", main.config["API"]["Enabled"]) in 
 api_address = getenv("THRESHOLD_API_HOST", main.config["API"]["Address"])
 api_port = int(getenv("THRESHOLD_API_PORT", main.config["API"]["Port"]))
 
-print("KEY", main.certPath + main.config["Key"])
-print("CERT", main.certPath + main.config["Certificate"])
 if __name__ == "__main__":
     listener = ServerFactory()
     if listener_ssl is True:
