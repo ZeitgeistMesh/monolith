@@ -1,6 +1,7 @@
 import main
 from modules import chankeep
 
+
 def get_first_relay(net):
     """
     Get the first relay in the network.
@@ -9,7 +10,7 @@ def get_first_relay(net):
     :return: IRCPool instance for the IRC bot
     """
     cur_relay = 0
-    max_relay = len(main.network[net].relays.keys())+1
+    max_relay = len(main.network[net].relays.keys()) + 1
     activeRelays = chankeep.getActiveRelays(net)
     while cur_relay != max_relay:
         cur_relay += 1
@@ -19,6 +20,7 @@ def get_first_relay(net):
         if name in main.IRCPool.keys():
             return main.IRCPool[name]
     return None
+
 
 def is_first_relay(net, num):
     """
