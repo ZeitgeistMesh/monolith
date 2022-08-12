@@ -29,7 +29,11 @@ if "--debug" in sys.argv:  # yes really
     main.config["Debug"] = True
 if "--trace" in sys.argv:
     main.config["Trace"] = True
+if "--migrate" in sys.argv:
+    from modules.network import migrate
 
+    migrate()
+    exit()
 loadCommands()
 
 
