@@ -60,6 +60,7 @@ def getChanFree(net, new):
         return False
     return (chanfree, chanlimits.pop())
 
+
 def getTotalChans(net):
     total = 0
     for i in getActiveRelays(net):
