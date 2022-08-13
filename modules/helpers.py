@@ -2,6 +2,7 @@ import main
 from modules import chankeep
 from utils.logging.debug import debug
 
+
 def get_first_relay(net):
     """
     Get the first relay in the network.

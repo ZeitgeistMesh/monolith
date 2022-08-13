@@ -325,11 +325,13 @@ class API(object):
                 to_append["nick"] = main.IRCPool[name].nickname
                 to_append["conn"] = main.IRCPool[name].isconnected
                 to_append["limit"] = main.IRCPool[name].chanlimit
+                to_append["auth"] = main.IRCPool[name].authenticated
             else:
                 to_append["chans"] = 0
                 to_append["nick"] = None
                 to_append["conn"] = False
                 to_append["limit"] = None
+                to_append["auth"] = None
             relays.append(to_append)
 
         return dumps({"relays": relays})
