@@ -32,6 +32,7 @@ def getActiveRelays(net):
     for i in enabledRelays:
         name = net + str(i)
         if name in main.IRCPool.keys():
+            debug(f"getActiveRelays() {net}: {i} auth:{main.IRCPool[name].authenticated} conn:{main.IRCPool[name].isconnected}")
             if main.IRCPool[name].authenticated and main.IRCPool[name].isconnected:
                 activeRelays.append(i)
     debug(f"getActiveRelays() {net}: {activeRelays}")
