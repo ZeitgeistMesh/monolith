@@ -1,5 +1,4 @@
 from copy import deepcopy
-from modules import provision
 
 from twisted.internet import reactor
 from twisted.internet.ssl import DefaultOpenSSLContextFactory
@@ -8,8 +7,8 @@ import main
 from core.bot import IRCBotFactory
 from modules import alias
 from modules.chankeep import nukeNetwork
-from modules.regproc import needToRegister
 from modules.provision import provisionRelay
+from modules.regproc import needToRegister
 from utils.deliver_relay_commands import deliverRelayCommands
 from utils.get import getRelay
 from utils.logging.log import log

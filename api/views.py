@@ -487,7 +487,6 @@ class API(object):
         listinfo = chankeep.getListInfo(net)
         return dumps({"success": True, "listinfo": listinfo})
 
-
     @app.route("/irc/msg/<net>/<num>/<channel>/", methods=["PUT"])
     @login_required
     def irc_send_message(self, request, net, num, channel):
@@ -532,4 +531,3 @@ class API(object):
         if name not in main.IRCPool.keys():
             return dumps({"success": False, "reason": f"relay {num} not on {net}"})
         return dumps({"nickname": main.IRCPool[name].nickname})
-
