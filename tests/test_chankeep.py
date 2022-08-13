@@ -16,6 +16,8 @@ class TestChanKeep(TestCase):
         chankeep.main.g = MagicMock()
         chankeep.main.g.pipeline = MagicMock()
         chankeep.main.config["ChanKeep"]["Provision"] = False
+        chankeep.getAverageChanlimit = MagicMock()
+        chankeep.getAverageChanlimit.return_value = self.chanlimit
 
         self.listinfo = self.generate_listinfo()
         self.chan_name_list = [x[0] for x in self.listinfo]
@@ -89,17 +91,17 @@ class TestChanKeep(TestCase):
 
     @patch("modules.chankeep.keepChannels")
     def test__initialList(self, keepchannels):
-        chankeep._initialList(self.net, self.num, self.listinfo, self.chanlimit)
-        net, passed_list, mean, sigrelay, relay, chanlimit = keepchannels.call_args_list[0][0]
+        chankeep._initialList(self.net, self.num, self.listinfo)
+        net, passed_list, mean, sigrelay, relay = keepchannels.call_args_list[0][0]
         self.assertEqual(net, self.net)
         self.assertEqual(passed_list, self.listinfo)
-        self.assertEqual(chanlimit, self.chanlimit)
+        # self.assertEqual(chanlimit, self.chanlimit)
         # print(net, mean, sigrelay, relay)
 
     @patch("modules.chankeep.getChanFree")
     def test_empty_chan_allocate(self, getchanfree):
         getchanfree.return_value = ({1: 600}, 600)  # pretend we have 600 channels free
-        eca = chankeep.emptyChanAllocate(self.net, self.chan_name_list, [])
+        eca = chankeep.emptyChanAllocate(self.net, self.chan_name_list)
         self.assertEqual(len(eca), 1)
         num = list(eca.keys())[0]
         chans = eca[list(eca.keys())[0]]
@@ -107,7 +109,7 @@ class TestChanKeep(TestCase):
         self.assertCountEqual(chans, self.chan_name_list)
 
         getchanfree.return_value = ({1: 100}, 10)
-        eca = chankeep.emptyChanAllocate(self.net, self.chan_name_list, [])
+        eca = chankeep.emptyChanAllocate(self.net, self.chan_name_list)
         self.assertEqual(len(eca), 1)
         num = list(eca.keys())[0]
         chans = eca[list(eca.keys())[0]]
