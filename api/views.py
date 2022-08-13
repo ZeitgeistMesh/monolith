@@ -310,9 +310,11 @@ class API(object):
             if name in main.IRCPool.keys():
                 to_append["chans"] = len(main.IRCPool[name].channels)
                 to_append["nick"] = main.IRCPool[name].nickname
+                to_append["conn"] = main.IRCPool[name].isconnected
             else:
                 to_append["chans"] = 0
                 to_append["nick"] = None
+                to_append["conn"] = False
             relays.append(to_append)
 
         return dumps({"relays": relays})

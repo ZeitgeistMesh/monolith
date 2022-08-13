@@ -33,7 +33,7 @@ def allRelaysActive(net):
     for i in activeRelays:
         name = net + str(i)
         if name in main.IRCPool.keys():
-            if main.IRCPool[name].authenticated:
+            if main.IRCPool[name].authenticated and main.IRCPool[name].isconnected:
                 existNum += 1
     debug(f"allRelaysActive() finished, {existNum}/{relayNum} relays active for {net}")
     if existNum == relayNum:
