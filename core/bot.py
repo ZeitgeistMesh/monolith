@@ -473,7 +473,7 @@ class IRCBot(IRCClient):
         if len(listinfo) == 0:  # probably ngircd not supporting LIST >0
             return
         if main.config["ChanKeep"]["Enabled"]:
-            chankeep.initialList(self.net, self.num, listinfo, self.chanlimit)
+            chankeep.initialList(self.net, self.num, listinfo)
 
     def recheckList(self):
         allRelays = chankeep.allRelaysActive(self.net)
