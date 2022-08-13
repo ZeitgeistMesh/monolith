@@ -1,6 +1,6 @@
 import main
 from modules import chankeep
-from util.logging.debug import debug
+from utils.logging.debug import debug
 
 def get_first_relay(net):
     """
