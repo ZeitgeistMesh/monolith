@@ -120,6 +120,7 @@ def attemptManualAuthentication(net, num):
     identifymsg = sinst["identifymsg"]
     entity = sinst["entity"]
     name = f"{net}{num}"
+    print(f"SENDING `{identifymsg}` TO `{entity}` ON {name}")
     if name not in main.IRCPool:
         return
     main.IRCPool[name].msg(entity, identifymsg)
@@ -127,14 +128,13 @@ def attemptManualAuthentication(net, num):
 def enableAuthentication(net, num, jump=True, run_now=False):
     obj = main.network[net]
     nick = main.alias[num]["nick"]
-    security = obj.security
     auth = obj.auth
     name = f"{net}{num}"
     if name not in main.IRCPool:
         return
     # uname = main.alias[num]["nick"] + "/" + net
     password = main.network[net].aliases[num]["password"]
-    provision.provisionAuthenticationData(num, nick, net, security, auth, password)  # Set up for auth
+    provision.provisionAuthenticationData(num, nick, net, auth, password)  # Set up for auth
     if jump:
         main.IRCPool[name].msg(main.config["Tweaks"]["ZNC"]["Prefix"] + "status", "Jump")
     if run_now:
