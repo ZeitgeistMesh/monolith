@@ -258,7 +258,10 @@ class IRCBot(IRCClient):
 
     def sendmsg(self, channel, msg, in_query=False):
         query = f"{self.nickname}!*@*"
-        us = list(userinfo.getWhoSingle(self.net, query))
+        res = userinfo.getWhoSingle(self.net, query)
+        if not res:
+            res = []
+        us = list(res)
         if len(us) > 0:
             hostmask = us[0]
         else:
