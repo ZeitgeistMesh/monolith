@@ -239,11 +239,11 @@ class API(object):
                 return dumps({"success": False, "reason": f"failed to get instances for {net_name}."})
             if func == "recheckauth":
                 for conn in conns:
-                    conn.regPing()
+                    conn.regPing(reset=True)
             elif func == "resetauth":
                 for conn in conns:
                     conn.authenticated = False
-                    conn.regPing()
+                    conn.regPing(reset=True)
             elif func == "register":
                 for conn in conns:
                     regproc.registerAccount(conn.net, conn.num)
