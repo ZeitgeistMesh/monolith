@@ -166,7 +166,7 @@ def get_unregistered_relays(net=None):
         for num in main.network[i].relays.keys():
             if not main.network[i].relays[num]["registered"]:
                 nick = main.alias[num]["nick"]
-                if net in unreg:
+                if i in unreg:
                     unreg[i].append([nick, num])
                 else:
                     unreg[i] = [[nick, num]]
