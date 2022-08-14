@@ -4,6 +4,7 @@
         "entity": "NickServ",
         "domains": [],
         "registermsg": "REGISTER {password} {email}",
+        "identifymsg": "IDENTIFY {password}",
         "confirm": "CONFIRM {token}",
         "check": true,
         "ping": true,
