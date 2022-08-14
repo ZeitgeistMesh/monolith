@@ -244,6 +244,9 @@ class API(object):
                 for conn in conns:
                     conn.authenticated = False
                     conn.regPing()
+            elif func == "register":
+                for conn in conns:
+                    regproc.registerAccount(conn.net, conn.num)
         return dumps({"success": True})
 
     @app.route("/irc/network/<net>/", methods=["DELETE"])
