@@ -33,5 +33,6 @@
     "authcheck": "authcheck [<network>]",
     "recheckauth": "recheckauth [<network>]",
     "blacklist": "blacklist <network> <channel>",
-    "email": "email <add|del|list> [(domain)|<num>] [<email>]"
+    "email": "email <add|del|list> [(domain)|<num>] [<email>]",
+    "getstr": "getstr <net> <num>"
 }
