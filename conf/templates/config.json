@@ -57,6 +57,7 @@
             "Prefix": "*"
         },
         "Delays": {
+            "WhoDelay": 3600,
             "WhoLoop": 600,
             "WhoRange": 1800,
             "Timeout": 30,
