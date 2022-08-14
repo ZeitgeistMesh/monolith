@@ -43,11 +43,13 @@ def provisionAuthenticationData(num, nick, network, security, auth, password):
     user = nick.lower()
     if auth == "sasl":
         commands["sasl"] = []
+        commands["status"].append("UnloadMod nickserv")
         commands["status"].append("LoadMod sasl")
         commands["sasl"].append("Mechanism plain")
         commands["sasl"].append("Set %s %s" % (nick, password))
     elif auth == "ns":
         commands["nickserv"] = []
+        commands["status"].append("UnloadMod sasl")
         commands["status"].append("LoadMod nickserv")
         commands["nickserv"].append("Set %s" % password)
     inst = modules.regproc.selectInst(network)
