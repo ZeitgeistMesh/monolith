@@ -16,7 +16,7 @@ def getEnabledRelays(net):
     :return: list of enabled relay numbers
     """
     enabledRelays = [x for x in main.network[net].relays.keys() if main.network[net].relays[x]["enabled"]]
-    debug(f"getEnabledRelays() {net}: {enabledRelays}")
+    # debug(f"getEnabledRelays() {net}: {enabledRelays}")
     return enabledRelays
 
 
@@ -34,7 +34,7 @@ def getConnectedRelays(net):
         if name in main.IRCPool.keys():
             if main.IRCPool[name].isconnected:
                 connectedRelays.append(i)
-    debug(f"getConnectedRelays() {net}: {connectedRelays}")
+    # debug(f"getConnectedRelays() {net}: {connectedRelays}")
     return connectedRelays
 
 
@@ -50,15 +50,15 @@ def getActiveRelays(net):
     for i in enabledRelays:
         name = net + str(i)
         if name in main.IRCPool.keys():
-            debug(
-                (
-                    f"getActiveRelays() {net}: {i} auth:{main.IRCPool[name].authenticated} "
-                    f"conn:{main.IRCPool[name].isconnected}"
-                )
-            )
+            # debug(
+            #     (
+            #         f"getActiveRelays() {net}: {i} auth:{main.IRCPool[name].authenticated} "
+            #         f"conn:{main.IRCPool[name].isconnected}"
+            #     )
+            # )
             if main.IRCPool[name].authenticated and main.IRCPool[name].isconnected:
                 activeRelays.append(i)
-    debug(f"getActiveRelays() {net}: {activeRelays}")
+    # debug(f"getActiveRelays() {net}: {activeRelays}")
     return activeRelays
 
 
@@ -84,7 +84,7 @@ def allRelaysActive(net):
     activeRelays = getActiveRelays(net)
     enabledRelays = getEnabledRelays(net)
     relaysActive = len(activeRelays) == len(enabledRelays)
-    debug(f"allRelaysActive() {net}: {relaysActive} ({activeRelays}/{enabledRelays})")
+    # debug(f"allRelaysActive() {net}: {relaysActive} ({activeRelays}/{enabledRelays})")
     return relaysActive
 
 
