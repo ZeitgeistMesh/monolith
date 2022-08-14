@@ -489,7 +489,7 @@ class IRCBot(IRCClient):
             if first_relay:
                 if first_relay.wantList is True:
                     first_relay.list(nocheck=True)
-                    debug("recheckList() asking for a list for {self.net} after final relay {self.num} connected")
+                    debug(f"recheckList() asking for a list for {self.net} after final relay {self.num} connected")
                 else:
                     debug(f"recheckList() first relay wantList is False for {self.net} ({first_relay.num})")
             # name = self.net + "1"
