@@ -640,9 +640,7 @@ class IRCBot(IRCClient):
         if reset:
             self._negativePass = None
 
-        debug(
-            (f"regProc() {self.net} - {self.num}: _negativePass:{self._negativepass} " f"negativepass:{negativepass}")
-        )
+        debug(f"regProc() {self.net} - {self.num}: _negativePass:{self._negativepass} negativepass:{negativepass}")
         if self._negativePass is None:
             # We have failed, the blacklisted message has been found
             if negativepass is False:
