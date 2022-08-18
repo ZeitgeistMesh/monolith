@@ -35,7 +35,7 @@ def selectInst(net):
             if i not in inst:
                 inst[i] = main.irc["_"][i]
     else:
-        inst = main.irc["_"]
+        inst = deepcopy(main.irc["_"])
     return inst
 
 
