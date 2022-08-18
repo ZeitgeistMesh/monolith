@@ -5,5 +5,5 @@ redis
 pyYaML
 python-logstash
 service_identity
-csiphash
+siphashc
 Klein
