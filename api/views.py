@@ -293,7 +293,7 @@ class API(object):
                     return dumps({"success": False, "reason": "invalid chanlimit: not a number."})
                 else:
                     chanlimit = int(chanlimit)
-                    online_relays = helpers.get_active_relays(net)
+                    online_relays = helpers.get_connected_relays(net)
                     for r in online_relays:
                         r.chanlimit = chanlimit
             elif item == "security":
