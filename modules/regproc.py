@@ -190,23 +190,11 @@ def registerTest(c):
                             confirmRegistration(
                                 c["net"], c["num"], negativepass=False
                             )  # Not passed negative check, report back
-                            debug(
-                                (
-                                    f"registerTest() {net} - {num} not passed negative:checknegativemsg "
-                                    f"check, {sinst['checknegativemsg']} present in message"
-                                )
-                            )
                             return
                         if sinst["checkendnegative"] in c["msg"]:
                             confirmRegistration(
                                 c["net"], c["num"], negativepass=True
                             )  # Passed the negative check, report back
-                            debug(
-                                (
-                                    f"registerTest() {net} - {num} passed negative:checkendnegative "
-                                    f"check, {sinst['checkendnegative']} present in message"
-                                )
-                            )
                             return
         if sinst["ping"]:
             if sinst["checkmsg2"] in c["msg"] and c["nick"] == sinst["entity"]:
