@@ -138,7 +138,7 @@ def getActiveRelays(net):
             # )
             if main.IRCPool[name].authenticated and main.IRCPool[name].isconnected:
                 activeRelays.append(i)
-    # debug(f"getActiveRelays() {net}: {activeRelays}")
+    debug(f"getActiveRelays() {net}: {activeRelays}")
     return activeRelays
 
 
