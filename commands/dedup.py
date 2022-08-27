@@ -1,7 +1,8 @@
+from json import dumps
+
 import main
 from modules import chankeep
-from modules import helpers
-from json import dumps
+
 
 class DedupCommand:
     def __init__(self, *args):

@@ -55,8 +55,7 @@ def substitute(net, num, token=None):
                 email = f"{alias['nickname']}@{domain}"
                 gotemail = True
     if not gotemail:
-        error(f"Could not get email for {net} - {num}")
-        return False
+        inst["email"] = False
     nickname = alias["nick"]
     # username = nickname + "/" + net
     password = main.network[net].aliases[num]["password"]
@@ -73,7 +72,8 @@ def substitute(net, num, token=None):
         inst[i] = inst[i].replace("{nickname}", nickname)
         inst[i] = inst[i].replace("{curnick}", curnick)
         inst[i] = inst[i].replace("{password}", password)
-        inst[i] = inst[i].replace("{email}", email)
+        if gotemail:
+            inst[i] = inst[i].replace("{email}", email)
         if token:
             inst[i] = inst[i].replace("{token}", token)
     return inst
@@ -84,6 +84,9 @@ def registerAccount(net, num):
     sinst = substitute(net, num)
     if not sinst:
         error(f"Register account failed for {net} - {num}")
+        return
+    if not sinst["email"]:
+        error(f"Could not get email for {net} - {num}")
         return
     if not sinst["register"]:
         error("Cannot register for %s: function disabled" % (net))
