@@ -5,7 +5,6 @@ import discord
 
 import db
 import util
-
 from schemas.dis_s import ATTRMAP
 
 
