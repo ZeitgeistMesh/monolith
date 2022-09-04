@@ -9,7 +9,29 @@ services:
     env_file:
       - .env
     volumes_from:
-        - tmp
+      - tmp
+    depends_on:
+      - "db"
+      - "redis"
+
+  db:
+    image: manticoresearch/manticore
+    restart: always
+    expose:
+      - 9308
+      - 9312
+    ulimits:
+      nproc: 65535
+      nofile:
+         soft: 65535
+         hard: 65535
+      memlock:
+        soft: -1
+        hard: -1
+    environment:
+      - MCL=1
+    volumes:
+      - ./docker/data:/var/lib/manticore
 
   tmp:
     image: busybox

@@ -1,8 +1,9 @@
 wheel
 pre-commit
-treq
 beautifulsoup4
 redis
 siphashc
-aiohttp
+aiohttp[speedups]
 python-dotenv
+manticoresearch
+

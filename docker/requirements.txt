@@ -1,7 +1,7 @@
 wheel
-treq
 beautifulsoup4
 redis
 siphashc
-aiohttp
+aiohttp[speedups]
 python-dotenv
+manticoresearch
