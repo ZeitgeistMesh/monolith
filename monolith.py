@@ -25,14 +25,9 @@ async def main(loop):
     loop.create_task(client.start(token))
     #client.run(token)
 
-    # log.info("Starting 4chan handler.")
-    # chan = Chan4()
-    # #running = chan.run()
-    # chan.run()
-    #deferred.addCallback(lambda: None)
-    #reactor.callLater(0.1, deferred.callback, None)
-
-
+    log.info("Starting 4chan handler.")
+    chan = Chan4()
+    await chan.run()
 
 
 loop = asyncio.get_event_loop()
