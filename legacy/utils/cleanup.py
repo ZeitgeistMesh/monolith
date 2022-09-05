@@ -1,6 +1,5 @@
-from twisted.internet import reactor
-
 import main
+from twisted.internet import reactor
 from utils.logging.debug import debug
 from utils.logging.log import log
 

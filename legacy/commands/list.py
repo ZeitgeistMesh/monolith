@@ -6,7 +6,9 @@ class ListCommand:
     def __init__(self, *args):
         self.list(*args)
 
-    def list(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
+    def list(
+        self, addr, authed, data, obj, spl, success, failure, info, incUsage, length
+    ):
         if authed:
             if length == 1:
                 for i in main.network.keys():

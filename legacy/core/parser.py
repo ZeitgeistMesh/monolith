@@ -19,7 +19,9 @@ def parseCommand(addr, authed, data):
     incUsage = lambda mode: incorrectUsage(addr, mode)  # noqa: E731
     length = len(spl)
     if spl[0] in main.CommandMap.keys():
-        main.CommandMap[spl[0]](addr, authed, data, obj, spl, success, failure, info, incUsage, length)
+        main.CommandMap[spl[0]](
+            addr, authed, data, obj, spl, success, failure, info, incUsage, length
+        )
         return
     incUsage(None)
     return

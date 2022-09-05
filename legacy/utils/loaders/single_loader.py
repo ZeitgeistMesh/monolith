@@ -12,7 +12,9 @@ def loadSingle(commandName):
         try:
             if commandName in CommandMap.keys():
                 reload(sys.modules["commands." + commandName])
-                CommandMap[commandName] = getattr(sys.modules["commands." + commandName], className)
+                CommandMap[commandName] = getattr(
+                    sys.modules["commands." + commandName], className
+                )
                 debug("Reloaded command: %s" % commandName)
                 return "RELOAD"
             module = __import__("commands.%s" % commandName)

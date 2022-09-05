@@ -5,18 +5,17 @@ from os import getenv
 from signal import SIGINT, signal
 from sys import stderr, stdout
 
-from twisted.internet import reactor
-
-# Webapp stuff
-from twisted.internet.protocol import Factory
-from twisted.internet.ssl import DefaultOpenSSLContextFactory
-
 import core.logstash
 import main
 import modules.counters
 from api.views import API
 from core.relay import RelayFactory
 from core.server import ServerFactory
+from twisted.internet import reactor
+
+# Webapp stuff
+from twisted.internet.protocol import Factory
+from twisted.internet.ssl import DefaultOpenSSLContextFactory
 from utils.cleanup import handler
 from utils.loaders.command_loader import loadCommands
 from utils.logging.log import log
@@ -48,10 +47,14 @@ trues = ("true", "1", "t", True)
 # Main listener
 listener_address = getenv("THRESHOLD_LISTENER_HOST", main.config["Listener"]["Address"])
 listener_port = int(getenv("THRESHOLD_LISTENER_PORT", main.config["Listener"]["Port"]))
-listener_ssl = getenv("THRESHOLD_LISTENER_SSL", main.config["Listener"]["UseSSL"]) in trues
+listener_ssl = (
+    getenv("THRESHOLD_LISTENER_SSL", main.config["Listener"]["UseSSL"]) in trues
+)
 
 # RelayAPI
-relay_enabled = getenv("THRESHOLD_RELAY_ENABLED", main.config["RelayAPI"]["Enabled"]) in trues
+relay_enabled = (
+    getenv("THRESHOLD_RELAY_ENABLED", main.config["RelayAPI"]["Enabled"]) in trues
+)
 relay_address = getenv("THRESHOLD_RELAY_HOST", main.config["RelayAPI"]["Address"])
 relay_port = int(getenv("THRESHOLD_RELAY_PORT", main.config["RelayAPI"]["Port"]))
 relay_ssl = getenv("THRESHOLD_RELAY_SSL", main.config["RelayAPI"]["UseSSL"]) in trues
@@ -102,7 +105,10 @@ if __name__ == "__main__":
                 ),
                 interface=relay_address,
             )
-            log("Threshold relay running with SSL on %s:%s" % (relay_address, relay_port))
+            log(
+                "Threshold relay running with SSL on %s:%s"
+                % (relay_address, relay_port)
+            )
         else:
             reactor.listenTCP(
                 relay_port,
