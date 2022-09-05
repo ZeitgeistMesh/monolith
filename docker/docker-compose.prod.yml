@@ -31,6 +31,8 @@ services:
       - MCL=1
     volumes:
       - ./docker/data:/var/lib/manticore
+      - ./docker/manticore.conf:/etc/manticoresearch/manticore.conf
+
 
   tmp:
     image: busybox
