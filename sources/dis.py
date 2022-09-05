@@ -35,7 +35,8 @@ class DiscordClient(discord.Client):
             return
 
         a = self.recurse_dict(message)
-        a["ts"] = a["time"].isoformat()
+        #a["ts"] = a["time"].isoformat()
+        a["ts"] = int(a["time"].timestamp())
         del a["time"]
         a["type"] = "msg"
         a["src"] = "dis"
