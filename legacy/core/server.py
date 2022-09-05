@@ -1,7 +1,6 @@
-from twisted.internet.protocol import Factory, Protocol
-
 import main
 from core.parser import parseCommand
+from twisted.internet.protocol import Factory, Protocol
 from utils.logging.log import log, warn
 
 
@@ -34,7 +33,10 @@ class Server(Protocol):
 
     def connectionLost(self, reason):
         self.authed = False
-        log("Connection lost from %s:%s -- %s" % (self.addr.host, self.addr.port, reason.getErrorMessage()))
+        log(
+            "Connection lost from %s:%s -- %s"
+            % (self.addr.host, self.addr.port, reason.getErrorMessage())
+        )
         if self.addr in main.connections.keys():
             del main.connections[self.addr]
         else:

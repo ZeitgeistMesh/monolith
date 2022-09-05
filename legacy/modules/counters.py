@@ -1,6 +1,5 @@
-from twisted.internet.task import LoopingCall
-
 import main
+from twisted.internet.task import LoopingCall
 
 
 def event(name, eventType):

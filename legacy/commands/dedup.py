@@ -8,7 +8,9 @@ class DedupCommand:
     def __init__(self, *args):
         self.dedup(*args)
 
-    def dedup(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
+    def dedup(
+        self, addr, authed, data, obj, spl, success, failure, info, incUsage, length
+    ):
         if authed:
             if length == 1:
                 dupes = chankeep.getDuplicateChannels()

@@ -145,9 +145,13 @@ def enableAuthentication(net, num, jump=True, run_now=False):
         return
     # uname = main.alias[num]["nick"] + "/" + net
     password = main.network[net].aliases[num]["password"]
-    provision.provisionAuthenticationData(num, nick, net, auth, password)  # Set up for auth
+    provision.provisionAuthenticationData(
+        num, nick, net, auth, password
+    )  # Set up for auth
     if jump:
-        main.IRCPool[name].msg(main.config["Tweaks"]["ZNC"]["Prefix"] + "status", "Jump")
+        main.IRCPool[name].msg(
+            main.config["Tweaks"]["ZNC"]["Prefix"] + "status", "Jump"
+        )
     if run_now:
         attemptManualAuthentication(net, num)
     if selectInst(net)["check"] is False:

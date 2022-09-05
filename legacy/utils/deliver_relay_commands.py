@@ -1,13 +1,12 @@
 from datetime import datetime
 
+import main
+from core.relay import sendRelayNotification
+from modules import userinfo
 from twisted.internet import reactor
 from twisted.internet.protocol import ReconnectingClientFactory
 from twisted.internet.ssl import DefaultOpenSSLContextFactory
 from twisted.words.protocols.irc import IRCClient
-
-import main
-from core.relay import sendRelayNotification
-from modules import userinfo
 from utils.get import getRelay
 from utils.logging.log import error, log
 from utils.logging.send import sendAll
@@ -157,7 +156,11 @@ class IRCRelayFactory(ReconnectingClientFactory):
 def deliverRelayCommands(num, relayCommands, user=None, stage2=None):
     keyFN = main.certPath + main.config["Key"]
     certFN = main.certPath + main.config["Certificate"]
-    contextFactory = DefaultOpenSSLContextFactory(keyFN.encode("utf-8", "replace"), certFN.encode("utf-8", "replace"))
-    bot = IRCRelayFactory(net=None, num=num, relayCommands=relayCommands, user=user, stage2=stage2)
+    contextFactory = DefaultOpenSSLContextFactory(
+        keyFN.encode("utf-8", "replace"), certFN.encode("utf-8", "replace")
+    )
+    bot = IRCRelayFactory(
+        net=None, num=num, relayCommands=relayCommands, user=user, stage2=stage2
+    )
     host, port = getRelay(num)
     reactor.connectSSL(host, port, bot, contextFactory)

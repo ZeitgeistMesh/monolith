@@ -1,10 +1,9 @@
 from copy import deepcopy
 from math import ceil
 
-from twisted.internet.threads import deferToThread
-
 import main
 from modules import helpers
+from twisted.internet.threads import deferToThread
 from utils.logging.debug import debug, trace
 from utils.logging.log import error, log, warn
 
@@ -95,7 +94,11 @@ def getEnabledRelays(net):
     :rtype: list of int
     :return: list of enabled relay numbers
     """
-    enabledRelays = [x for x in main.network[net].relays.keys() if main.network[net].relays[x]["enabled"]]
+    enabledRelays = [
+        x
+        for x in main.network[net].relays.keys()
+        if main.network[net].relays[x]["enabled"]
+    ]
     # debug(f"getEnabledRelays() {net}: {enabledRelays}")
     return enabledRelays
 
@@ -259,7 +262,9 @@ def emptyChanAllocate(net, flist):
     chan_slots_used = getTotalChans(net)
     max_chans = getSumChanlimit(net) - chan_slots_used
     trunc_list = newlist[:max_chans]
-    debug(f"emptyChanAllocate() {net}: newlist:{len(newlist)} trunc_list:{len(trunc_list)}")
+    debug(
+        f"emptyChanAllocate() {net}: newlist:{len(newlist)} trunc_list:{len(trunc_list)}"
+    )
 
     for i in chanfree.keys():
         for x in range(chanfree[i]):
@@ -359,9 +364,13 @@ def keepChannels(net, listinfo, mean, sigrelay, relay):
     listinfo = minifyChans(net, listinfo)
     if not listinfo:
         return
-    if relay <= main.config["ChanKeep"]["SigSwitch"]:  # we can cover all of the channels
+    if (
+        relay <= main.config["ChanKeep"]["SigSwitch"]
+    ):  # we can cover all of the channels
         coverAll = True
-    elif relay > main.config["ChanKeep"]["SigSwitch"]:  # we cannot cover all of the channels
+    elif (
+        relay > main.config["ChanKeep"]["SigSwitch"]
+    ):  # we cannot cover all of the channels
         coverAll = False
     #    if not sigrelay <= main.config["ChanKeep"]["MaxRelay"]:
     #        error("Network %s is too big to cover: %i relays required" % (net, sigrelay))
@@ -389,7 +398,9 @@ def keepChannels(net, listinfo, mean, sigrelay, relay):
         flist = [i[0] for i in listinfo_sort]
 
         flist = flist[:max_chans]
-        debug(f"keepChannels() {net}: joining {len(flist)}/{len(listinfo_sort)} channels")
+        debug(
+            f"keepChannels() {net}: joining {len(flist)}/{len(listinfo_sort)} channels"
+        )
         trace(f"keepChannels() {net}: joining:{flist}")
         populateChans(net, flist)
     else:
@@ -411,8 +422,12 @@ def keepChannels(net, listinfo, mean, sigrelay, relay):
         siglist = siglist[:max_chans]
         trace(f"keepChannels() {net}: truncated siglist:{siglist}")
 
-        trace(f"keepChannels() {net}: siglist:{siglist} max_chans:{max_chans} len_sig:{len(listinfo_sort)}")
-        debug(f"keepChannels() {net}: joining {len(siglist)}/{len(listinfo_sort)} channels")
+        trace(
+            f"keepChannels() {net}: siglist:{siglist} max_chans:{max_chans} len_sig:{len(listinfo_sort)}"
+        )
+        debug(
+            f"keepChannels() {net}: joining {len(siglist)}/{len(listinfo_sort)} channels"
+        )
         trace(f"keepChannels() {net}: joining:{siglist}")
         populateChans(net, siglist)
     notifyJoin(net)

@@ -6,7 +6,9 @@ class GetstrCommand:
     def __init__(self, *args):
         self.getstr(*args)
 
-    def getstr(self, addr, authed, data, obj, spl, success, failure, info, incUsage, length):
+    def getstr(
+        self, addr, authed, data, obj, spl, success, failure, info, incUsage, length
+    ):
         if authed:
             if length == 3:
                 net = spl[1]
