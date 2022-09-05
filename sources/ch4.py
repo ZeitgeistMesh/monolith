@@ -19,7 +19,7 @@ from schemas.ch4_s import ATTRMAP
 # CONFIGURATION #
 
 # Number of 4chan threads to request at once
-THREADS_CONCURRENT = 1000
+THREADS_CONCURRENT = 100
 
 # Seconds to wait between every THREADS_CONCURRENT requests
 THREADS_DELAY = 0.1
@@ -31,7 +31,7 @@ CRAWL_DELAY = 5
 THREADS_SEMAPHORE = 100
 
 # Maximum number of CPU threads to use for post processing
-CPU_THREADS = 2
+CPU_THREADS = 1
 
 # CONFIGURATION END #
 
