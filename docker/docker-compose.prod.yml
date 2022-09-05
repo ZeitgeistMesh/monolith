@@ -30,7 +30,7 @@ services:
     environment:
       - MCL=1
     volumes:
-      - ./docker/data:/var/lib/manticore
+      - /opt/docker/pathogen/monolith/prod:/var/lib/manticore
       - ./docker/manticore.conf:/etc/manticoresearch/manticore.conf
 
 
