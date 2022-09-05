@@ -4,20 +4,17 @@ import random
 import string
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime
+from math import ceil
 
 import aiohttp
 import ujson
 from bs4 import BeautifulSoup
+from numpy import array_split
 from siphashc import siphash
 
 import db
 import util
 from schemas.ch4_s import ATTRMAP
-
-from numpy import array_split
-from math import ceil
-
-
 
 # CONFIGURATION #
 
@@ -39,6 +36,7 @@ CPU_THREADS = 2
 # CONFIGURATION END #
 
 p = ProcessPoolExecutor(CPU_THREADS)
+
 
 class Chan4(object):
     """
@@ -107,7 +105,7 @@ class Chan4(object):
             print("SUBMITTED THREADS FOR", len(threads))
             await self.get_threads_content(threads)
             await asyncio.sleep(THREADS_DELAY)
-        #await self.get_threads_content(to_get)
+        # await self.get_threads_content(to_get)
 
     def take_items(self, dict_list, n):
         i = 0
@@ -119,7 +117,7 @@ class Chan4(object):
                     i += 1
                     if i == n:
                         raise StopIteration
-        except:
+        except StopIteration:
             print("Take items took", i, "items")
 
     async def get_threads_content(self, thread_list):
@@ -163,7 +161,7 @@ class Chan4(object):
         #     print("SPAWNED THREAD TO PROCESS", len(posts), "POSTS")
         #     await self.handle_posts_thread(posts)
 
-        #await self.handle_posts_thread(all_posts)
+        # await self.handle_posts_thread(all_posts)
 
     @asyncio.coroutine
     def handle_posts_thread(self, posts):
@@ -213,6 +211,9 @@ class Chan4(object):
                     posts[key][index]["msg"] = msg
 
                 posts[key][index]["src"] = "4ch"
+                posts[key][index]["net"] = board
+                posts[key][index]["channel"] = thread
+
                 to_store.append(posts[key][index])
 
             # print({name_map[name]: val for name, val in post.items()})
