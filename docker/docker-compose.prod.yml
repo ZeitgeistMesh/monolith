@@ -31,7 +31,7 @@ services:
       - MCL=1
     volumes:
       - /opt/docker/pathogen/monolith/prod:/var/lib/manticore
-      - ./docker/manticore.conf:/etc/manticoresearch/manticore.conf
+      - ${PORTAINER_GIT_DIR}/docker/manticore.conf:/etc/manticoresearch/manticore.conf
 
 
   tmp:
