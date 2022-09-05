@@ -7,7 +7,7 @@ services:
     volumes:
       - ${PORTAINER_GIT_DIR}:/code
     env_file:
-      - .env
+      - ../stack.env
     volumes_from:
         - tmp
     depends_on:
