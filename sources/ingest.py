@@ -1,12 +1,15 @@
+import asyncio
+
+import ujson
+
 import db
 import util
-import ujson
-import asyncio
 
 SOURCES = ["irc"]
 KEYPREFIX = "queue."
 CHUNK_SIZE = 1000
 ITER_DELAY = 0.5
+
 
 class Ingest(object):
     def __init__(self):

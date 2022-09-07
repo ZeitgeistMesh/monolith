@@ -53,7 +53,6 @@ services:
       - ./docker/data:/var/lib/manticore
       - ./docker/manticore.conf:/etc/manticoresearch/manticore.conf
 
-
   tmp:
     image: busybox
     command: chmod -R 777 /var/run/redis
@@ -63,6 +62,11 @@ services:
   redis:
     image: redis
     command: redis-server /etc/redis.conf
+    ulimits:
+      nproc: 65535
+      nofile:
+         soft: 65535
+         hard: 65535
     volumes:
       - ${PORTAINER_GIT_DIR}/docker/redis.conf:/etc/redis.conf
     volumes_from:
