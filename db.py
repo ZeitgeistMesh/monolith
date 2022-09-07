@@ -41,7 +41,7 @@ def store_message(msg):
     try:
         # Bulk index operations
         api_response = api_instance.bulk(body_post)  # , async_req=True
-        print(api_response)
+        # print(api_response)
     except ApiException as e:
         print("Exception when calling IndexApi->bulk: %s\n" % e)
 
@@ -80,7 +80,7 @@ def store_message_bulk(data):
         try:
             # Bulk index operations
             api_response = api_instance.bulk(body_post)  # , async_req=True
-            print(api_response)
+            # print(api_response)
         except ApiException as e:
             print("Exception when calling IndexApi->bulk: %s\n" % e)
 

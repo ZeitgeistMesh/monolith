@@ -18,8 +18,8 @@
     "Key": "key.pem",
     "Certificate": "cert.pem",
     "RedisSocket": "/var/run/redis/redis.sock",
-    "RedisDBEphemeral": 2,
-    "RedisDBPersistent": 3,
+    "RedisDBEphemeral": 1,
+    "RedisDBPersistent": 0,
     "UsePassword": false,
     "ConnectOnCreate": false,
     "AutoReg": false,
@@ -31,12 +31,13 @@
         "User": "x",
         "Password": "x"
     },
-    "Logstash": {
-        "Host": "127.0.0.1",
-        "Port": "4000"
+    "Ingest": {
+        "Key": "queue.irc",
+        "Enabled": true
     },
     "ChanKeep": {
         "Enabled": false,
+        "Provision": false,
         "MaxRelay": 30,
         "SigSwitch": 20
     },
