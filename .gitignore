@@ -156,3 +156,6 @@ cython_debug/
 .bash_history
 .vscode/
 docker/data
+*.pem
+legacy/conf/live/
+legacy/conf/cert/
