@@ -3,7 +3,6 @@ twisted
 pyOpenSSL
 redis
 pyYaML
-python-logstash
 service_identity
 siphashc
 Klein
