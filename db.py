@@ -33,6 +33,7 @@ TYPES_MAIN = [
     "nick",
     "mode",
     "topic",
+    "update",
 ]
 TYPES_META = ["who"]
 TYPES_INT = ["conn", "highlight", "znc", "query", "self"]
