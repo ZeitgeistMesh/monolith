@@ -7,3 +7,4 @@ python-dotenv
 manticoresearch
 numpy
 ujson
+aioredis[hiredis]
