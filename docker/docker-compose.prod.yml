@@ -31,7 +31,7 @@ services:
         - tmp
 
   db:
-    image: manticoresearch/manticore
+    image: manticoresearch/manticore:dev
     restart: always
     ports:
       - 9308
