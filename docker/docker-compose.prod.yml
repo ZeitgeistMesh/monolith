@@ -36,6 +36,8 @@ services:
     ports:
       - 9308
       - 9312
+    expose:
+      - 9306
     ulimits:
       nproc: 65535
       nofile:
