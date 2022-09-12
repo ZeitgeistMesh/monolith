@@ -68,6 +68,7 @@ def parsemeta(numName, c):
 def queue_message(c):
     message = json.dumps(c)
     print("APPENDING MESSAGE", message)
+    print("KEY", main.config["Ingest"]["Key"])
     main.g.sadd(main.config["Ingest"]["Key"], message)
 
 
