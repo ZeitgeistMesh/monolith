@@ -9,3 +9,4 @@ manticoresearch
 numpy
 ujson
 aioredis[hiredis]
+aiokafka
