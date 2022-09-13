@@ -5,6 +5,7 @@ import util
 from sources.ch4 import Chan4
 from sources.dis import DiscordClient
 from sources.ingest import Ingest
+import db
 
 # For development
 # if not getenv("DISCORD_TOKEN", None):
