@@ -38,7 +38,7 @@ services:
 
   db:
     #image: pathogen/manticore:kibana
-    image: manticoresearch/manticore:dev
+    image: manticoresearch/manticore:latest
     #build: 
     #  context: ./docker/manticore
     #  args:
