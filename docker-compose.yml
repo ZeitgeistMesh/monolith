@@ -19,7 +19,11 @@ services:
       - .env
     volumes_from:
       - tmp
-    # depends_on:
+    depends_on:
+      - broker
+      - kafka
+      - tmp
+      - redis
     #   - db
 
   threshold:
@@ -52,12 +56,16 @@ services:
       - 9093:9090
     environment:
       - DRUID_BROKER_URL=http://broker:8082
+    depends_on:
+      - broker
 
   metabase:
     container_name: metabase
     image: metabase/metabase:latest
     ports:
       - 3001:3000
+    depends_on:
+      - broker
 
   postgres:
     container_name: postgres
@@ -82,6 +90,7 @@ services:
     image: bitnami/kafka
     depends_on:
       - zookeeper
+      - broker
     ports:
       - 29092:29092
       - 9092:9092
