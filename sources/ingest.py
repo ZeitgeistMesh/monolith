@@ -1,14 +1,19 @@
 import asyncio
 
-import ujson
+import orjson
 
 import db
 import util
+from processing import process
 
-SOURCES = ["irc"]
+SOURCES = ["4ch", "irc", "dis"]
 KEYPREFIX = "queue."
-CHUNK_SIZE = 1000
+
+# Chunk size per source (divide by len(SOURCES) for total)
+CHUNK_SIZE = 9000
 ITER_DELAY = 0.5
+
+log = util.get_logger("ingest")
 
 
 class Ingest(object):
@@ -18,19 +23,18 @@ class Ingest(object):
 
     async def run(self):
         while True:
-            await self.process_chunk()
+            await self.get_chunk()
             await asyncio.sleep(ITER_DELAY)
 
-    async def process_chunk(self):
+    async def get_chunk(self):
         items = []
         for source in SOURCES:
             key = f"{KEYPREFIX}{source}"
             chunk = await db.ar.spop(key, CHUNK_SIZE)
             if not chunk:
                 continue
-            self.log.info(f"Got chunk: {chunk}")
             for item in chunk:
-                item = ujson.loads(item)
-                self.log.info(f"Got item: {item}")
+                item = orjson.loads(item)
                 items.append(item)
-        db.store_message_bulk(items)
+        if items:
+            await process.spawn_processing_threads(items)
