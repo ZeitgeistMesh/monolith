@@ -1,18 +1,10 @@
 import asyncio
 from os import getenv
 
-import db
 import util
 from sources.ch4 import Chan4
 from sources.dis import DiscordClient
 from sources.ingest import Ingest
-
-# For development
-# if not getenv("DISCORD_TOKEN", None):
-#     print("Could not get Discord token, attempting load from .env")
-#     from dotenv import load_dotenv
-
-#     load_dotenv()
 
 log = util.get_logger("monolith")
 
