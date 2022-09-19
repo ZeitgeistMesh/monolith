@@ -125,7 +125,7 @@ services:
       start_period: 15s
       interval: 2s
       timeout: 5s
-      retries: 30
+      retries: 45
 
   coordinator:
     image: apache/druid:0.23.0
