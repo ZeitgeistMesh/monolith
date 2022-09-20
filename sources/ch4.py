@@ -3,14 +3,13 @@ import asyncio
 import random
 import string
 from math import ceil
+from os import getenv
 
 import aiohttp
 from numpy import array_split
 
 import db
 import util
-
-from os import getenv
 
 # CONFIGURATION #
 
