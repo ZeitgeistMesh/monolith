@@ -79,7 +79,7 @@ services:
     container_name: metabase
     image: metabase/metabase:latest
     ports:
-      - 3001:3000
+      - 3096:3000
     depends_on:
       - broker
 
