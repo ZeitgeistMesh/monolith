@@ -131,8 +131,6 @@ services:
     image: apache/druid:0.23.0
     container_name: coordinator
     volumes:
-      # - druid_shared:/opt/shared
-      # - coordinator_var:/opt/druid/var
       - /block/store/druid_shared:/opt/shared
       - /block/store/coordinator_var:/opt/druid/var
     depends_on: 
