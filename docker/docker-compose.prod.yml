@@ -79,6 +79,8 @@ services:
     image: metabase/metabase:latest
     ports:
       - 3096:3000
+    environment:
+      - JAVA_OPTS=-Xmx1g
     depends_on:
       - broker
 
