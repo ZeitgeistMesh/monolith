@@ -62,12 +62,12 @@ async def store_kafka_batch(data):
 
         KAFKA_TOPIC = index
 
-            # if key in schema:
-            #     if isinstance(value, int):
-            #         if schema[key].startswith("string") or schema[key].startswith(
-            #             "text"
-            #         ):
-            #             msg[key] = str(value)
+        # if key in schema:
+        #     if isinstance(value, int):
+        #         if schema[key].startswith("string") or schema[key].startswith(
+        #             "text"
+        #         ):
+        #             msg[key] = str(value)
         body = orjson.dumps(msg)
         if "ts" not in msg:
             raise Exception("No TS in msg")
