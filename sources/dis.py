@@ -14,6 +14,7 @@ class DiscordClient(discord.Client):
         self.did_something = False
         name = self.__class__.__name__
         self.log = util.get_logger(name)
+        self.log.info("Starting Discord client")
 
         super().__init__(*args, **kwargs)
 

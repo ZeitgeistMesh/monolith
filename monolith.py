@@ -1,10 +1,16 @@
 import asyncio
+import sys
+import uvloop
+
 from os import getenv
 
 import util
 from sources.ch4 import Chan4
 from sources.dis import DiscordClient
 from sources.ingest import Ingest
+
+# Use UVLoop
+asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
 
 log = util.get_logger("monolith")
 
@@ -16,22 +22,18 @@ if not token:
 
 
 async def main(loop):
-    log.info("Starting Discord handler.")
     client = DiscordClient()
     loop.create_task(client.start(token))
 
-    log.info("Starting 4chan handler.")
     chan = Chan4()
     loop.create_task(chan.run())
 
-    log.info("Starting ingest handler.")
     ingest = Ingest()
     loop.create_task(ingest.run())
 
-
 loop = asyncio.get_event_loop()
 loop.create_task(main(loop))
-# reactor.run()
+
 try:
     loop.run_forever()
 except KeyboardInterrupt:
