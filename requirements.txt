@@ -20,3 +20,5 @@ nltk
 spacy
 python-Levenshtein
 orjson
+uvloop
+numba
