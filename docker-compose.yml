@@ -74,6 +74,9 @@ services:
       - 9093:9090
     environment:
       - DRUID_BROKER_URL=http://broker:8082
+      - CONFIG_FILE=/config.yaml
+    volumes:
+      - ${PORTAINER_GIT_DIR}/docker/turnilo.yaml:/config.yaml
     depends_on:
       - broker
 
