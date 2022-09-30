@@ -67,7 +67,7 @@ def parsemeta(numName, c):
 
 def queue_message(c):
     message = json.dumps(c)
-    main.g.sadd(main.config["Ingest"]["Key"], message)
+    main.g.sadd("queue", message)
 
 
 def event(
