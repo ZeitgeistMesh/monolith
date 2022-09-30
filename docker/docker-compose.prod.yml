@@ -121,11 +121,11 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
       KAFKA_MESSAGE_MAX_BYTES: 2000000
-      KAFKA_HEAP_OPTS: -Xmx2g
+      #KAFKA_HEAP_OPTS: -Xmx2g
     healthcheck:
       test: ["CMD", "kafka-topics.sh", "--list", "--bootstrap-server", "kafka:9092"]
       start_period: 15s
-      interval: 2s
+      interval: 30s
       timeout: 30s
       retries: 45
 

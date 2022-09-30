@@ -1,5 +1,4 @@
 import asyncio
-import sys
 from os import getenv
 
 import uvloop
