@@ -1,8 +1,8 @@
 import asyncio
 import sys
-import uvloop
-
 from os import getenv
+
+import uvloop
 
 import util
 from sources.ch4 import Chan4
@@ -30,6 +30,7 @@ async def main(loop):
 
     ingest = Ingest()
     loop.create_task(ingest.run())
+
 
 loop = asyncio.get_event_loop()
 loop.create_task(main(loop))
