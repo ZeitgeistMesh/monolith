@@ -113,11 +113,7 @@ async def queue_message(msg):
     """
     Queue a message on the Redis buffer.
     """
-    # src = msg["src"]
     message = orjson.dumps(msg)
-
-    # key = f"{KEYPREFIX}{src}"
-    # log.debug(f"Queueing single message of string length {len(message)}")
     await ar.sadd(KEYNAME, message)
 
 
@@ -125,10 +121,6 @@ async def queue_message_bulk(data):
     """
     Queue multiple messages on the Redis buffer.
     """
-    # log.debug(f"Queueing message batch of length {len(data)}")
     for msg in data:
-        # src = msg["src"]
         message = orjson.dumps(msg)
-
-        # key = f"{KEYPREFIX}{src}"
         await ar.sadd(KEYNAME, message)
