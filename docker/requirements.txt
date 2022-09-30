@@ -6,7 +6,6 @@ aiohttp[speedups]
 python-dotenv
 #manticoresearch
 numpy
-ujson
 aioredis[hiredis]
 aiokafka
 vaderSentiment
