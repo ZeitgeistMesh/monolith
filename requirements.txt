@@ -16,7 +16,8 @@ pycld2
 morfessor
 six
 nltk
-spacy
+#spacy
+gensim
 python-Levenshtein
 orjson
 uvloop
