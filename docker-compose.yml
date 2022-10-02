@@ -86,7 +86,13 @@ services:
     ports:
       - 3096:3000
     environment:
-      - JAVA_OPTS=-Xmx1g
+      JAVA_OPTS: -Xmx1g
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: metabase
+      MB_DB_PORT: 5432
+      MB_DB_USER: druid
+      MB_DB_PASS: FoolishPassword
+      MB_DB_HOST: postgres
     depends_on:
       - broker
 
