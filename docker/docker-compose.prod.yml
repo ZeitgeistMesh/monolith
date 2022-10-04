@@ -199,98 +199,116 @@ services:
       timeout: 30s
       retries: 45
 
-  coordinator:
-    #image: apache/druid:0.23.0
+  druid:
     image: pathogen/druid:0.23.0
-    build: ./druid
-    container_name: coordinator
+    build: ./druid/
+    container_name: druid
     volumes:
-      - /block/store/druid_shared:/opt/shared
-      - /block/store/coordinator_var:/opt/druid/var
+      - druid_shared:/opt/shared
+      - druid_var:/opt/druid/var
     depends_on: 
       - zookeeper
       - postgres
     ports:
       - "8081:8081"
-    command:
-      - coordinator
-    env_file:
-      - environment
-
-  broker:
-    #image: apache/druid:0.23.0
-    image: pathogen/druid:0.23.0
-    build: ./druid
-    container_name: broker
-    volumes:
-      - /block/store/broker_var:/opt/druid/var
-    depends_on: 
-      - zookeeper
-      - postgres
-      - coordinator
-    ports:
       - "8082:8082"
-    command:
-      - broker
-    env_file:
-      - environment
-
-  historical:
-    #image: apache/druid:0.23.0
-    image: pathogen/druid:0.23.0
-    build: ./druid
-    container_name: historical
-    volumes:
-      - /block/store/druid_shared:/opt/shared
-      - /block/store/historical_var:/opt/druid/var
-    depends_on: 
-      - zookeeper
-      - postgres
-      - coordinator
-    ports:
       - "8083:8083"
-    command:
-      - historical
-    env_file:
-      - environment
-
-  middlemanager:
-    #image: apache/druid:0.23.0
-    image: pathogen/druid:0.23.0
-    build: ./druid
-    container_name: middlemanager
-    volumes:
-      - /block/store/druid_shared:/opt/shared
-      - /block/store/middle_var:/opt/druid/var
-    depends_on: 
-      - zookeeper
-      - postgres
-      - coordinator
-    ports:
-      - "8091:8091"
-      - "8100-8105:8100-8105"
-    command:
-      - middleManager
-    env_file:
-      - environment
-
-  router:
-    #image: apache/druid:0.23.0
-    image: pathogen/druid:0.23.0
-    build: ./druid
-    container_name: router
-    volumes:
-      - /block/store/router_var:/opt/druid/var
-    depends_on:
-      - zookeeper
-      - postgres
-      - coordinator
-    ports:
       - "8888:8888"
-    command:
-      - router
     env_file:
       - environment
+
+  # coordinator:
+  #   #image: apache/druid:0.23.0
+  #   image: pathogen/druid:0.23.0
+  #   build: ./druid
+  #   container_name: coordinator
+  #   volumes:
+  #     - /block/store/druid_shared:/opt/shared
+  #     - /block/store/coordinator_var:/opt/druid/var
+  #   depends_on: 
+  #     - zookeeper
+  #     - postgres
+  #   ports:
+  #     - "8081:8081"
+  #   command:
+  #     - coordinator
+  #   env_file:
+  #     - environment
+
+  # broker:
+  #   #image: apache/druid:0.23.0
+  #   image: pathogen/druid:0.23.0
+  #   build: ./druid
+  #   container_name: broker
+  #   volumes:
+  #     - /block/store/broker_var:/opt/druid/var
+  #   depends_on: 
+  #     - zookeeper
+  #     - postgres
+  #     - coordinator
+  #   ports:
+  #     - "8082:8082"
+  #   command:
+  #     - broker
+  #   env_file:
+  #     - environment
+
+  # historical:
+  #   #image: apache/druid:0.23.0
+  #   image: pathogen/druid:0.23.0
+  #   build: ./druid
+  #   container_name: historical
+  #   volumes:
+  #     - /block/store/druid_shared:/opt/shared
+  #     - /block/store/historical_var:/opt/druid/var
+  #   depends_on: 
+  #     - zookeeper
+  #     - postgres
+  #     - coordinator
+  #   ports:
+  #     - "8083:8083"
+  #   command:
+  #     - historical
+  #   env_file:
+  #     - environment
+
+  # middlemanager:
+  #   #image: apache/druid:0.23.0
+  #   image: pathogen/druid:0.23.0
+  #   build: ./druid
+  #   container_name: middlemanager
+  #   volumes:
+  #     - /block/store/druid_shared:/opt/shared
+  #     - /block/store/middle_var:/opt/druid/var
+  #   depends_on: 
+  #     - zookeeper
+  #     - postgres
+  #     - coordinator
+  #   ports:
+  #     - "8091:8091"
+  #     - "8100-8105:8100-8105"
+  #   command:
+  #     - middleManager
+  #   env_file:
+  #     - environment
+
+  # router:
+  #   #image: apache/druid:0.23.0
+  #   image: pathogen/druid:0.23.0
+  #   build: ./druid
+  #   container_name: router
+  #   volumes:
+  #     - /block/store/router_var:/opt/druid/var
+  #   depends_on:
+  #     - zookeeper
+  #     - postgres
+  #     - coordinator
+  #   ports:
+  #     - "8888:8888"
+  #   command:
+  #     - router
+  #   env_file:
+  #     - environment
 
   # db:
   #   #image: pathogen/manticore:kibana
