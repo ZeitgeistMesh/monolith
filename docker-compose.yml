@@ -6,7 +6,7 @@ x-superset-depends-on: &superset-depends-on
   - redis_superset
 x-superset-volumes: &superset-volumes
   # /app/pythonpath_docker will be appended to the PYTHONPATH in the final container
-  - ./docker/superset:/app/docker
+  - ${PORTAINER_GIT_DIR}/docker/superset:/app/docker
   - superset_home:/app/superset_home
 
 services:
