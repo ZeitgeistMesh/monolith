@@ -4,22 +4,22 @@ services:
   app:
     image: pathogen/monolith:latest
     container_name: monolith
-    build: ./docker
+    build: ${PORTAINER_GIT_DIR}/docker
     volumes:
       - ${PORTAINER_GIT_DIR}:/code
     env_file:
       - ../stack.env
-    volumes_from:
-      - tmp
-    depends_on:
+    # volumes_from:
+    #   - tmp
+    # depends_on:
       # broker:
       #   condition: service_started
       # kafka:
       #   condition: service_healthy
-      tmp:
-        condition: service_started
-      redis:
-        condition: service_healthy
+      # tmp:
+      #   condition: service_started
+      # redis:
+      #   condition: service_healthy
 
   threshold:
     image: pathogen/threshold:latest
@@ -39,40 +39,16 @@ services:
     # for development
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    volumes_from:
-      - tmp
-    depends_on:
-      tmp:
-        condition: service_started
-      redis:
-        condition: service_healthy
 
-  tmp:
-    image: busybox
-    container_name: tmp_monolith
-    command: chmod -R 777 /var/run/redis
+  ssdb:
+    image: tsl0922/ssdb
+    container_name: ssdb_monolith
     volumes:
-        - /var/run/redis
-
-  redis:
-    image: redis
-    container_name: redis_monolith
-    command: redis-server /etc/redis.conf
-    ulimits:
-      nproc: 65535
-      nofile:
-         soft: 65535
-         hard: 65535
-    volumes:
-      - ${PORTAINER_GIT_DIR}/docker/redis.conf:/etc/redis.conf
-      - redis_data:/data
-    volumes_from:
-      - tmp
-    healthcheck:
-      test: "redis-cli -s /var/run/redis/redis.sock ping"
-      interval: 2s
-      timeout: 2s
-      retries: 15
+      - ssdb_data:/ssdb/var
+    ports:
+      - "1289:1289"
+    environment:
+      - SSDB_PORT=1289
 
 networks:
    default:
@@ -80,4 +56,4 @@ networks:
          name: pathogen
 
 volumes:
-  redis_data: {}
+  ssdb_data: {}
