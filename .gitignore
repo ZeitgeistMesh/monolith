@@ -159,3 +159,4 @@ docker/data
 *.pem
 legacy/conf/live/
 legacy/conf/cert/
+stack.env
