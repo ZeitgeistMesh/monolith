@@ -17,7 +17,7 @@
     },
     "Key": "key.pem",
     "Certificate": "cert.pem",
-    "RedisSocket": "/var/run/redis/redis.sock",
+    "RedisSocket": "/var/run/socks/redis.sock",
     "RedisDBEphemeral": 1,
     "RedisDBPersistent": 0,
     "UsePassword": false,
