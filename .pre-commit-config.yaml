@@ -13,3 +13,7 @@ repos:
     hooks:
       - id: flake8
         args: [--max-line-length=88]
+  - repo: https://github.com/sirwart/ripsecrets.git
+    rev: v0.1.5
+    hooks:
+      - id: ripsecrets
