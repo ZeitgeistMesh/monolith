@@ -13,7 +13,8 @@
       "useEarliestOffset": true
     },
     "tuningConfig": {
-      "type": "kafka"
+      "type": "kafka",
+      "maxTotalRows": 250000
     },
     "dataSchema": {
       "dataSource": "main",
@@ -79,7 +80,7 @@
       "granularitySpec": {
         "queryGranularity": "none",
         "rollup": false,
-        "segmentGranularity": "week"
+        "segmentGranularity": "year"
       }
     }
   }
