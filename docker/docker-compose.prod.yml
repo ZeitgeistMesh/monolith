@@ -4,10 +4,9 @@ services:
   app:
     image: pathogen/monolith:latest
     container_name: monolith
-    #build: ${PORTAINER_GIT_DIR}/docker
     build: .
-    #volumes:
-    #  - ${PORTAINER_GIT_DIR}:/code
+    volumes:
+     - ..:/code
     env_file:
       - ../stack.env
     networks:
