@@ -67,7 +67,7 @@ def parsemeta(numName, c):
 
 def queue_message(c):
     message = json.dumps(c)
-    main.g.lpush("queue", message)
+    main.x.lpush("queue", message)
 
 
 def event(

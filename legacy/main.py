@@ -4,6 +4,7 @@ from os import urandom
 from os.path import exists
 from string import digits
 
+import redis
 from redis import StrictRedis
 
 # List of errors ZNC can give us
@@ -121,7 +122,7 @@ def initConf():
 
 
 def initMain():
-    global r, g
+    global r, g, x
     initConf()
     r = StrictRedis(
         unix_socket_path=config["RedisSocket"], db=config["RedisDBEphemeral"]  # noqa
@@ -129,3 +130,5 @@ def initMain():
     g = StrictRedis(
         unix_socket_path=config["RedisSocket"], db=config["RedisDBPersistent"]
     )  # noqa
+    # SSDB for communication with Monolith
+    x = redis.from_url("redis://ssdb:1289", db=0)
