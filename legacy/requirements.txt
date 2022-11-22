@@ -1,9 +1,0 @@
-wheel
-pre-commit
-twisted
-pyOpenSSL
-redis
-pyYaML
-service_identity
-siphashc
-Klein

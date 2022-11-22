@@ -20,5 +20,4 @@ gensim
 python-Levenshtein
 orjson
 uvloop
-numba
 elasticsearch[async]

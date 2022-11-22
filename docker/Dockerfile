@@ -16,9 +16,6 @@ COPY requirements.txt /code/
 COPY discord-patched.tgz /code/
 
 RUN python -m venv /venv
-RUN ls
-RUN ls /venv
-RUN . /venv/bin/activate && ls
 RUN . /venv/bin/activate && pip install -r requirements.txt
 # && python -m spacy download en_core_web_sm
 
