@@ -64,7 +64,7 @@ services:
          soft: 65535
          hard: 65535
     volumes:
-      - ./redis.conf:/etc/redis.conf
+      - ${PORTAINER_GIT_DIR}/docker/redis.conf:/etc/redis.conf
       - redis_data:/data
     volumes_from:
       - tmp
