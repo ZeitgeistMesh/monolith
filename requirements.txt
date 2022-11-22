@@ -8,7 +8,7 @@ python-dotenv
 #manticoresearch
 numpy
 aioredis[hiredis]
-aiokafka
+#aiokafka
 vaderSentiment
 polyglot
 pyicu
@@ -22,3 +22,4 @@ python-Levenshtein
 orjson
 uvloop
 numba
+elasticsearch[async]
