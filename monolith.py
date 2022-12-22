@@ -21,14 +21,17 @@ if not token:
 
 
 async def main(loop):
-    ingest = Ingest()
-    loop.create_task(ingest.run())
+    if "ingest" in modules_enabled:
+        ingest = Ingest()
+        loop.create_task(ingest.run())
 
-    client = DiscordClient()
-    loop.create_task(client.start(token))
+    if "dis" in modules_enabled:
+        client = DiscordClient()
+        loop.create_task(client.start(token))
 
-    chan = Chan4()
-    loop.create_task(chan.run())
+    if "ch4" in modules_enabled:
+        chan = Chan4()
+        loop.create_task(chan.run())
 
 
 loop = asyncio.get_event_loop()
