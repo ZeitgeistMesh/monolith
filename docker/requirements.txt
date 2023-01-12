@@ -21,3 +21,4 @@ python-Levenshtein
 orjson
 uvloop
 elasticsearch[async]
+msgpack
