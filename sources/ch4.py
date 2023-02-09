@@ -56,7 +56,6 @@ class Chan4(object):
             self.log.debug(f"Created new hash key: {self.hash_key}")
             db.r.set("hashing_key", self.hash_key)
         else:
-
             self.hash_key = self.hash_key.decode("ascii")
             self.log.debug(f"Decoded hash key: {self.hash_key}")
 

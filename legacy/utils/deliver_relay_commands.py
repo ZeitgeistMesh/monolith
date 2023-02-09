@@ -98,7 +98,6 @@ class IRCRelayFactory(ReconnectingClientFactory):
         self.relayCommands, self.user, self.stage2 = relayCommands, user, stage2
 
     def buildProtocol(self, addr):
-
         entry = IRCRelay(self.num, self.relayCommands, self.user, self.stage2)
 
         self.client = entry
