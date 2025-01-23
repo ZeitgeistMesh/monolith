@@ -8,7 +8,7 @@ stop:
 	docker-compose -f docker-compose.prod.yml --env-file=stack.env down
 
 log:
-	docker-compose -f docker-compose.prod.yml --env-file=stack.env logs -f
+	docker-compose -f docker-compose.prod.yml --env-file=stack.env logs -f --names
 
 run-infra:
 	docker-compose -f docker-compose.infra.yml --env-file=stack.env up -d
