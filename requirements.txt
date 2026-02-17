@@ -24,3 +24,6 @@ elasticsearch[async]
 msgpack
 # flpc
 psutil
+pymexc
+websockets
+aiomysql

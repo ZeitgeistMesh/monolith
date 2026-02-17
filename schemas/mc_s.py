@@ -137,8 +137,10 @@ schema_main = {
     "rule_id": "bigint",
     "index": "string indexed attribute",
     "meta": "text",
-    
+    # "iso": "string indexed attribute",
 }
+
+schema_rule_storage = schema_main
 
 schema_meta = {
     "id": "bigint",
